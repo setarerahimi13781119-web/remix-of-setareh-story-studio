@@ -46,6 +46,33 @@ const khanehShalvarImages = [
   { src: "https://www.dropbox.com/scl/fi/pfyvapnem382ce2tm2q34/IMG_20261113_211945_305.jpg?rlkey=66ozr21hu7uilf5tqsxgwkcc9&raw=1", alt: "Khaneh Shalvar autumn campaign visual 07" },
 ];
 
+function JewelEditGallery() {
+  return (
+    <section className="border-t border-rule pt-5">
+      <div className="overflow-hidden border border-rule bg-[#21132d]">
+        <iframe
+          src="https://www.canva.com/design/DAHdEIJiAaQ/view?embed"
+          title="THE JEWEL EDIT — 12-slide fashion editorial"
+          loading="lazy"
+          allowFullScreen
+          className="aspect-video w-full"
+        />
+      </div>
+      <a
+        href="https://www.canva.com/d/1OwqxosdkrTtCZU"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+      >
+        Open the complete 12-slide editorial <ArrowUpRight aria-hidden="true" className="size-4" />
+      </a>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        Rose · Sapphire · Gold · Emerald — 12 slides, presented in the original landscape format.
+      </p>
+    </section>
+  );
+}
+
 function TurquoiseJewelryGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -770,6 +797,7 @@ const categoryGroups = [
     subtitle: "Fashion, image-making & content",
     cover: "https://www.dropbox.com/scl/fi/6uwq123o8dnxpey22g08s/portfolio_card_photography_v4.jpg?rlkey=fs5exohgxrkyy74n1oufh7tqp&raw=1",
     projectIds: [
+      "jewel-edit",
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "touch-ups",
@@ -780,7 +808,7 @@ const categoryGroups = [
 ];
 
 // Update this ID whenever a new portfolio post is published.
-const latestPostId = "chocolate-making";
+const latestPostId = "jewel-edit";
 
 export function SelectedWork() {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
@@ -917,7 +945,22 @@ export function SelectedWork() {
                         void frame.offsetWidth;
                         frame.classList.add("is-rippling");
                       }}>
-                    {project.id === "chocolate-making" ? (
+                    {project.id === "jewel-edit" ? (
+                      <span className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden bg-[radial-gradient(ellipse_at_75%_25%,#9c456a_0%,transparent_38%),linear-gradient(135deg,#21132d_0%,#4b2148_52%,#152e2b_100%)] p-6 text-[#fff1e8]">
+                        <span className="eyebrow flex items-center justify-between text-[#f4d8c8]">
+                          <span>FASHION EDITORIAL</span>
+                          <span>01 — 12</span>
+                        </span>
+                        <span className="relative z-10 flex flex-col gap-2">
+                          <span className="font-display text-4xl leading-[0.95] tracking-tight md:text-5xl">THE<br/>JEWEL<br/>EDIT</span>
+                          <span className="text-[10px] tracking-[0.28em] text-[#e7c7a2]">ROSE · SAPPHIRE · GOLD · EMERALD</span>
+                        </span>
+                        <span className="flex items-center justify-between border-t border-[#e7c7a2]/50 pt-3 text-[10px] tracking-[0.2em] text-[#f4d8c8]">
+                          <span>ONE NIGHT · FOUR JEWELS</span>
+                          <Gem className="size-5" aria-hidden="true" />
+                        </span>
+                      </span>
+                    ) : project.id === "chocolate-making" ? (
                       <img
                         src={chocolateImages[0].src}
                         alt=""
@@ -1123,6 +1166,7 @@ export function SelectedWork() {
                     </p>
                   </section>
                 )}
+                {project.id === "jewel-edit" && <JewelEditGallery />}
                 {project.id === "chocolate-making" && <ChocolateMakingGallery />}
                 {project.id === "touch-ups" && <TouchUpsGallery />}
                 {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
