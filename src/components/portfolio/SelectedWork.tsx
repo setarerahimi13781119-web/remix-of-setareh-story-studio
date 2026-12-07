@@ -66,7 +66,6 @@ function JewelEditGallery() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ pointerId: number; startX: number; startScrollLeft: number; lastX: number; lastTime: number; velocity: number } | null>(null);
 
   const syncPosition = () => {
     const viewport = viewportRef.current;
@@ -97,58 +96,16 @@ function JewelEditGallery() {
     <section className="border-t border-rule pt-5">
       <div
         ref={viewportRef}
-        className="jewel-panorama relative block w-full min-w-0 max-w-full overflow-x-scroll overflow-y-hidden overscroll-x-contain snap-x snap-mandatory pb-3"
+        className="jewel-panorama relative block w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-proximity pb-3"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-        onPointerDown={(event) => {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          const viewport = viewportRef.current;
-          if (!viewport) return;
-          dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startScrollLeft: viewport.scrollLeft, lastX: event.clientX, lastTime: performance.now(), velocity: 0 };
-          viewport.style.scrollSnapType = "none";
-          viewport.setPointerCapture(event.pointerId);
-        }}
-        onPointerMove={(event) => {
-          const drag = dragRef.current;
-          const viewport = viewportRef.current;
-          if (!drag || !viewport || drag.pointerId !== event.pointerId) return;
-          const now = performance.now();
-          const elapsed = Math.max(1, now - drag.lastTime);
-          drag.velocity = (drag.lastX - event.clientX) / elapsed;
-          drag.lastX = event.clientX;
-          drag.lastTime = now;
-          viewport.scrollLeft = drag.startScrollLeft - (event.clientX - drag.startX);
-        }}
-        onPointerUp={(event) => {
-          const drag = dragRef.current;
-          const viewport = viewportRef.current;
-          if (!drag || drag.pointerId !== event.pointerId || !viewport) return;
-          dragRef.current = null;
-          let velocity = Math.max(-2.2, Math.min(2.2, drag.velocity * 16));
-          const coast = () => {
-            velocity *= 0.94;
-            if (Math.abs(velocity) < 0.18) {
-              viewport.style.scrollSnapType = "x mandatory";
-              const items = Array.from(viewport.querySelectorAll("li")) as HTMLLIElement[];
-              const nearest = items.reduce((best, item) => Math.abs(item.offsetLeft - viewport.scrollLeft) < Math.abs(best.offsetLeft - viewport.scrollLeft) ? item : best, items[0]);
-              if (nearest) viewport.scrollTo({ left: nearest.offsetLeft, behavior: "smooth" });
-              return;
-            }
-            viewport.scrollLeft += velocity;
-            requestAnimationFrame(coast);
-          };
-          requestAnimationFrame(coast);
-        }}
-        onPointerCancel={() => {
-          dragRef.current = null;
-          if (viewportRef.current) viewportRef.current.style.scrollSnapType = "x mandatory";
-        }}
-        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollPaddingInline: "5vw", cursor: "grab" }}
+
+        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "thin", touchAction: "auto", overscrollBehaviorX: "contain", scrollSnapType: "x proximity", scrollPaddingInline: "11vw", scrollBehavior: "auto" }}
       >
         <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start snap-always" style={{ width: "min(82vw, 560px)" }}>
+            <li key={slide.src} className="w-[78vw] max-w-[560px] flex-none snap-center" style={{ width: "min(78vw, 560px)" }}>
               <img
                 src={slide.src}
                 alt={slide.alt}
@@ -171,7 +128,7 @@ function JewelEditGallery() {
         <button type="button" onClick={() => goToSlide(activeSlide + 1)} disabled={activeSlide === slides.length - 1} aria-label="Next slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">→</button>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        THE JEWEL EDIT · 12 portrait frames · Drag, swipe or use the arrows to explore.
+        THE JEWEL EDIT · 12 portrait frames · Swipe naturally or use the arrows to explore.
       </p>
     </section>
   );
