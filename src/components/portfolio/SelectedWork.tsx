@@ -99,22 +99,21 @@ function JewelEditGallery() {
     <section className="border-t border-rule pt-5">
       <div
         ref={viewportRef}
-        className="jewel-panorama w-full overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-proximity pb-3"
+        className="jewel-panorama relative block w-full min-w-0 max-w-full overflow-x-scroll overflow-y-hidden overscroll-x-contain snap-x snap-mandatory pb-3"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-        onWheel={handleWheel}
-        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "auto", overscrollBehaviorX: "contain", scrollSnapType: "x proximity" }}
+        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "auto", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory" }}
       >
-        <ol className="flex w-max items-start gap-3">
+        <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="flex-none snap-start">
+            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start" style={{ width: "min(82vw, 560px)" }}>
               <img
                 src={slide.src}
                 alt={slide.alt}
                 loading={index < 3 ? "eager" : "lazy"}
                 draggable={false}
-                className="pointer-events-none h-[min(78vh,900px)] w-auto max-w-none select-none object-contain"
+                className="pointer-events-none block h-[min(70dvh,780px)] w-full max-w-none select-none object-contain"
               />
             </li>
           ))}
@@ -1009,17 +1008,8 @@ export function SelectedWork() {
                         frame.classList.add("is-rippling");
                       }}>
                     {project.id === "jewel-edit" ? (
-                      <span className="relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-[#211b20] text-white">
-                        <img src={jewelEditCover} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.035]" />
-                        <span className="absolute inset-0 bg-gradient-to-t from-[#160f18]/90 via-[#160f18]/15 to-transparent" />
-                        <span className="relative z-10 flex items-end justify-between gap-3 p-5 md:p-6">
-                          <span className="flex flex-col gap-2">
-                            <span className="text-[9px] tracking-[0.24em] text-white/80">FASHION EDITORIAL · 12 FRAMES</span>
-                            <span className="font-display text-4xl leading-[0.9] tracking-tight md:text-5xl">THE<br/>JEWEL EDIT</span>
-                            <span className="text-[9px] tracking-[0.2em] text-white/75">A STUDY IN COLOR & ORNAMENT</span>
-                          </span>
-                          <Gem className="mb-1 size-5 shrink-0 text-white/90" aria-hidden="true" />
-                        </span>
+                      <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
+                        <img src={jewelEditCover} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
                       </span>
                     ) : project.id === "chocolate-making" ? (
                       <img
