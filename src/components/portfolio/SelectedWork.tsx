@@ -98,11 +98,11 @@ function JewelEditGallery() {
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "auto", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory" }}
+        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollBehavior: "smooth", scrollPaddingInline: "5vw" }}
       >
         <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start" style={{ width: "min(82vw, 560px)" }}>
+            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start snap-always" style={{ width: "min(82vw, 560px)", transform: activeSlide === index ? "scale(1)" : "scale(0.965)", opacity: activeSlide === index ? 1 : 0.68, filter: activeSlide === index ? "saturate(1)" : "saturate(0.82)", transition: "transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), filter 750ms cubic-bezier(0.22, 1, 0.36, 1)", willChange: "transform, opacity" }}>
               <img
                 src={slide.src}
                 alt={slide.alt}
