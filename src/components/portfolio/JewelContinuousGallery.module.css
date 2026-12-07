@@ -1,0 +1,36 @@
+.gallery {
+  --gallery-ink: #173b30;
+  --gallery-paper: #f2efe6;
+  --gallery-wine: #291520;
+  --gallery-rose: #bd3f68;
+  --gallery-gold: #c8a96d;
+  --gallery-rule: rgba(23, 59, 48, 0.2);
+  width: 100%;
+  min-width: 0;
+  color: var(--gallery-ink);
+}
+.topline { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; min-width:0; margin:0 0 .75rem; padding:0 0 .7rem; border-bottom:1px solid var(--gallery-rule); }
+.chapter,.mode { overflow:hidden; color:var(--gallery-ink); font-size:.68rem; line-height:1.35; text-overflow:ellipsis; white-space:nowrap; }
+.chapter { font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
+.mode { color:#6b7469; font-variant-numeric:tabular-nums; letter-spacing:.08em; text-transform:uppercase; }
+.viewport { width:100%; min-width:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; touch-action:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(200,169,109,.85) rgba(255,255,255,.16); background:var(--gallery-wine); outline:none; }
+.viewport:focus-visible { outline:2px solid var(--gallery-rose); outline-offset:3px; }
+.track { display:flex; width:max-content; min-width:100%; margin:0; padding:0; list-style:none; gap:0; direction:ltr; }
+.frame { position:relative; flex:0 0 clamp(260px,42vw,520px); width:clamp(260px,42vw,520px); min-width:0; aspect-ratio:560 / 770; overflow:hidden; margin:0; padding:0; background:var(--gallery-wine); scroll-snap-align:start; }
+.image { display:block; width:100%; height:100%; object-fit:contain; object-position:center; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.controls { display:flex; align-items:center; gap:.65rem; min-width:0; margin-top:.8rem; }
+.arrow { display:grid; flex:0 0 2.35rem; width:2.35rem; height:2.35rem; place-items:center; border:1px solid var(--gallery-rule); border-radius:50%; background:transparent; color:var(--gallery-ink); font:inherit; font-size:1rem; cursor:pointer; transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease; }
+.arrow:hover:not(:disabled) { border-color:var(--gallery-ink); background:var(--gallery-ink); color:var(--gallery-paper); }
+.arrow:focus-visible { outline:2px solid var(--gallery-rose); outline-offset:3px; }
+.arrow:disabled { opacity:.35; cursor:default; }
+.counter { flex:0 0 auto; min-width:4.3rem; color:var(--gallery-ink); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.72rem; font-variant-numeric:tabular-nums; letter-spacing:.1em; text-align:center; white-space:nowrap; }
+.progressTrack { position:relative; flex:1 1 auto; height:2px; min-width:2.5rem; margin-left:auto; overflow:hidden; background:rgba(23,59,48,.16); }
+.progressFill { position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg,var(--gallery-rose),var(--gallery-gold)); transition:width 180ms ease-out; }
+@media (max-width:640px) {
+  .topline { margin-bottom:.55rem; padding-bottom:.55rem; }
+  .chapter,.mode { font-size:.6rem; letter-spacing:.08em; }
+  .frame { flex-basis:min(82vw,420px); width:min(82vw,420px); }
+  .controls { gap:.5rem; margin-top:.65rem; }
+  .arrow { flex-basis:2.15rem; width:2.15rem; height:2.15rem; }
+}
+@media (prefers-reduced-motion:reduce) { .arrow,.progressFill { transition:none; } }
