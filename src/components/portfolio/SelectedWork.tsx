@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import galleryStyles from "./JewelContinuousGallery.module.css";
 import { ArrowUpRight, BookOpen, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,69 +66,113 @@ function JewelEditGallery() {
   ];
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const syncPosition = () => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-    if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${viewport.scrollLeft / maxScroll})`;
-    }
     const items = Array.from(viewport.querySelectorAll("li"));
     let nearest = 0;
     let distance = Number.POSITIVE_INFINITY;
     items.forEach((item, index) => {
       const current = Math.abs((item as HTMLLIElement).offsetLeft - viewport.scrollLeft);
-      if (current < distance) { distance = current; nearest = index; }
+      if (current < distance) {
+        distance = current;
+        nearest = index;
+      }
     });
-    setActiveSlide((current) => (current === nearest ? current : nearest));
+    setActiveSlide((current) => current === nearest ? current : nearest);
   };
+
+  useEffect(() => {
+    const handleResize = () => syncPosition();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const goToSlide = (index: number) => {
     const viewport = viewportRef.current;
-    const item = viewport?.querySelectorAll("li")[Math.max(0, Math.min(slides.length - 1, index))] as HTMLLIElement | undefined;
-    if (viewport && item) viewport.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
+    const item = viewport?.querySelectorAll("li")[
+      Math.max(0, Math.min(slides.length - 1, index))
+    ] as HTMLLIElement | undefined;
+    if (!viewport || !item) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    viewport.scrollTo({
+      left: item.offsetLeft,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
   };
 
-
-
   return (
-    <section className="w-full min-w-0 border-t border-rule pt-5">
+    <section className={galleryStyles.gallery} aria-label="THE JEWEL EDIT">
+      <div className={galleryStyles.topline}>
+        <span className={galleryStyles.chapter}>THE JEWEL EDIT</span>
+        <span className={galleryStyles.mode}>FRAME {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
+      </div>
       <div
         ref={viewportRef}
-        className="jewel-panorama w-full min-w-0 overflow-x-auto overscroll-x-contain touch-pan-x snap-x snap-mandatory pb-3"
+        className={galleryStyles.viewport}
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            goToSlide(activeSlide + 1);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            goToSlide(activeSlide - 1);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            goToSlide(0);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            goToSlide(slides.length - 1);
+          }
+        }}
       >
-        <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
+        <ol className={galleryStyles.track}>
           {slides.map((slide, index) => (
-            <li key={slide.src} className="w-[78vw] max-w-[560px] flex-none snap-center">
+            <li key={slide.src} className={galleryStyles.frame}>
               <img
                 src={slide.src}
                 alt={slide.alt}
                 loading={index < 3 ? "eager" : "lazy"}
                 draggable={false}
-                className="pointer-events-none block h-[min(70dvh,780px)] w-full object-contain"
+                className={galleryStyles.image}
               />
             </li>
           ))}
         </ol>
       </div>
-      <div className="mt-4 flex items-center gap-4">
-        <button type="button" onClick={() => goToSlide(activeSlide - 1)} disabled={activeSlide === 0} aria-label="Previous slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">←</button>
-        <div className="min-w-0 flex-1">
-          <div className="h-px w-full overflow-hidden bg-rule">
-            <div ref={progressBarRef} className="h-full origin-left bg-foreground" style={{ transform: "scaleX(0)" }} />
-          </div>
+      <div className={galleryStyles.controls}>
+        <button
+          type="button"
+          onClick={() => goToSlide(activeSlide - 1)}
+          disabled={activeSlide === 0}
+          aria-label="Previous slide"
+          className={galleryStyles.arrow}
+        >
+          ←
+        </button>
+        <span className={galleryStyles.counter}>
+          {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+        </span>
+        <div className={galleryStyles.progressTrack} aria-hidden="true">
+          <div
+            className={galleryStyles.progressFill}
+            style={{ width: `${((activeSlide + 1) / slides.length) * 100}%` }}
+          />
         </div>
-        <span className="min-w-[4.5rem] text-center font-mono text-xs tabular-nums text-muted-foreground">{String(activeSlide + 1).padStart(2, "0")} <span className="opacity-50">/</span> 12</span>
-        <button type="button" onClick={() => goToSlide(activeSlide + 1)} disabled={activeSlide === slides.length - 1} aria-label="Next slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">→</button>
+        <button
+          type="button"
+          onClick={() => goToSlide(activeSlide + 1)}
+          disabled={activeSlide === slides.length - 1}
+          aria-label="Next slide"
+          className={galleryStyles.arrow}
+        >
+          →
+        </button>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        THE JEWEL EDIT · 12 portrait frames · Swipe naturally or use the arrows to explore.
-      </p>
     </section>
   );
 }
