@@ -88,12 +88,7 @@ function JewelEditGallery() {
     if (viewport && item) viewport.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
   };
 
-  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    const viewport = viewportRef.current;
-    if (!viewport || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    event.preventDefault();
-    viewport.scrollBy({ left: event.deltaY, behavior: "smooth" });
-  };
+
 
   return (
     <section className="border-t border-rule pt-5">
