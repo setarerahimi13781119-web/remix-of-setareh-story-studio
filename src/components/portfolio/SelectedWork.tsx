@@ -88,23 +88,53 @@ function JewelEditGallery() {
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
-    dragRef.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft, lastX: event.clientX, lastTime: performance.now(), velocity: 0 };
-    viewport.setPointerCapture(event.pointerId);
-    viewport.classList.add("is-dragging");
+    dragRef.current = {
+      active: true,
+      startX: event.clientX,
+      startY: event.clientY,
+      scrollLeft: viewport.scrollLeft,
+      lastX: event.clientX,
+      lastTime: performance.now(),
+      velocity: 0,
+      axis: event.pointerType === "mouse" ? "x" : null,
+      pointerId: event.pointerId,
+    };
+    if (event.pointerType === "mouse") {
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add("is-dragging");
+    }
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const viewport = viewportRef.current;
-    if (!dragRef.current.active || !viewport) return;
+    const drag = dragRef.current;
+    if (!drag.active || !viewport) return;
+
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+
+    // On touch, let vertical gestures scroll the page; take over only clear horizontal swipes.
+    if (!drag.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        drag.active = false;
+        return;
+      }
+      drag.axis = "x";
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add("is-dragging");
+    }
+    if (drag.axis !== "x") return;
+
     const now = performance.now();
-    const elapsed = Math.max(1, now - dragRef.current.lastTime);
-    dragRef.current.velocity = (event.clientX - dragRef.current.lastX) / elapsed;
-    dragRef.current.lastX = event.clientX;
-    dragRef.current.lastTime = now;
-    viewport.scrollLeft = dragRef.current.scrollLeft - (event.clientX - dragRef.current.startX);
+    const elapsed = Math.max(1, now - drag.lastTime);
+    drag.velocity = (event.clientX - drag.lastX) / elapsed;
+    drag.lastX = event.clientX;
+    drag.lastTime = now;
+    viewport.scrollLeft = drag.scrollLeft - dx;
   };
 
   const stopDragging = () => {
@@ -137,7 +167,7 @@ function JewelEditGallery() {
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
         onLostPointerCapture={stopDragging}
-        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x pan-y" }}
+        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-y", overscrollBehaviorX: "contain" }}
       >
         <ol className="flex w-max items-start gap-3">
           {slides.map((slide, index) => (
