@@ -47,27 +47,43 @@ const khanehShalvarImages = [
 ];
 
 function JewelEditGallery() {
+  const slides = [
+    { src: "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 01 of 12" },
+    { src: "https://uc66dca4689a41032b2182ad5bad.previews.dropboxusercontent.com/p/thumb/ADQwy28kRGb8HFU9bSpTJiMI7OPAvEIA-BNrnxEcmIDnHB4snpINSrJc9fExrGmlZ7ik3wunRl2Sasjsk3ddg5niDOD52rYpU4RcWF-Ndkaf25yaETlNjIynSl43U6kFYiQMqChSyi7_GdgD-NBa4eUXZ4Wi2F9e8SpwlxE5QTNZSF3kYW2kuROBqvqamMt0hWMzit4MJMg9nNZ5JGmUPQAACQvnFAj5-8XlOFF8DvGiYQtsG2naQMgUOE2znYJNvdUCL9vah8-ogJvXbTvS9Wur8Z50zgHip0hNpCVt89xO1Q/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 02 of 12" },
+    { src: "https://uc964bd2fff3cf9f6ff2041aafec.previews.dropboxusercontent.com/p/thumb/ADRXR8feiGLW6XY44UF4owZUryFpp3qb7dk34cLV1gaLw3nkrByjXWghp-zP-EJzSzwIVOzR-goiGfHW5PV7AzChkTGi6Aoyde1gBW0T5xOWRSKBz6unSGiMn_CUoBbWmc4zkkyuHt8qPLGVuHXo8h-jZR8HciYxxnNOTM23Ouv6oXIzLk3FVZw-vyfJyQGCRkkM5zQoXiZkSAXKZSfF_nYWuI4D_dcNItXqBuxmHjNKlTJCZtvJm4qlBLAi5B_F7iKan87nm_OFq-xkkB6IbFe4pHNluWKAnVq2ruTzrV2-iQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 03 of 12" },
+    { src: "https://ucc7acb05ced1039e765b816d5c3.previews.dropboxusercontent.com/p/thumb/ADRUL8svwUF_1GiDHb4g88P3hC5SIDlMXLX8E3ciqbKqkN9oUxd2kIKsvxpzXKCfbrqD4x_bjQf257ZOtqbig_hXJQlksqqsd4eVndM2hTFrDgRXiCgWmTj7xwVwdR1qSF-lkPyARciHt5XQxRnJ5Cti2069RWpcEKlm2M6T_1RMbI2pRUhg_Q0nLyNJ5dK98ek2V-01SMwH6tl24C16nieOP-TqQ_7HhnsgkUmzdU9icGbJ0HtTFuv82kyQm2WFR5UTfy1SM4cKNe7C9LgWhETBiBIUMbM2_lbrBKJPxHP4LQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 04 of 12" },
+    { src: "https://uccac8551c818940da5ebcccc02f.previews.dropboxusercontent.com/p/thumb/ADTH04ZH-uTP2ZjXFNPNK5vYAYwZMaBWvxgMNjZDujI60DrZUjnxYHEGYXJiTCWURu8adxmoqMxGa7M1L-LAysOA26JcV5tGH3mQQGjyFy4hQRlF14vMtC3x-n-dpSzTzyHOu8qD6v_nYqqxQlkVztv5K5nX8Tv_KGNdHTQMiax_eVyYwjHk-nACw2sxEN5yQ3bS-Z0A5rlv6JxJHevwWHd8vo89wW9hrKnaSYSFFcK7CBGwIUXUPqqdI9vgB64eA98EN5-Iv6e5cIl_tqhJtleB2a01HNxeSbGFBvpJoox3eg/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 05 of 12" },
+    { src: "https://uc3f84f4469355bacc65ec9cd417.previews.dropboxusercontent.com/p/thumb/ADRqcrwneHsU_skXPBMgPoQ4nktWzHTxOotHvnqbYTm70ywgHSQlE0duhafKDVBAY0UZx2D7Bsg4HzPsnUfQUm090-dfo6LHmJWwmy7sWbkA14CIEprRDynbTue1giiZGdja0zPEATZhfDZsmFr55C0Cl1aT-0f22udwXPbeqtIjyJ8W8aFO5fWh7s3n9HAo_cTT0nVnlUiR6hmU78eNKEmocjt2m855bcbycmz_RHyJ473zFeGnZY6dNcN22K9ffxbPW_qApH5U7QwBiUFKl6ejws-111NwcmwUaPyGo0kyaA/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 06 of 12" },
+    { src: "https://uc458f771b6b4bf96057cf891183.previews.dropboxusercontent.com/p/thumb/ADSv9DPFRRPs60NMIaygDDwi3kOI8ziUzjPGPXpkQYJnzQsvEOCcYGGlV45E3RJbBOmVfJaeeqIxQBEGqWW9oy5gNhhQCfgfvc2S5n0mWIxMuxLtwRr90ZOMcwoSN0vIJSe8KjfNUS3ZGY667CwAUGq6-ozUi3-1ksZvpxvr7TYdOXQpUJL72jDMqSb25KcdzT5z6ATHwNnAV-I1plCvcDfpL055gN9UDbtEtnWU0bXLrBzxY_UY5pBlkMcZKsObV-pQmRosamQC4WiHyN9DuLr41h_-u7x2YvaTHS369nzt2A/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 07 of 12" },
+    { src: "https://uc8d24ea77c7bc92e677cbace031.previews.dropboxusercontent.com/p/thumb/ADSZ8CFeQlppmrDt6Zr7FLIE6AgvFOoapeAtP9_ENzklpclH9meXbuvzwHnZu_Pz9iLEENIWSFm4u_ESDSmtBLGgWOox0pWO-i2vqEup9ex5cW26hvfRXBKKWDWrGyLoTpo6nzrkJ723sfokf8Y1wCqJslNz1W7Zo1kVwrOnpYWp4PPngqVMQ6icuIOd-_ElwebPUrD2pqbp6p9t69BJtKpWbH2JHV8ye9asL4Pfs9fXnZNeJM-voms2MadU4kD4_wRg30kaxPstpZYKCapUTHGc6XYzP9hPSfOsgttqkTQQ7g/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 08 of 12" },
+    { src: "https://uc856cbb9d30e5fb5ec296e40210.previews.dropboxusercontent.com/p/thumb/ADTMZTZrQNw-hlYvFG2lgLDTZQ7lewsWB03p1WSeCdZREZDr9pDCv6Z8kjuLe1oYAo-CzKbU9zhuH6OmyU-b5Svfng6qybLfprrcxBE2JnElZQoXsBufsb4QISe1YUD2VKRMAgSnrzyOSLQJy9lFe1UokVhzUEzzRNVfSEjpcNzCi3tMFpBepWu7Evi15O5CvwU9PyOJxo6ODCQkwfvMD1fo3uCqePd8odOjoy_ino0w2BHgBtosbkVVgFUeGutJHip0wvla_VOzW96NFXSWdL1XB8fztvWW6vRPJabqDklihw/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 09 of 12" },
+    { src: "https://uc10fea3df6da77ae5f631919b60.previews.dropboxusercontent.com/p/thumb/ADTkI8jr4aiityB8ap2LJLNPts0yMeDYPzzllWYjh3-OetM8dbeR20cbuz-aJNwiIB7OXM7r-cznjux8LctF8ScGij0caRDW698s_15_hVayb9bHUhe05epohnbTJus3YVDAsIMjsjTM3nhwIDV__uSyv7ukTbUq__VWdL6zeDS6zguOL-t2WqSSkOjUyBgd51RylzaSHyOkpMjxEXwPptcdKapVRskYTfvjwvesfucx0fmdZbdg9l0cJ38j6zLiIX0ICwCSLE1sJEl04x_MJp4a_toCGgELW0qlK0RXN0jh_Q/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 10 of 12" },
+    { src: "https://uc59983602e959420a5a9886371c.previews.dropboxusercontent.com/p/thumb/ADQUUKTfSmETUc0zcMmDToxwV-UbAe9i1c9Zg2GmSInD8aXav0P35iR4X_3O0d0xdcf0Bk7gBcyYC-LmXlmbK3y_CaH1-CAcvpgHvzWZul97vdPqJWBMZqafJ-vTnIdlumIkGKgme0Jupi1zTHlAH7srE6IQ_od0GSYnvIH_kSeI-oNWIstMgNLZZoSCBI-V91UTYaqhDL48q1uo6jtzeliWcuNLacHP3iD2VILPSv1eu3_LYaEZCH0xgSPqOEW9D8_E--R4JjbcMGVJ_Hv6gKDisKGkpdCsuqSqCrdVLD5FUg/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 11 of 12" },
+    { src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 12 of 12" }
+  ];
+
   return (
     <section className="border-t border-rule pt-5">
-      <div className="mx-auto w-full max-w-[540px] overflow-hidden border border-rule bg-[#21132d]">
-        <iframe
-          src="https://www.canva.com/design/DAHdEIJiAaQ/view?embed"
-          title="THE JEWEL EDIT — 12-slide fashion editorial"
-          loading="lazy"
-          allowFullScreen
-          className="aspect-[9/16] w-full"
-        />
-      </div>
-      <a
-        href="https://www.canva.com/d/1OwqxosdkrTtCZU"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+      <div
+        className="w-full overflow-x-auto overscroll-x-contain pb-4"
+        aria-label="THE JEWEL EDIT horizontal slide gallery"
       >
-        Open the complete 12-slide editorial <ArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
+        <ol className="flex w-max items-start gap-3">
+          {slides.map((slide, index) => (
+            <li key={slide.src} className="flex-none">
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                loading={index < 3 ? "eager" : "lazy"}
+                draggable={false}
+                className="h-[min(78vh,900px)] w-auto max-w-none object-contain"
+              />
+            </li>
+          ))}
+        </ol>
+      </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Rose · Sapphire · Gold · Emerald — 12 slides, presented in the original landscape format.
+        12 portrait slides · Scroll horizontally or swipe to explore the complete editorial.
       </p>
     </section>
   );
