@@ -62,49 +62,82 @@ function JewelEditGallery() {
     { src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 12 of 12" }
   ];
   const viewportRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, lastX: 0, lastTime: 0, velocity: 0 });
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [progress, setProgress] = useState(0);
+
+  const syncPosition = () => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+    setProgress(viewport.scrollLeft / maxScroll);
+    const items = Array.from(viewport.querySelectorAll("li"));
+    let nearest = 0;
+    let distance = Number.POSITIVE_INFINITY;
+    items.forEach((item, index) => {
+      const current = Math.abs((item as HTMLLIElement).offsetLeft - viewport.scrollLeft);
+      if (current < distance) { distance = current; nearest = index; }
+    });
+    setActiveSlide(nearest);
+  };
+
+  const goToSlide = (index: number) => {
+    const viewport = viewportRef.current;
+    const item = viewport?.querySelectorAll("li")[Math.max(0, Math.min(slides.length - 1, index))] as HTMLLIElement | undefined;
+    if (viewport && item) viewport.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
+  };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
-    dragRef.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft };
+    dragRef.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft, lastX: event.clientX, lastTime: performance.now(), velocity: 0 };
     viewport.setPointerCapture(event.pointerId);
     viewport.classList.add("is-dragging");
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active || !viewportRef.current) return;
-    viewportRef.current.scrollLeft =
-      dragRef.current.scrollLeft - (event.clientX - dragRef.current.startX);
+    const viewport = viewportRef.current;
+    if (!dragRef.current.active || !viewport) return;
+    const now = performance.now();
+    const elapsed = Math.max(1, now - dragRef.current.lastTime);
+    dragRef.current.velocity = (event.clientX - dragRef.current.lastX) / elapsed;
+    dragRef.current.lastX = event.clientX;
+    dragRef.current.lastTime = now;
+    viewport.scrollLeft = dragRef.current.scrollLeft - (event.clientX - dragRef.current.startX);
   };
 
   const stopDragging = () => {
+    const viewport = viewportRef.current;
+    if (!viewport || !dragRef.current.active) return;
+    const momentum = Math.max(-950, Math.min(950, -dragRef.current.velocity * 360));
     dragRef.current.active = false;
-    viewportRef.current?.classList.remove("is-dragging");
+    viewport.classList.remove("is-dragging");
+    if (Math.abs(momentum) > 35) viewport.scrollBy({ left: momentum, behavior: "smooth" });
   };
 
   const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
     const viewport = viewportRef.current;
     if (!viewport || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
-    viewport.scrollLeft += event.deltaY;
+    viewport.scrollBy({ left: event.deltaY, behavior: "smooth" });
   };
 
   return (
     <section className="border-t border-rule pt-5">
       <div
         ref={viewportRef}
-        className="w-full cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain pb-4 active:cursor-grabbing"
+        className="jewel-panorama w-full overflow-x-auto overflow-y-hidden overscroll-x-contain pb-3"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
+        onScroll={syncPosition}
         onWheel={handleWheel}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
         onLostPointerCapture={stopDragging}
-        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "thin" }}
+        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x pan-y" }}
       >
         <ol className="flex w-max items-start gap-3">
           {slides.map((slide, index) => (
@@ -120,8 +153,18 @@ function JewelEditGallery() {
           ))}
         </ol>
       </div>
+      <div className="mt-4 flex items-center gap-4">
+        <button type="button" onClick={() => goToSlide(activeSlide - 1)} disabled={activeSlide === 0} aria-label="Previous slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">←</button>
+        <div className="min-w-0 flex-1">
+          <div className="h-px w-full overflow-hidden bg-rule">
+            <div className="h-full origin-left bg-foreground transition-transform duration-300 ease-out" style={{ transform: `scaleX(${progress})` }} />
+          </div>
+        </div>
+        <span className="min-w-[4.5rem] text-center font-mono text-xs tabular-nums text-muted-foreground">{String(activeSlide + 1).padStart(2, "0")} <span className="opacity-50">/</span> 12</span>
+        <button type="button" onClick={() => goToSlide(activeSlide + 1)} disabled={activeSlide === slides.length - 1} aria-label="Next slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">→</button>
+      </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        12 portrait slides · Drag or scroll horizontally to explore the complete editorial.
+        THE JEWEL EDIT · 12 portrait frames · Drag, swipe or use the arrows to explore.
       </p>
     </section>
   );
