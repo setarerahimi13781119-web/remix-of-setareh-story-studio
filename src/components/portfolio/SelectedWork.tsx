@@ -46,9 +46,11 @@ const khanehShalvarImages = [
   { src: "https://www.dropbox.com/scl/fi/pfyvapnem382ce2tm2q34/IMG_20261113_211945_305.jpg?rlkey=66ozr21hu7uilf5tqsxgwkcc9&raw=1", alt: "Khaneh Shalvar autumn campaign visual 07" },
 ];
 
+const jewelEditCover = "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg";
+
 function JewelEditGallery() {
   const slides = [
-    { src: "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 01 of 12" },
+    { src: jewelEditCover, alt: "THE JEWEL EDIT — editorial slide 01 of 12" },
     { src: "https://uc66dca4689a41032b2182ad5bad.previews.dropboxusercontent.com/p/thumb/ADQwy28kRGb8HFU9bSpTJiMI7OPAvEIA-BNrnxEcmIDnHB4snpINSrJc9fExrGmlZ7ik3wunRl2Sasjsk3ddg5niDOD52rYpU4RcWF-Ndkaf25yaETlNjIynSl43U6kFYiQMqChSyi7_GdgD-NBa4eUXZ4Wi2F9e8SpwlxE5QTNZSF3kYW2kuROBqvqamMt0hWMzit4MJMg9nNZ5JGmUPQAACQvnFAj5-8XlOFF8DvGiYQtsG2naQMgUOE2znYJNvdUCL9vah8-ogJvXbTvS9Wur8Z50zgHip0hNpCVt89xO1Q/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 02 of 12" },
     { src: "https://uc964bd2fff3cf9f6ff2041aafec.previews.dropboxusercontent.com/p/thumb/ADRXR8feiGLW6XY44UF4owZUryFpp3qb7dk34cLV1gaLw3nkrByjXWghp-zP-EJzSzwIVOzR-goiGfHW5PV7AzChkTGi6Aoyde1gBW0T5xOWRSKBz6unSGiMn_CUoBbWmc4zkkyuHt8qPLGVuHXo8h-jZR8HciYxxnNOTM23Ouv6oXIzLk3FVZw-vyfJyQGCRkkM5zQoXiZkSAXKZSfF_nYWuI4D_dcNItXqBuxmHjNKlTJCZtvJm4qlBLAi5B_F7iKan87nm_OFq-xkkB6IbFe4pHNluWKAnVq2ruTzrV2-iQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 03 of 12" },
     { src: "https://ucc7acb05ced1039e765b816d5c3.previews.dropboxusercontent.com/p/thumb/ADRUL8svwUF_1GiDHb4g88P3hC5SIDlMXLX8E3ciqbKqkN9oUxd2kIKsvxpzXKCfbrqD4x_bjQf257ZOtqbig_hXJQlksqqsd4eVndM2hTFrDgRXiCgWmTj7xwVwdR1qSF-lkPyARciHt5XQxRnJ5Cti2069RWpcEKlm2M6T_1RMbI2pRUhg_Q0nLyNJ5dK98ek2V-01SMwH6tl24C16nieOP-TqQ_7HhnsgkUmzdU9icGbJ0HtTFuv82kyQm2WFR5UTfy1SM4cKNe7C9LgWhETBiBIUMbM2_lbrBKJPxHP4LQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 04 of 12" },
@@ -62,7 +64,6 @@ function JewelEditGallery() {
     { src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 12 of 12" }
   ];
   const viewportRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, lastX: 0, lastTime: 0, velocity: 0 });
   const [activeSlide, setActiveSlide] = useState(0);
   const [progress, setProgress] = useState(0);
 
@@ -87,65 +88,6 @@ function JewelEditGallery() {
     if (viewport && item) viewport.scrollTo({ left: item.offsetLeft, behavior: "smooth" });
   };
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    dragRef.current = {
-      active: true,
-      startX: event.clientX,
-      startY: event.clientY,
-      scrollLeft: viewport.scrollLeft,
-      lastX: event.clientX,
-      lastTime: performance.now(),
-      velocity: 0,
-      axis: event.pointerType === "mouse" ? "x" : null,
-      pointerId: event.pointerId,
-    };
-    if (event.pointerType === "mouse") {
-      viewport.setPointerCapture(event.pointerId);
-      viewport.classList.add("is-dragging");
-    }
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const viewport = viewportRef.current;
-    const drag = dragRef.current;
-    if (!drag.active || !viewport) return;
-
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-
-    // On touch, let vertical gestures scroll the page; take over only clear horizontal swipes.
-    if (!drag.axis) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return;
-      if (Math.abs(dy) > Math.abs(dx)) {
-        drag.active = false;
-        return;
-      }
-      drag.axis = "x";
-      viewport.setPointerCapture(event.pointerId);
-      viewport.classList.add("is-dragging");
-    }
-    if (drag.axis !== "x") return;
-
-    const now = performance.now();
-    const elapsed = Math.max(1, now - drag.lastTime);
-    drag.velocity = (event.clientX - drag.lastX) / elapsed;
-    drag.lastX = event.clientX;
-    drag.lastTime = now;
-    viewport.scrollLeft = drag.scrollLeft - dx;
-  };
-
-  const stopDragging = () => {
-    const viewport = viewportRef.current;
-    if (!viewport || !dragRef.current.active) return;
-    const momentum = Math.max(-950, Math.min(950, -dragRef.current.velocity * 360));
-    dragRef.current.active = false;
-    viewport.classList.remove("is-dragging");
-    if (Math.abs(momentum) > 35) viewport.scrollBy({ left: momentum, behavior: "smooth" });
-  };
-
   const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
     const viewport = viewportRef.current;
     if (!viewport || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -157,21 +99,16 @@ function JewelEditGallery() {
     <section className="border-t border-rule pt-5">
       <div
         ref={viewportRef}
-        className="jewel-panorama w-full overflow-x-auto overflow-y-hidden overscroll-x-contain pb-3"
+        className="jewel-panorama w-full overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-proximity pb-3"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
         onWheel={handleWheel}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={stopDragging}
-        onPointerCancel={stopDragging}
-        onLostPointerCapture={stopDragging}
-        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-y", overscrollBehaviorX: "contain" }}
+        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "auto", overscrollBehaviorX: "contain", scrollSnapType: "x proximity" }}
       >
         <ol className="flex w-max items-start gap-3">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="flex-none">
+            <li key={slide.src} className="flex-none snap-start">
               <img
                 src={slide.src}
                 alt={slide.alt}
@@ -1072,18 +1009,16 @@ export function SelectedWork() {
                         frame.classList.add("is-rippling");
                       }}>
                     {project.id === "jewel-edit" ? (
-                      <span className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden bg-[radial-gradient(ellipse_at_75%_25%,#9c456a_0%,transparent_38%),linear-gradient(135deg,#21132d_0%,#4b2148_52%,#152e2b_100%)] p-6 text-[#fff1e8]">
-                        <span className="eyebrow flex items-center justify-between text-[#f4d8c8]">
-                          <span>FASHION EDITORIAL</span>
-                          <span>01 — 12</span>
-                        </span>
-                        <span className="relative z-10 flex flex-col gap-2">
-                          <span className="font-display text-4xl leading-[0.95] tracking-tight md:text-5xl">THE<br/>JEWEL<br/>EDIT</span>
-                          <span className="text-[10px] tracking-[0.28em] text-[#e7c7a2]">ROSE · SAPPHIRE · GOLD · EMERALD</span>
-                        </span>
-                        <span className="flex items-center justify-between border-t border-[#e7c7a2]/50 pt-3 text-[10px] tracking-[0.2em] text-[#f4d8c8]">
-                          <span>ONE NIGHT · FOUR JEWELS</span>
-                          <Gem className="size-5" aria-hidden="true" />
+                      <span className="relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-[#211b20] text-white">
+                        <img src={jewelEditCover} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.035]" />
+                        <span className="absolute inset-0 bg-gradient-to-t from-[#160f18]/90 via-[#160f18]/15 to-transparent" />
+                        <span className="relative z-10 flex items-end justify-between gap-3 p-5 md:p-6">
+                          <span className="flex flex-col gap-2">
+                            <span className="text-[9px] tracking-[0.24em] text-white/80">FASHION EDITORIAL · 12 FRAMES</span>
+                            <span className="font-display text-4xl leading-[0.9] tracking-tight md:text-5xl">THE<br/>JEWEL EDIT</span>
+                            <span className="text-[9px] tracking-[0.2em] text-white/75">A STUDY IN COLOR & ORNAMENT</span>
+                          </span>
+                          <Gem className="mb-1 size-5 shrink-0 text-white/90" aria-hidden="true" />
                         </span>
                       </span>
                     ) : project.id === "chocolate-making" ? (
