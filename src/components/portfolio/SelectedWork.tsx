@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,12 +61,50 @@ function JewelEditGallery() {
     { src: "https://uc59983602e959420a5a9886371c.previews.dropboxusercontent.com/p/thumb/ADQUUKTfSmETUc0zcMmDToxwV-UbAe9i1c9Zg2GmSInD8aXav0P35iR4X_3O0d0xdcf0Bk7gBcyYC-LmXlmbK3y_CaH1-CAcvpgHvzWZul97vdPqJWBMZqafJ-vTnIdlumIkGKgme0Jupi1zTHlAH7srE6IQ_od0GSYnvIH_kSeI-oNWIstMgNLZZoSCBI-V91UTYaqhDL48q1uo6jtzeliWcuNLacHP3iD2VILPSv1eu3_LYaEZCH0xgSPqOEW9D8_E--R4JjbcMGVJ_Hv6gKDisKGkpdCsuqSqCrdVLD5FUg/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 11 of 12" },
     { src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 12 of 12" }
   ];
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragRef.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft };
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("is-dragging");
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active || !viewportRef.current) return;
+    viewportRef.current.scrollLeft =
+      dragRef.current.scrollLeft - (event.clientX - dragRef.current.startX);
+  };
+
+  const stopDragging = () => {
+    dragRef.current.active = false;
+    viewportRef.current?.classList.remove("is-dragging");
+  };
+
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    const viewport = viewportRef.current;
+    if (!viewport || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    viewport.scrollLeft += event.deltaY;
+  };
 
   return (
     <section className="border-t border-rule pt-5">
       <div
-        className="w-full overflow-x-auto overscroll-x-contain pb-4"
+        ref={viewportRef}
+        className="w-full cursor-grab overflow-x-auto overflow-y-hidden overscroll-x-contain pb-4 active:cursor-grabbing"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
+        tabIndex={0}
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onLostPointerCapture={stopDragging}
+        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "thin" }}
       >
         <ol className="flex w-max items-start gap-3">
           {slides.map((slide, index) => (
@@ -76,19 +114,18 @@ function JewelEditGallery() {
                 alt={slide.alt}
                 loading={index < 3 ? "eager" : "lazy"}
                 draggable={false}
-                className="h-[min(78vh,900px)] w-auto max-w-none object-contain"
+                className="pointer-events-none h-[min(78vh,900px)] w-auto max-w-none select-none object-contain"
               />
             </li>
           ))}
         </ol>
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        12 portrait slides · Scroll horizontally or swipe to explore the complete editorial.
+        12 portrait slides · Drag or scroll horizontally to explore the complete editorial.
       </p>
     </section>
   );
 }
-
 function TurquoiseJewelryGallery() {
   return (
     <figure className="border-t border-rule pt-5">
