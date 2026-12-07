@@ -93,7 +93,7 @@ function JewelEditGallery() {
 
 
   return (
-    <section className="border-t border-rule pt-5">
+    <section className="w-full min-w-0 border-t border-rule pt-5">
       <div
         ref={viewportRef}
         className="jewel-panorama relative block w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-proximity pb-3"
