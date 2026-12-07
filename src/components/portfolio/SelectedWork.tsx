@@ -66,6 +66,7 @@ function JewelEditGallery() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ pointerId: number; startX: number; startScrollLeft: number } | null>(null);
 
   const syncPosition = () => {
     const viewport = viewportRef.current;
@@ -100,7 +101,24 @@ function JewelEditGallery() {
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollPaddingInline: "5vw" }}
+        onPointerDown={(event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          const viewport = viewportRef.current;
+          if (!viewport) return;
+          dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startScrollLeft: viewport.scrollLeft };
+          viewport.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          const drag = dragRef.current;
+          const viewport = viewportRef.current;
+          if (!drag || !viewport || drag.pointerId !== event.pointerId) return;
+          viewport.scrollLeft = drag.startScrollLeft - (event.clientX - drag.startX);
+        }}
+        onPointerUp={(event) => {
+          if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+        }}
+        onPointerCancel={() => { dragRef.current = null; }}
+        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollPaddingInline: "5vw", cursor: "grab" }}
       >
         <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
