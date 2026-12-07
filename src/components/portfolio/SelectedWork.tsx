@@ -49,13 +49,13 @@ const khanehShalvarImages = [
 function JewelEditGallery() {
   return (
     <section className="border-t border-rule pt-5">
-      <div className="overflow-hidden border border-rule bg-[#21132d]">
+      <div className="mx-auto w-full max-w-[540px] overflow-hidden border border-rule bg-[#21132d]">
         <iframe
           src="https://www.canva.com/design/DAHdEIJiAaQ/view?embed"
           title="THE JEWEL EDIT — 12-slide fashion editorial"
           loading="lazy"
           allowFullScreen
-          className="aspect-video w-full"
+          className="aspect-[9/16] w-full"
         />
       </div>
       <a
@@ -1126,7 +1126,7 @@ export function SelectedWork() {
                   {project.id === "nikmehr" && <PageLinks />}
                 </div>
               </article>
-              <DialogContent className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10">
+              <DialogContent className={`z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${project.id === "jewel-edit" ? "max-w-[min(96vw,900px)]" : "max-w-3xl"} gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10`}>
                 <p className="eyebrow pr-8">
                   {project.category} ·{" "}
                   {project.status === "exploration"
