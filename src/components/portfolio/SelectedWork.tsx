@@ -65,13 +65,15 @@ function JewelEditGallery() {
   ];
   const viewportRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const syncPosition = () => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-    setProgress(viewport.scrollLeft / maxScroll);
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${viewport.scrollLeft / maxScroll})`;
+    }
     const items = Array.from(viewport.querySelectorAll("li"));
     let nearest = 0;
     let distance = Number.POSITIVE_INFINITY;
@@ -79,7 +81,7 @@ function JewelEditGallery() {
       const current = Math.abs((item as HTMLLIElement).offsetLeft - viewport.scrollLeft);
       if (current < distance) { distance = current; nearest = index; }
     });
-    setActiveSlide(nearest);
+    setActiveSlide((current) => (current === nearest ? current : nearest));
   };
 
   const goToSlide = (index: number) => {
@@ -98,11 +100,11 @@ function JewelEditGallery() {
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollBehavior: "smooth", scrollPaddingInline: "5vw" }}
+        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "none", touchAction: "pan-x", overscrollBehaviorX: "contain", scrollSnapType: "x mandatory", scrollPaddingInline: "5vw" }}
       >
         <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start snap-always" style={{ width: "min(82vw, 560px)", transform: activeSlide === index ? "scale(1)" : "scale(0.965)", opacity: activeSlide === index ? 1 : 0.68, filter: activeSlide === index ? "saturate(1)" : "saturate(0.82)", transition: "transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), filter 750ms cubic-bezier(0.22, 1, 0.36, 1)", willChange: "transform, opacity" }}>
+            <li key={slide.src} className="w-[82vw] max-w-[560px] flex-none snap-start snap-always" style={{ width: "min(82vw, 560px)" }}>
               <img
                 src={slide.src}
                 alt={slide.alt}
@@ -118,7 +120,7 @@ function JewelEditGallery() {
         <button type="button" onClick={() => goToSlide(activeSlide - 1)} disabled={activeSlide === 0} aria-label="Previous slide" className="grid size-9 shrink-0 place-items-center border border-rule text-lg transition-colors hover:bg-foreground hover:text-background disabled:opacity-25">←</button>
         <div className="min-w-0 flex-1">
           <div className="h-px w-full overflow-hidden bg-rule">
-            <div className="h-full origin-left bg-foreground transition-transform duration-300 ease-out" style={{ transform: `scaleX(${progress})` }} />
+            <div ref={progressBarRef} className="h-full origin-left bg-foreground" style={{ transform: "scaleX(0)" }} />
           </div>
         </div>
         <span className="min-w-[4.5rem] text-center font-mono text-xs tabular-nums text-muted-foreground">{String(activeSlide + 1).padStart(2, "0")} <span className="opacity-50">/</span> 12</span>
