@@ -96,22 +96,20 @@ function JewelEditGallery() {
     <section className="w-full min-w-0 border-t border-rule pt-5">
       <div
         ref={viewportRef}
-        className="jewel-panorama relative block w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-proximity pb-3"
+        className="jewel-panorama w-full min-w-0 overflow-x-auto overscroll-x-contain touch-pan-x snap-x snap-mandatory pb-3"
         aria-label="THE JEWEL EDIT horizontal slide gallery"
         tabIndex={0}
         onScroll={syncPosition}
-
-        style={{ display: "block", width: "100%", maxWidth: "100%", WebkitOverflowScrolling: "touch", scrollbarWidth: "thin", touchAction: "auto", overscrollBehaviorX: "contain", scrollSnapType: "x proximity", scrollPaddingInline: "11vw", scrollBehavior: "auto" }}
       >
         <ol className="m-0 flex w-max list-none items-start gap-3 p-0">
           {slides.map((slide, index) => (
-            <li key={slide.src} className="w-[78vw] max-w-[560px] flex-none snap-center" style={{ width: "min(78vw, 560px)" }}>
+            <li key={slide.src} className="w-[78vw] max-w-[560px] flex-none snap-center">
               <img
                 src={slide.src}
                 alt={slide.alt}
                 loading={index < 3 ? "eager" : "lazy"}
                 draggable={false}
-                className="pointer-events-none block h-[min(70dvh,780px)] w-full max-w-none select-none object-contain"
+                className="pointer-events-none block h-[min(70dvh,780px)] w-full object-contain"
               />
             </li>
           ))}
