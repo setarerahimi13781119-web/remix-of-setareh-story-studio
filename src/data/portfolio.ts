@@ -153,6 +153,26 @@ export const projects: PortfolioProject[] = [
     note: "A self-directed personal project.",
   },
   {
+    id: "jewel-edit",
+    title: "THE JEWEL EDIT — Fashion Editorial",
+    coverLabel: "One night · Four jewels · 12-slide editorial",
+    category: "Fashion · Editorial & Visual Storytelling",
+    role: "AI Art Direction · Visual Development · Editorial Design",
+    summary:
+      "A 12-slide fashion editorial built around four jewel-inspired chapters: Rose, Sapphire, Gold and Emerald.",
+    context:
+      "THE JEWEL EDIT is a self-directed fashion editorial that turns a single evening into a visual story told through four distinct jewel identities. The sequence combines fashion imagery, beauty details, accessories and concise editorial copy.",
+    scope: [
+      "12-slide editorial sequence and visual narrative",
+      "Four color-led chapters: Rose, Sapphire, Gold and Emerald",
+      "AI-assisted fashion imagery and visual development",
+      "Editorial typography, pacing and art direction",
+    ],
+    status: "exploration",
+    note:
+      "An independent AI-assisted fashion editorial concept. Presented as a visual exploration, not a commissioned campaign or a claim of physical production.",
+  },
+  {
     id: "khaneh-shalvar",
     title: "Khaneh Shalvar",
     coverLabel: "Autumn campaign",
