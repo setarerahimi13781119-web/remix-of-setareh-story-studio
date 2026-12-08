@@ -202,8 +202,13 @@ export default function JewelContinuousGallery({
             style={{ width: `${progress}%` }}
           />
         </div>
+      </div>
 
-      <div className={styles.thumbnails} role="group" aria-label="پیش‌نمایش همهٔ اسلایدها">
+      <div
+        className={styles.thumbnails}
+        role="group"
+        aria-label="پیش‌نمایش همهٔ اسلایدها"
+      >
         {slides.map((slide, index) => (
           <button
             className={styles.thumbnail}
@@ -218,7 +223,6 @@ export default function JewelContinuousGallery({
         ))}
       </div>
 
-      </div>
     </section>
   );
 }
