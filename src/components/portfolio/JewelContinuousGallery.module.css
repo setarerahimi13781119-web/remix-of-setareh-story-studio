@@ -253,17 +253,20 @@
 
 
 
-/* نوار پیش‌نمایش آرام‌تر، زیر اسلاید اصلی */
+
+/* نوار پیش‌نمایش با فاصلهٔ مشخص از اسلاید اصلی */
 .thumbnails {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2px;
+  gap: 4px;
+
   width: 100%;
-  margin-top: 0.85rem;
-  padding: 3px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 170, 112, 0.18);
-  background: rgba(22, 10, 17, 0.72);
+  margin-top: 28px;
+  padding: 0;
+
+  overflow: visible;
+  border: 0;
+  background: transparent;
 }
 
 .thumbnail {
@@ -273,16 +276,18 @@
   min-width: 0;
   aspect-ratio: 0.9;
   margin: 0;
-  padding: 0;
+  padding: 2px;
   overflow: hidden;
-  border: 0;
-  border-radius: 1px;
+
+  border: 1px solid rgba(201, 170, 112, 0.2);
+  border-radius: 2px;
   background: var(--gallery-wine-deep);
-  opacity: 0.58;
+  opacity: 0.68;
   cursor: pointer;
+
   transition:
     opacity 180ms ease,
-    transform 180ms ease;
+    border-color 180ms ease;
 }
 
 .thumbnail img {
@@ -290,57 +295,32 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.55) brightness(0.78);
-  transition:
-    filter 180ms ease,
-    transform 220ms ease;
 }
 
-/* هنگام انتخاب یا hover، تصویر واضح‌تر می‌شود */
-.thumbnail:hover,
+.thumbnail:hover {
+  opacity: 0.9;
+}
+
 .thumbnail[aria-current='true'] {
-  z-index: 1;
+  border-color: var(--chapter-accent);
   opacity: 1;
 }
 
-.thumbnail:hover img,
-.thumbnail[aria-current='true'] img {
-  filter: saturate(1) brightness(1);
-}
-
-/* نشانگر باریک به‌جای قاب درخشان */
-.thumbnail[aria-current='true']::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: var(--chapter-accent);
-  content: '';
-}
-
 .thumbnail:focus-visible {
-  z-index: 2;
   outline: 2px solid var(--chapter-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-/* موبایل: همه در دو ردیف جا می‌شوند و اسکرول جدا ندارند */
 @media (max-width: 640px) {
   .thumbnails {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 2px;
-    margin-top: 0.65rem;
-  }
-
-  .thumbnail {
-    aspect-ratio: 1.15;
+    gap: 4px;
+    margin-top: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumbnail,
-  .thumbnail img {
+  .thumbnail {
     transition: none;
   }
 }
