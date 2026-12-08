@@ -282,7 +282,9 @@
   background: transparent;
   opacity: 0.62;
   cursor: pointer;
-  transition: opacity 180ms ease;
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease;
 }
 
 .thumbnail:last-child {
@@ -295,7 +297,9 @@
   height: 100%;
   object-fit: cover;
   filter: saturate(0.62) brightness(0.82);
-  transition: filter 180ms ease;
+  transition:
+    filter 220ms ease,
+    transform 260ms ease;
 }
 
 .thumbnail:hover,
@@ -309,6 +313,10 @@
   filter: saturate(1) brightness(1);
 }
 
+.thumbnail:hover img {
+  transform: scale(1.035);
+}
+
 .thumbnail[aria-current='true']::after {
   position: absolute;
   right: 0;
@@ -317,6 +325,21 @@
   height: 2px;
   background: var(--chapter-accent);
   content: '';
+  transform: scaleX(1);
+  transform-origin: center;
+  animation: activeThumbnailIn 240ms ease-out;
+}
+
+@keyframes activeThumbnailIn {
+  from {
+    transform: scaleX(0.15);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }
 
 .thumbnail:focus-visible {
@@ -349,6 +372,10 @@
   .thumbnail,
   .thumbnail img {
     transition: none;
+  }
+
+  .thumbnail[aria-current='true']::after {
+    animation: none;
   }
 }
 
