@@ -114,18 +114,20 @@ export default function JewelContinuousGallery({
 
   if (slides.length === 0) return null;
 
-  const activeSlide = slides[Math.min(activeIndex, slides.length - 1)];
-  const progress = ((activeIndex + 1) / slides.length) * 100;
+  const safeActiveIndex = Math.min(Math.max(activeIndex, 0), slides.length - 1);
+  const activeSlide = slides[safeActiveIndex];
+  const activeChapter = activeSlide.chapter?.trim() || 'Editorial sequence';
+  const progress = ((safeActiveIndex + 1) / slides.length) * 100;
 
   return (
     <section
       className={styles.gallery}
-      data-chapter={activeSlide?.chapter?.trim().toLowerCase()}
+      data-chapter={activeChapter.toLowerCase()}
       aria-label={`${label} image gallery`}
     >
       <div className={styles.topline}>
         <span className={styles.chapter}>
-          {activeSlide?.chapter || 'Editorial sequence'}
+          {activeChapter}
         </span>
         <span className={styles.mode}>Continuous spread</span>
       </div>
