@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import galleryStyles from "./JewelContinuousGallery.module.css";
 import { ArrowUpRight, BookOpen, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { nikmehrWork, projects, work } from "@/data/portfolio";
+import JewelContinuousGallery from "./JewelContinuousGallery";
 const touchUpsCover = "https://www.dropbox.com/scl/fi/520jlx8lb3onl7is5qyag/Duck-ai-image-2026-11-20-11-49.jpeg?rlkey=8xu096c7hfkhfzucp5upclhrq&raw=1";
 
 const junoonPoster = { url: "/assets/portfolio/junoon_case_file_poster.jpg" };
@@ -49,8 +49,7 @@ const khanehShalvarImages = [
 
 const jewelEditCover = "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg";
 
-function JewelEditGallery() {
-  const slides = [
+const gallerySlides = [
     { src: jewelEditCover, alt: "THE JEWEL EDIT — editorial slide 01 of 12" },
     { src: "https://uc66dca4689a41032b2182ad5bad.previews.dropboxusercontent.com/p/thumb/ADQwy28kRGb8HFU9bSpTJiMI7OPAvEIA-BNrnxEcmIDnHB4snpINSrJc9fExrGmlZ7ik3wunRl2Sasjsk3ddg5niDOD52rYpU4RcWF-Ndkaf25yaETlNjIynSl43U6kFYiQMqChSyi7_GdgD-NBa4eUXZ4Wi2F9e8SpwlxE5QTNZSF3kYW2kuROBqvqamMt0hWMzit4MJMg9nNZ5JGmUPQAACQvnFAj5-8XlOFF8DvGiYQtsG2naQMgUOE2znYJNvdUCL9vah8-ogJvXbTvS9Wur8Z50zgHip0hNpCVt89xO1Q/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 02 of 12" },
     { src: "https://uc964bd2fff3cf9f6ff2041aafec.previews.dropboxusercontent.com/p/thumb/ADRXR8feiGLW6XY44UF4owZUryFpp3qb7dk34cLV1gaLw3nkrByjXWghp-zP-EJzSzwIVOzR-goiGfHW5PV7AzChkTGi6Aoyde1gBW0T5xOWRSKBz6unSGiMn_CUoBbWmc4zkkyuHt8qPLGVuHXo8h-jZR8HciYxxnNOTM23Ouv6oXIzLk3FVZw-vyfJyQGCRkkM5zQoXiZkSAXKZSfF_nYWuI4D_dcNItXqBuxmHjNKlTJCZtvJm4qlBLAi5B_F7iKan87nm_OFq-xkkB6IbFe4pHNluWKAnVq2ruTzrV2-iQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 03 of 12" },
@@ -64,118 +63,6 @@ function JewelEditGallery() {
     { src: "https://uc59983602e959420a5a9886371c.previews.dropboxusercontent.com/p/thumb/ADQUUKTfSmETUc0zcMmDToxwV-UbAe9i1c9Zg2GmSInD8aXav0P35iR4X_3O0d0xdcf0Bk7gBcyYC-LmXlmbK3y_CaH1-CAcvpgHvzWZul97vdPqJWBMZqafJ-vTnIdlumIkGKgme0Jupi1zTHlAH7srE6IQ_od0GSYnvIH_kSeI-oNWIstMgNLZZoSCBI-V91UTYaqhDL48q1uo6jtzeliWcuNLacHP3iD2VILPSv1eu3_LYaEZCH0xgSPqOEW9D8_E--R4JjbcMGVJ_Hv6gKDisKGkpdCsuqSqCrdVLD5FUg/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 11 of 12" },
     { src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg", alt: "THE JEWEL EDIT — editorial slide 12 of 12" }
   ];
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const syncPosition = () => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const items = Array.from(viewport.querySelectorAll("li"));
-    let nearest = 0;
-    let distance = Number.POSITIVE_INFINITY;
-    items.forEach((item, index) => {
-      const current = Math.abs((item as HTMLLIElement).offsetLeft - viewport.scrollLeft);
-      if (current < distance) {
-        distance = current;
-        nearest = index;
-      }
-    });
-    setActiveSlide((current) => current === nearest ? current : nearest);
-  };
-
-  useEffect(() => {
-    const handleResize = () => syncPosition();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const goToSlide = (index: number) => {
-    const viewport = viewportRef.current;
-    const item = viewport?.querySelectorAll("li")[
-      Math.max(0, Math.min(slides.length - 1, index))
-    ] as HTMLLIElement | undefined;
-    if (!viewport || !item) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    viewport.scrollTo({
-      left: item.offsetLeft,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  return (
-    <section className={galleryStyles.gallery} aria-label="THE JEWEL EDIT">
-      <div className={galleryStyles.topline}>
-        <span className={galleryStyles.chapter}>THE JEWEL EDIT</span>
-        <span className={galleryStyles.mode}>FRAME {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span>
-      </div>
-      <div
-        ref={viewportRef}
-        className={galleryStyles.viewport}
-        aria-label="THE JEWEL EDIT horizontal slide gallery"
-        tabIndex={0}
-        onScroll={syncPosition}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight") {
-            event.preventDefault();
-            goToSlide(activeSlide + 1);
-          } else if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            goToSlide(activeSlide - 1);
-          } else if (event.key === "Home") {
-            event.preventDefault();
-            goToSlide(0);
-          } else if (event.key === "End") {
-            event.preventDefault();
-            goToSlide(slides.length - 1);
-          }
-        }}
-      >
-        <ol className={galleryStyles.track}>
-          {slides.map((slide, index) => (
-            <li key={slide.src} className={galleryStyles.frame}>
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                loading={index < 3 ? "eager" : "lazy"}
-                draggable={false}
-                className={galleryStyles.image}
-              />
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className={galleryStyles.controls}>
-        <button
-          type="button"
-          onClick={() => goToSlide(activeSlide - 1)}
-          disabled={activeSlide === 0}
-          aria-label="Previous slide"
-          className={galleryStyles.arrow}
-        >
-          ←
-        </button>
-        <span className={galleryStyles.counter}>
-          {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-        </span>
-        <div className={galleryStyles.progressTrack} aria-hidden="true">
-          <div
-            className={galleryStyles.progressFill}
-            style={{ width: `${((activeSlide + 1) / slides.length) * 100}%` }}
-          />
-        </div>
-        <button
-          type="button"
-          onClick={() => goToSlide(activeSlide + 1)}
-          disabled={activeSlide === slides.length - 1}
-          aria-label="Next slide"
-          className={galleryStyles.arrow}
-        >
-          →
-        </button>
-      </div>
-    </section>
-  );
-}
 function TurquoiseJewelryGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -1258,7 +1145,7 @@ export function SelectedWork() {
                     </p>
                   </section>
                 )}
-                {project.id === "jewel-edit" && <JewelEditGallery />}
+                {project.id === "jewel-edit" && <JewelContinuousGallery slides={gallerySlides} />}
                 {project.id === "chocolate-making" && <ChocolateMakingGallery />}
                 {project.id === "touch-ups" && <TouchUpsGallery />}
                 {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
