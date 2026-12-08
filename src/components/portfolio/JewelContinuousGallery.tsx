@@ -38,6 +38,7 @@ export default function JewelContinuousGallery({
 
       slideRefs.current.forEach((slide, index) => {
         if (!slide) return;
+
         const distance = Math.abs(
           slide.getBoundingClientRect().left - viewportLeft
         );
