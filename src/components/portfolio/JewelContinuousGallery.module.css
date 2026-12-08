@@ -251,33 +251,41 @@
 }
 
 
+
+/* پیش‌نمایش یکپارچه: همهٔ ۱۲ اسلاید بدون اسکرول جداگانه */
 .thumbnails {
-  display: flex;
-  gap: 0.4rem;
-  margin-top: 0.7rem;
-  padding: 0.15rem 0 0.45rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gallery-gold) rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin-top: 0.8rem;
+  overflow: hidden;
+  border: 1px solid var(--gallery-gold-soft);
+  background: var(--gallery-wine-deep);
 }
 
 .thumbnail {
-  flex: 0 0 3.4rem;
-  width: 3.4rem;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 0.72;
+  margin: 0;
   padding: 2px;
   overflow: hidden;
-  border: 1px solid var(--gallery-gold-soft);
-  border-radius: 2px;
+  border: 0;
+  border-right: 1px solid rgba(201, 170, 112, 0.25);
+  border-radius: 0;
   background: var(--gallery-wine-deep);
-  opacity: 0.65;
+  opacity: 0.72;
   cursor: pointer;
   transition:
-    opacity 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    opacity 200ms ease,
+    background-color 200ms ease;
+}
+
+.thumbnail:last-child {
+  border-right: 0;
 }
 
 .thumbnail img {
@@ -285,37 +293,61 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition:
+    transform 280ms ease,
+    filter 200ms ease;
 }
 
 .thumbnail:hover {
-  opacity: 0.9;
-}
-
-.thumbnail[aria-current='true'] {
-  border-color: var(--chapter-accent);
-  box-shadow: 0 0 0 1px var(--chapter-accent);
+  z-index: 1;
   opacity: 1;
 }
 
-.thumbnail:focus-visible {
-  outline: 2px solid var(--chapter-accent);
-  outline-offset: 2px;
+.thumbnail:hover img {
+  transform: scale(1.06);
 }
 
+/* نشانگر ظریف برای اسلاید انتخاب‌شده */
+.thumbnail[aria-current='true'] {
+  z-index: 2;
+  background: var(--chapter-accent);
+  box-shadow: inset 0 0 0 2px var(--chapter-accent);
+  opacity: 1;
+}
+
+.thumbnail[aria-current='true'] img {
+  filter: saturate(1.08);
+}
+
+.thumbnail:focus-visible {
+  z-index: 3;
+  outline: 2px solid var(--chapter-accent);
+  outline-offset: -2px;
+}
+
+/* در موبایل همهٔ پیش‌نمایش‌ها در شبکهٔ ۶×۲ جا می‌گیرند */
 @media (max-width: 640px) {
   .thumbnails {
-    gap: 0.35rem;
-    margin-top: 0.55rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .thumbnail {
-    flex-basis: 2.8rem;
-    width: 2.8rem;
+    aspect-ratio: 1.05;
+    border-bottom: 1px solid rgba(201, 170, 112, 0.25);
+  }
+
+  .thumbnail:nth-child(6n) {
+    border-right: 0;
+  }
+
+  .thumbnail:nth-last-child(-n + 6) {
+    border-bottom: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumbnail {
+  .thumbnail,
+  .thumbnail img {
     transition: none;
   }
 }
