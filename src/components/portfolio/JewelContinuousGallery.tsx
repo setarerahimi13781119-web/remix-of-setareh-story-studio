@@ -132,6 +132,10 @@ export default function JewelContinuousGallery({
         <span className={styles.mode}>Continuous spread</span>
       </div>
 
+      <p className={styles.hint}>
+        {slides.length} فریم · برای دیدن ادامه، افقی بکشید یا از فلش‌ها استفاده کنید
+      </p>
+
       <div
         ref={viewportRef}
         className={styles.viewport}
@@ -162,21 +166,6 @@ export default function JewelContinuousGallery({
             </li>
           ))}
         </ol>
-      </div>
-
-      <div className={styles.thumbnails} role="group" aria-label="پیش‌نمایش همهٔ اسلایدها">
-        {slides.map((slide, index) => (
-          <button
-            className={styles.thumbnail}
-            key={`thumbnail-${slide.src}-${index}`}
-            type="button"
-            aria-label={`رفتن به اسلاید ${index + 1}`}
-            aria-current={index === safeActiveIndex ? 'true' : undefined}
-            onClick={() => goToSlide(index)}
-          >
-            <img src={slide.src} alt="" loading="lazy" />
-          </button>
-        ))}
       </div>
 
       <div className={styles.controls}>
@@ -213,6 +202,22 @@ export default function JewelContinuousGallery({
             style={{ width: `${progress}%` }}
           />
         </div>
+
+      <div className={styles.thumbnails} role="group" aria-label="پیش‌نمایش همهٔ اسلایدها">
+        {slides.map((slide, index) => (
+          <button
+            className={styles.thumbnail}
+            key={`thumbnail-${slide.src}-${index}`}
+            type="button"
+            aria-label={`رفتن به اسلاید ${index + 1}`}
+            aria-current={index === safeActiveIndex ? 'true' : undefined}
+            onClick={() => goToSlide(index)}
+          >
+            <img src={slide.src} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+
       </div>
     </section>
   );
