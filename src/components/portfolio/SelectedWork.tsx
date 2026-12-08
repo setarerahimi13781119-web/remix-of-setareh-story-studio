@@ -863,7 +863,7 @@ export function SelectedWork() {
             </span>
             <span className="relative block min-h-[240px] overflow-hidden bg-background md:min-h-[340px]">
               <img
-                src={chocolateImages[0].src}
+                src={jewelEditCover}
                 alt=""
                 aria-hidden="true"
                 loading="eager"
