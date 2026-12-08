@@ -76,6 +76,15 @@
   text-transform: uppercase;
 }
 
+.hint {
+  margin: 0 0 0.55rem;
+  color: rgba(245, 234, 213, 0.56);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
+  text-align: right;
+}
+
 .viewport {
   position: relative;
   width: 100%;
@@ -231,6 +240,11 @@
   .mode {
     font-size: 0.52rem;
     letter-spacing: 0.08em;
+  }
+
+  .hint {
+    margin-bottom: 0.45rem;
+    font-size: 0.64rem;
   }
 
   .frame {
