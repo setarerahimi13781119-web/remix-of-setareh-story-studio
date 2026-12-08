@@ -254,19 +254,17 @@
 
 
 
-/* نوار پیش‌نمایش با فاصلهٔ مشخص از اسلاید اصلی */
+/* Filmstrip یکپارچه: پیش‌نمایش‌ها مثل یک نوار واحد */
 .thumbnails {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 4px;
-
+  gap: 0;
   width: 100%;
   margin-top: 28px;
-  padding: 0;
-
-  overflow: visible;
-  border: 0;
-  background: transparent;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 170, 112, 0.2);
+  background: var(--gallery-wine-deep);
 }
 
 .thumbnail {
@@ -276,18 +274,19 @@
   min-width: 0;
   aspect-ratio: 0.9;
   margin: 0;
-  padding: 2px;
+  padding: 0;
   overflow: hidden;
-
-  border: 1px solid rgba(201, 170, 112, 0.2);
-  border-radius: 2px;
-  background: var(--gallery-wine-deep);
-  opacity: 0.68;
+  border: 0;
+  border-right: 1px solid rgba(201, 170, 112, 0.22);
+  border-radius: 0;
+  background: transparent;
+  opacity: 0.62;
   cursor: pointer;
+  transition: opacity 180ms ease;
+}
 
-  transition:
-    opacity 180ms ease,
-    border-color 180ms ease;
+.thumbnail:last-child {
+  border-right: 0;
 }
 
 .thumbnail img {
@@ -295,32 +294,60 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(0.62) brightness(0.82);
+  transition: filter 180ms ease;
 }
 
-.thumbnail:hover {
-  opacity: 0.9;
-}
-
+.thumbnail:hover,
 .thumbnail[aria-current='true'] {
-  border-color: var(--chapter-accent);
+  z-index: 1;
   opacity: 1;
 }
 
+.thumbnail:hover img,
+.thumbnail[aria-current='true'] img {
+  filter: saturate(1) brightness(1);
+}
+
+.thumbnail[aria-current='true']::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--chapter-accent);
+  content: '';
+}
+
 .thumbnail:focus-visible {
+  z-index: 2;
   outline: 2px solid var(--chapter-accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 @media (max-width: 640px) {
   .thumbnails {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4px;
     margin-top: 20px;
+  }
+
+  .thumbnail {
+    aspect-ratio: 1.15;
+    border-bottom: 1px solid rgba(201, 170, 112, 0.22);
+  }
+
+  .thumbnail:nth-child(6n) {
+    border-right: 0;
+  }
+
+  .thumbnail:nth-last-child(-n + 6) {
+    border-bottom: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumbnail {
+  .thumbnail,
+  .thumbnail img {
     transition: none;
   }
 }
