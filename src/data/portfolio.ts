@@ -16,14 +16,13 @@
 
 export const profile = {
   name: "Setareh Rahimi",
-  headline: "Content Coordination · Video Editing · Visual Design",
-  intro:
-    "I coordinate media content and publishing workflows, with hands-on experience in full video editing and visual design exploration through collaborative and self-directed projects.",
+  headline: "AI Creative Lead",
+  intro: "AI-Driven Creative Development",
   email: "setarerahimi1119@gmail.com",
   linkedin: "https://linkedin.com/in/setare-rahimi-968a0a274",
   cv: "https://jobvision.ir/cv/setare-rahimi-174320",
   // Availability preference, not a credential — keep phrasing as a preference.
-  availability: "Currently open to conversations about freelance and in-house opportunities.",
+  availability: "Open to full-time, in-person opportunities.",
 };
 
 export type WorkItem = {
@@ -334,28 +333,16 @@ export const projects: PortfolioProject[] = [
 
 export const capabilities = [
   {
-    name: "Content coordination & publishing",
-    note: "Coordinating and publishing posts and stories across social media channels, based on the verified Nikmehr role.",
+    name: "AI-driven creative development",
+    note: "Developing and refining visual concepts with AI tools, from initial direction through final creative execution.",
   },
   {
-    name: "Video editing",
-    note: "End-to-end video editing and final export for short-form and editorial content."
+    name: "Art direction & visual design",
+    note: "Building visual directions for fashion, ecommerce, branding and editorial campaigns.",
   },
   {
-    name: "Visual design exploration",
-    note: "Developing campaign, ecommerce and social visual directions through self-directed studies and recent team collaboration.",
-  },
-  {
-    name: "Image editing & social layouts",
-    note: "Editing cafe and restaurant imagery, adding illustrated accents and exploring 3:4 carousel compositions.",
-  },
-  {
-    name: "Production workflow support",
-    note: "Following up on assigned tasks and execution details while supporting content planning and production workflows.",
-  },
-  {
-    name: "Publishing operations & audience communication",
-    note: "Supporting day-to-day publishing operations, order follow-up and audience communication in a publishing-house environment.",
+    name: "Content & video production",
+    note: "Editing short-form and editorial video, preparing social content and supporting publishing workflows.",
   },
 ];
 
