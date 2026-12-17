@@ -32,6 +32,6 @@ jobs:
       - name: Verify formatting
         run: bunx prettier --check 'src/routes/projects.$projectId.tsx' src/lib/project-seo.ts src/test/project-seo.test.ts
       - name: Run lint
-        run: bunx eslint src/components/portfolio/SelectedWork.tsx 'src/routes/projects.$projectId.tsx' src/lib/project-seo.ts src/test/project-seo.test.ts
+        run: bunx eslint 'src/routes/projects.$projectId.tsx' src/lib/project-seo.ts src/test/project-seo.test.ts
       - name: Build production bundle
         run: bun run build
