@@ -651,7 +651,9 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       <h1 className="pr-6 font-display text-3xl font-normal leading-tight tracking-normal md:text-5xl">
         {project.title}
       </h1>
-      <p className="text-base leading-relaxed text-muted-foreground">{project.context}</p>
+      <p className="text-base leading-relaxed text-muted-foreground">
+        {project.context}
+      </p>
       <dl className="border-t border-rule pt-5">
         <dt className="eyebrow">Role</dt>
         <dd className="mt-2 text-accent">{project.role}</dd>
@@ -660,7 +662,9 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
           <ul className="mt-2 space-y-2">
             {project.scope.map((item) => (
               <li key={item} className="flex gap-3 text-sm leading-relaxed">
-                <span aria-hidden="true" className="text-accent">—</span>
+                <span aria-hidden="true" className="text-accent">
+                  —
+                </span>
                 {item}
               </li>
             ))}
@@ -670,7 +674,11 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       {project.id === "khaneh-shalvar" && (
         <section className="border-t border-rule pt-5">
           <p className="eyebrow">Autumn campaign line</p>
-          <p lang="fa" dir="rtl" className="font-persian mt-3 text-right text-lg leading-loose text-foreground">
+          <p
+            lang="fa"
+            dir="rtl"
+            className="font-persian mt-3 text-right text-lg leading-loose text-foreground"
+          >
             از صفر تا صد استایل پاییزت رو از خانه شلوار بخر
           </p>
         </section>
@@ -690,7 +698,9 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
           <ul className="mt-3 space-y-2">
             {track.items.map((item) => (
               <li key={item} className="flex gap-3 text-sm leading-relaxed">
-                <span aria-hidden="true" className="text-accent">—</span>
+                <span aria-hidden="true" className="text-accent">
+                  —
+                </span>
                 {item}
               </li>
             ))}
@@ -698,34 +708,52 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
         </section>
       ))}
       {project.id === "visual-identity-case-study" && project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
-          View original LinkedIn case study <ArrowUpRight aria-hidden="true" className="size-4" />
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+        >
+          View original LinkedIn case study
+          <ArrowUpRight aria-hidden="true" className="size-4" />
         </a>
       )}
       {project.id === "turkish-coffee-packaging" && project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
-          View original LinkedIn packaging project <ArrowUpRight aria-hidden="true" className="size-4" />
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+        >
+          View original LinkedIn packaging project
+          <ArrowUpRight aria-hidden="true" className="size-4" />
         </a>
       )}
       {project.id === "moodbean" && project.liveUrl && (
-        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
-          Explore the live coffee finder <ArrowUpRight aria-hidden="true" className="size-4" />
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+        >
+          Explore the live coffee finder
+          <ArrowUpRight aria-hidden="true" className="size-4" />
         </a>
       )}
       {project.id === "khaneh-mod-setareh" && <KhanehModGallery />}
       {project.id === "turquoise-jewelry-set" && <TurquoiseJewelryGallery />}
       {project.id === "setare-fashion-house-film" && <SetareFashionFilmGallery />}
-      <p className="border-t border-rule pt-5 text-sm leading-relaxed text-muted-foreground">{project.note}</p>
+      <p className="border-t border-rule pt-5 text-sm leading-relaxed text-muted-foreground">
+        {project.note}
+      </p>
       {project.id === "nikmehr" && (
         <>
           <PageLinks />
           <section className="mt-6 border-t border-rule pt-5">
             <p className="eyebrow">Selected published content</p>
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-              Published examples associated with the Nikmehr coordination and publishing role; not attributed to either page individually.
+              Published examples associated with the Nikmehr coordination and publishing role; not
+              attributed to either page individually.
             </p>
             <PublishedExamples compact />
           </section>
