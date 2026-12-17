@@ -16,7 +16,7 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "junoon-podcast",
+      "the-jewel-edit",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
@@ -37,6 +37,7 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
+      "the-jewel-edit",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
@@ -44,7 +45,7 @@ describe("Verified portfolio project boundaries", () => {
       "touch-ups",
       "stillness-wellness-spaces",
     ]);
-    expect(projects.find((p) => p.id === "junoon-podcast")?.status).toBe("team-collaboration");
+    expect(projects.find((p) => p.id === "the-jewel-edit")?.status).toBe("exploration");
     expect(
       projects.filter((project) => project.status === "verified-role").map((project) => project.id),
     ).toEqual(["nikmehr"]);
@@ -56,13 +57,11 @@ describe("Verified portfolio project boundaries", () => {
     expect(coffeeAssets?.scope).toContain("Coffee-themed visual asset collection");
     expect(coffeeAssets?.context).toContain("gallery currently includes eight selected images");
   });
-  it("separates Junoon into video editing (Brian Yassipour) and visual exploration tracks", () => {
-    const junoon = projects.find((p) => p.id === "junoon-podcast");
-    expect(junoon?.tracks?.map((t) => t.title)).toEqual([
-      "Video Editing",
-      "Visual Design Exploration",
-    ]);
-    expect(junoon?.tracks?.[0]?.label).toContain("Brian Yassipour");
+  it("keeps THE JEWEL EDIT as a self-directed fashion editorial exploration", () => {
+    const jewelEdit = projects.find((p) => p.id === "the-jewel-edit");
+    expect(jewelEdit?.title).toBe("THE JEWEL EDIT — Fashion Editorial");
+    expect(jewelEdit?.status).toBe("exploration");
+    expect(jewelEdit?.scope).toContain("Twelve-slide panoramic editorial carousel");
   });
 
   it("preserves both confirmed page destinations including the full 1001 query", () => {
