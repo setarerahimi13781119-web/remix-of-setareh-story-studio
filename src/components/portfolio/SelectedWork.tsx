@@ -713,160 +713,104 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
 
 export function SelectedWork() {
   return (
-    <>
-      <ol className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <li key={project.id} className="min-w-0">
-            <Dialog>
-              <article className="flex h-full flex-col border border-rule p-5 md:p-6">
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    aria-label={`View ${project.title} project`}
-                    className="group relative flex h-auto w-full flex-col items-stretch justify-between gap-6 whitespace-normal rounded-none bg-card p-5 text-left font-normal hover:bg-secondary md:p-7 aspect-[4/3]"
-                  >
-                    <span className="eyebrow flex items-center justify-between gap-3">
-                      <span>{project.coverLabel}</span>
-                      <Plus className="shrink-0 text-foreground" aria-hidden="true" />
-                    </span>
-                    {project.id === "touch-ups" ? (
-                      <img
-                        src={touchUpsCover}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-cover"
-                      />
-                    ) : project.id === "stillness-wellness-spaces" ? (
-                      <img
-                        src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg"
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-cover"
-                      />
-                    ) : project.id === "sayeh-character-design" ? (
-                      <img
-                        src={sayehArtwork}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "khaneh-mod-setareh" ? (
-                      <img
-                        src={assetUrl(kms1.url)}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full object-contain"
-                      />
-                    ) : project.id === "visual-identity-case-study" ? (
-                      <span className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden border-y border-rule py-5">
-                        <span className="eyebrow">VISUAL IDENTITY / CASE STUDY</span>
-                        <span className="font-display text-5xl leading-none tracking-tight text-accent md:text-7xl">FORM<br/><span className="text-foreground">IN SYSTEM</span></span>
-                        <span className="text-xs text-muted-foreground">View original LinkedIn publication</span>
+    <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:gap-x-8 xl:gap-y-16">
+      {projects.map((project, index) => (
+        <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                aria-label={`Open ${project.title} project`}
+                className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+              >
+                <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
+                  {project.id === "the-jewel-edit" ? (
+                    <span className="absolute inset-0 grid grid-cols-2 grid-rows-2 overflow-hidden bg-[#f4e8df]">
+                      <span className="relative overflow-hidden bg-[#e7a0a9]">
+                        <span className="absolute -left-8 top-8 size-44 rotate-45 rounded-[2rem] border-[18px] border-[#f8d7d4] shadow-2xl" />
+                        <span className="absolute bottom-[-2rem] right-[-1rem] size-36 rounded-full bg-[#a33c57] shadow-xl" />
                       </span>
-                    ) : project.id === "khaneh-shalvar" ? (
-                      <img
-                        src="https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1"
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "random-pieces" ? (
-                      <img
-                        src={randomPiecesImages[0]}
-                        alt="Random Pieces poster collection preview"
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "moodbean" ? (
-                      <img
-                        src={coffeeAssetsCover}
-                        alt="Coffee Assets cover — specialty coffee visual"
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "turkish-coffee-packaging" ? (
-                      <img
-                        src={turkishCoffeeCover}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "turquoise-jewelry-set" ? (
-                      <img
-                        src={turquoiseCover}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full object-contain"
-                      />
-                    ) : project.id === "parla-perfume-ad" ? (
-                      <img
-                        src="https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1"
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : project.id === "setare-fashion-house-film" ? (
-                      <img
-                        src="https://www.dropbox.com/scl/fi/xncc2r3didacdnzew9hgy/setare-fashion-house-cover.jpg?rlkey=ql6x1krumtrk310mbebmloefx&raw=1"
-                        alt="Setare Fashion House autumn collection editorial cover"
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="min-h-0 flex-1 w-full bg-card object-cover"
-                      />
-                    ) : project.id === "nikmehr" ? (
-                      <img
-                        src="https://www.dropbox.com/scl/fi/ocvutld04s55mtujgcmqs/InShot_20261120_162106691.jpg?rlkey=d778o7elrbl0nj5ppqhuj6js4&raw=1"
-                        alt="1001 show cover artwork"
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="min-h-0 flex-1 w-full bg-card object-contain"
-                      />
-                    ) : (
-                      <span className="flex min-h-0 flex-1 flex-col justify-center gap-4 border-y border-rule py-6">
-                        <span className="eyebrow text-muted-foreground">{project.category}</span>
-                        <span className="font-display text-3xl leading-tight text-accent md:text-4xl">
-                          {project.coverLabel}
-                        </span>
-                        <span className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                          {project.role}
+                      <span className="relative overflow-hidden bg-[#263e78]">
+                        <span className="absolute -right-8 top-8 size-44 rotate-12 rounded-full border-[18px] border-[#a9c5e8] shadow-2xl" />
+                        <span className="absolute bottom-[-2rem] left-[-1rem] size-36 rotate-45 bg-[#d5b9a2] shadow-xl" />
+                      </span>
+                      <span className="relative overflow-hidden bg-[#d8ad55]">
+                        <span className="absolute -left-6 top-[-2rem] size-40 rotate-45 rounded-full border-[18px] border-[#f5e4ad] shadow-2xl" />
+                        <span className="absolute bottom-[-2rem] right-[-1rem] size-36 rounded-full bg-[#9c642e] shadow-xl" />
+                      </span>
+                      <span className="relative overflow-hidden bg-[#426b52]">
+                        <span className="absolute -right-8 top-4 size-44 rotate-45 rounded-[2rem] border-[18px] border-[#b8c99a] shadow-2xl" />
+                        <span className="absolute bottom-[-2rem] left-[-1rem] size-36 rounded-full bg-[#d7dfb4] shadow-xl" />
+                      </span>
+                      <span className="absolute inset-[18%] flex items-center justify-center border border-white/70 bg-[#f8f2e8]/90 shadow-2xl backdrop-blur-sm">
+                        <span className="font-display text-center text-[clamp(1.7rem,4vw,3.8rem)] leading-[0.88] tracking-[-0.06em] text-[#29251f]">
+                          THE
+                          <br />
+                          JEWEL
+                          <br />
+                          EDIT
                         </span>
                       </span>
-                    )}
-                    <span className="border-t border-rule pt-4 font-display text-3xl leading-tight md:text-4xl">
-                      {project.title}
                     </span>
-                  </Button>
-                </DialogTrigger>
-                <div className="mt-5 flex flex-1 flex-col">
-                  <p className="eyebrow">{project.category}</p>
-                  <p className="mt-2 text-sm text-accent">{project.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {project.summary}
-                  </p>
-                  <a href={`/projects/${project.id}`} className="mt-5 inline-flex w-fit items-center gap-2 text-sm text-accent underline-offset-4 hover:underline">
-                    Open case study <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </a>
-                  {project.id === "nikmehr" && <PageLinks />}
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="link"
-                      className="mt-auto h-auto justify-start self-start rounded-none px-0 pt-5 pb-0 font-normal"
-                    >
-                      Project context
-                      <Plus aria-hidden="true" />
-                      <span className="sr-only">: {project.title}</span>
-                    </Button>
-                  </DialogTrigger>
-                </div>
-              </article>
-              <DialogContent className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10">
-                <ProjectCaseStudy project={project} />
-              </DialogContent>
-            </Dialog>
-          </li>
-        ))}
-      </ol>
-    </>
+                  ) : project.id === "touch-ups" ? (
+                    <img src={touchUpsCover} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "stillness-wellness-spaces" ? (
+                    <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "sayeh-character-design" ? (
+                    <img src={sayehArtwork} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
+                  ) : project.id === "khaneh-mod-setareh" ? (
+                    <img src={assetUrl(kms1.url)} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "visual-identity-case-study" ? (
+                    <span className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#dfe5df]">
+                      <span className="absolute -left-12 top-[-3rem] size-64 rotate-45 border-[2.5rem] border-[#315746]/80" />
+                      <span className="absolute bottom-[-4rem] right-[-2rem] size-72 rounded-full border-[2rem] border-[#b9c9b9]" />
+                      <span className="absolute inset-[14%] border border-[#315746]/50" />
+                      <span className="relative size-28 rotate-45 bg-[#315746] shadow-2xl" />
+                    </span>
+                  ) : project.id === "khaneh-shalvar" ? (
+                    <img src="https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "random-pieces" ? (
+                    <img src={randomPiecesImages[0]} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "moodbean" ? (
+                    <img src={coffeeAssetsCover} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "turkish-coffee-packaging" ? (
+                    <img src={turkishCoffeeCover} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "turquoise-jewelry-set" ? (
+                    <img src={turquoiseCover} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "parla-perfume-ad" ? (
+                    <img src="https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "setare-fashion-house-film" ? (
+                    <img src="https://www.dropbox.com/scl/fi/xncc2r3didacdnzew9hgy/setare-fashion-house-cover.jpg?rlkey=ql6x1krumtrk310mbebmloefx&raw=1" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "nikmehr" ? (
+                    <img src="https://www.dropbox.com/scl/fi/ocvutld04s55mtujgcmqs/InShot_20261120_162106691.jpg?rlkey=d778o7elrbl0nj5ppqhuj6js4&raw=1" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : (
+                    <span className="absolute inset-0 overflow-hidden bg-gradient-to-br from-[#e9e5d9] via-[#d6dfd3] to-[#b8c8bb]">
+                      <span className="absolute -left-12 top-[-3rem] size-64 rounded-full border-[2rem] border-white/45" />
+                      <span className="absolute bottom-[-5rem] right-[-2rem] size-72 rotate-45 bg-[#557363]/25" />
+                      <span className="absolute inset-[18%] rotate-[-12deg] border border-[#425e4d]/35" />
+                    </span>
+                  )}
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/5 opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-white/70 bg-black/20 text-white backdrop-blur-sm transition-all duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-foreground">
+                    <Plus className="size-5" aria-hidden="true" />
+                  </span>
+                </span>
+                <span className="flex items-start justify-between gap-4 border-b border-rule pb-3">
+                  <span className="font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
+                    {project.title}
+                  </span>
+                  <span className="mt-1 shrink-0 font-mono text-xs tracking-[0.16em] text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10">
+              <ProjectCaseStudy project={project} />
+            </DialogContent>
+          </Dialog>
+        </li>
+      ))}
+    </ol>
   );
 }
