@@ -9,19 +9,22 @@ import {
   Work,
 } from "@/components/portfolio/Portfolio";
 
-const title = "Setareh Rahimi | Content Coordination, Video Editing & Visual Design";
+const title = "Setareh Rahimi | AI Creative Lead — AI-Driven Creative Development";
 const description =
-  "Explore the portfolio of Setareh Rahimi: media content coordination, publishing operations, video editing and visual storytelling projects.";
+  "Explore Setareh Rahimi’s portfolio of AI-driven creative development, visual design, art direction, fashion campaigns and visual storytelling.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://setareh-portfolio.vercel.app/" }],
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://setareh-portfolio.vercel.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
