@@ -795,13 +795,8 @@ export function SelectedWork() {
                     <Plus className="size-5" aria-hidden="true" />
                   </span>
                 </span>
-                <span className="flex items-start justify-between gap-4 border-b border-rule pb-3">
-                  <span className="font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
-                    {project.title}
-                  </span>
-                  <span className="mt-1 shrink-0 font-mono text-xs tracking-[0.16em] text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <span className="block border-b border-rule pb-3 font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
+                  {project.title}
                 </span>
               </Button>
             </DialogTrigger>
