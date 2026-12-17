@@ -720,7 +720,7 @@ export function SelectedWork() {
             <DialogTrigger asChild>
               <Button
                 variant="ghost"
-                aria-label={`Open ${project.title} project`}
+                aria-label={`View ${project.title} project`}
                 className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
               >
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
