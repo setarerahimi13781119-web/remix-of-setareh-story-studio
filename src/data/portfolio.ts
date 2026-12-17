@@ -339,7 +339,7 @@ export const capabilities = [
   },
   {
     name: "Video editing",
-    note: "End-to-end editing and final export of the first completed Junoon Podcast episode on the Brian Yassipour case.",
+    note: "End-to-end video editing and final export for short-form and editorial content."
   },
   {
     name: "Visual design exploration",
