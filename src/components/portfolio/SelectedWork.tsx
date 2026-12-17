@@ -1,5 +1,4 @@
 import { ArrowUpRight, Play, Plus } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { nikmehrWork, projects, work, type PortfolioProject } from "@/data/portfolio";
 import kms1 from "@/assets/khaneh_mod_setareh_slide_01.png.asset.json";
 import kms2 from "@/assets/khaneh_mod_setareh_slide_02.png.asset.json";
@@ -603,7 +602,7 @@ export function SelectedWork() {
     <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:gap-x-8 xl:gap-y-16">
       {projects.map((project, index) => (
         <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
-          <Link to="/projects/$projectId" params={{ projectId: project.id }} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
+          <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
                   {project.id === "the-jewel-edit" ? (
                     <span className="absolute inset-0 grid grid-cols-2 grid-rows-2 overflow-hidden bg-[#f4e8df]">
@@ -677,7 +676,7 @@ export function SelectedWork() {
                 <span className="block border-b border-rule pb-3 font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
                   {project.title}
                 </span>
-          </Link>
+          </a>
         </li>
       ))}
     </ol>
