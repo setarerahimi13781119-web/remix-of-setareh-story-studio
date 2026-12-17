@@ -26,7 +26,8 @@ describe("Project SEO routes", () => {
     for (const project of projects) {
       expect(sitemap).toContain(`${SITE_ORIGIN}/projects/${project.id}`);
     }
-    expect(sitemap.split("<loc>").filter((url) => url.includes("/projects/"))).toHaveLength(12);
+    const projectUrls = sitemap.split("<loc>").filter((url) => url.includes("/projects/"));
+    expect(projectUrls).toHaveLength(12);
   });
 
   it("truncates long SEO descriptions at a word boundary", () => {
@@ -39,5 +40,4 @@ describe("Project SEO routes", () => {
     expect(description.length).toBeLessThanOrEqual(160);
     expect(description).not.toContain("descrip…");
   });
-
 });
