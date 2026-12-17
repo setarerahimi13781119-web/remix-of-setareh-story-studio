@@ -193,24 +193,7 @@ function SetareFashionFilmGallery() {
   );
 }
 
-const junoonSquares = [
-  {
-    src: assetUrl(junoonGhostship.url),
-    alt: "Documentary crime-podcast cover exploration: Ghostship case",
-  },
-  {
-    src: assetUrl(junoonMcnally.url),
-    alt: "Documentary crime-podcast cover exploration: McNally case",
-  },
-  {
-    src: assetUrl(junoonRogers.url),
-    alt: "Documentary crime-podcast cover exploration: Rogers case",
-  },
-  {
-    src: assetUrl(junoonUnterweger.url),
-    alt: "Documentary crime-podcast cover exploration: Unterweger case",
-  },
-];
+
 
 const kmsSlides = [
   {
