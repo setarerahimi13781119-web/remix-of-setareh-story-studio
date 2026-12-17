@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { projects } from "@/data/portfolio";
@@ -18,4 +19,25 @@ describe("Project SEO routes", () => {
       expect(item.description.length).toBeLessThanOrEqual(160);
     }
   });
+  it("keeps the sitemap aligned with the twelve active project routes", () => {
+    const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+    expect(sitemap).not.toContain("/projects/touch-ups");
+    expect(sitemap).not.toContain("junoon");
+    for (const project of projects) {
+      expect(sitemap).toContain(`${SITE_ORIGIN}/projects/${project.id}`);
+    }
+    expect(sitemap.match(/<loc>[^<]+\\/projects\\//g)).toHaveLength(12);
+  });
+
+  it("truncates long SEO descriptions at a word boundary", () => {
+    const project = projects[0];
+    const description = getProjectSeo({
+      ...project,
+      summary: "A carefully composed portfolio project description. ".repeat(8),
+    }).description;
+    expect(description.endsWith("…")).toBe(true);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description).not.toMatch(/carefull…$/);
+  });
+
 });
