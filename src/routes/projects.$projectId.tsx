@@ -48,7 +48,10 @@ function ProjectPage() {
         <div className="max-w-lg text-center">
           <p className="eyebrow">404 · Project not found</p>
           <h1 className="mt-4 font-display text-4xl">This project is unavailable.</h1>
-          <Link to="/" className="mt-8 inline-flex items-center gap-2 text-sm underline underline-offset-4">
+          <Link
+            to="/"
+            className="mt-8 inline-flex items-center gap-2 text-sm underline underline-offset-4"
+          >
             <ArrowLeft aria-hidden="true" className="size-4" /> Back to portfolio
           </Link>
         </div>
@@ -68,7 +71,10 @@ function ProjectPage() {
         </Link>
         <ProjectCaseStudy project={project} />
         <footer className="mt-14 border-t border-rule pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Setareh Rahimi · <a href={SITE_ORIGIN} className="underline underline-offset-4">Portfolio</a>
+          © {new Date().getFullYear()} Setareh Rahimi ·{" "}
+          <a href={SITE_ORIGIN} className="underline underline-offset-4">
+            Portfolio
+          </a>
         </footer>
       </main>
     </div>
