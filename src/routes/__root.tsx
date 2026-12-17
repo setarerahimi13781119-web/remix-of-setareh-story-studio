@@ -79,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Setareh Rahimi" },
+      { name: "google-site-verification", content: "7bLV_syRFeteMRUk-sfAI2KjRt8f04ptknITXqrRbmA" },
       { property: "og:site_name", content: "Setareh Rahimi" },
     ],
     links: [
