@@ -7,6 +7,8 @@ describe("Project SEO routes", () => {
   it("provides a unique canonical URL and non-empty metadata for all thirteen projects", () => {
     const seo = projects.map(getProjectSeo);
     expect(projects).toHaveLength(13);
+    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(true);
+    expect(projects.some((project) => project.id === "junoon-podcast")).toBe(false);
     expect(new Set(seo.map((item) => item.canonical)).size).toBe(13);
 
     for (const item of seo) {
