@@ -41,6 +41,7 @@ export const Route = createFileRoute("/projects/$projectId")({
 function ProjectPage() {
   const { projectId } = Route.useParams();
   const project = projects.find((item) => item.id === projectId);
+  const projectIndex = projects.findIndex((item) => item.id === projectId);
 
   if (!project) {
     return (
@@ -64,12 +65,34 @@ function ProjectPage() {
       <main className="mx-auto w-full max-w-5xl px-5 py-10 md:px-10 md:py-16">
         <Link
           to="/"
+          hash="work"
           className="mb-12 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to portfolio
+          Back to selected work
         </Link>
         <ProjectCaseStudy project={project} />
+        <nav
+          aria-label="Project navigation"
+          className="mt-14 grid gap-3 border-t border-rule pt-6 sm:grid-cols-2"
+        >
+          {[
+            { label: "Previous project", project: projects[(projectIndex - 1 + projects.length) % projects.length] },
+            { label: "Next project", project: projects[(projectIndex + 1) % projects.length] },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              to="/projects/$projectId"
+              params={{ projectId: item.project.id }}
+              className="group flex min-h-24 flex-col justify-between border border-rule p-4 transition-colors hover:border-accent hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span className="eyebrow">{item.label}</span>
+              <span className="mt-4 font-display text-xl leading-tight transition-colors group-hover:text-accent">
+                {item.project.title}
+              </span>
+            </Link>
+          ))}
+        </nav>
         <footer className="mt-14 border-t border-rule pt-6 text-xs text-muted-foreground">
           © {new Date().getFullYear()} Setareh Rahimi ·{" "}
           <a href={SITE_ORIGIN} className="underline underline-offset-4">
