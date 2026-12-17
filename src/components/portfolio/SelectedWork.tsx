@@ -8,11 +8,6 @@ import {
 import { nikmehrWork, projects, work, type PortfolioProject } from "@/data/portfolio";
 const touchUpsCover = "https://www.dropbox.com/scl/fi/520jlx8lb3onl7is5qyag/Duck-ai-image-2026-11-20-11-49.jpeg?rlkey=8xu096c7hfkhfzucp5upclhrq&raw=1";
 
-import junoonPoster from "@/assets/junoon_case_file_poster.jpg.asset.json";
-import junoonGhostship from "@/assets/junoon_case_ghostship.jpg.asset.json";
-import junoonMcnally from "@/assets/junoon_case_mcnally.jpg.asset.json";
-import junoonRogers from "@/assets/junoon_case_rogers.jpg.asset.json";
-import junoonUnterweger from "@/assets/junoon_case_unterweger.jpg.asset.json";
 import kms1 from "@/assets/khaneh_mod_setareh_slide_01.png.asset.json";
 import kms2 from "@/assets/khaneh_mod_setareh_slide_02.png.asset.json";
 import kms3 from "@/assets/khaneh_mod_setareh_slide_03.png.asset.json";
@@ -541,35 +536,6 @@ function CoffeeAssetsGallery() {
   );
 }
 
-function JunoonGallery() {
-  return (
-    <figure className="border-t border-rule pt-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <img
-          src={assetUrl(junoonPoster.url)}
-          alt="Vertical evidence-file style poster exploration with Junoon stamp"
-          loading="lazy"
-          className="h-full w-full bg-card object-contain"
-        />
-        <div className="grid grid-cols-2 content-start gap-3">
-          {junoonSquares.map((img) => (
-            <img
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className="aspect-square w-full bg-card object-contain"
-            />
-          ))}
-        </div>
-      </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Visual design explorations by Setareh Rahimi · created during a recent team collaboration · not the podcast's original identity.
-      </figcaption>
-    </figure>
-  );
-}
-
 function PageLinks() {
   return (
     <ul className="mt-5 flex flex-wrap gap-3" aria-label="Nikmehr Instagram pages">
@@ -690,7 +656,6 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       {project.id === "khaneh-shalvar" && <KhanehShalvarGallery />}
       {project.id === "random-pieces" && <RandomPiecesGallery />}
       {project.id === "moodbean" && <CoffeeAssetsGallery />}
-      {project.id === "junoon-podcast" && <JunoonGallery />}
       {project.tracks?.map((track) => (
         <section key={track.title} className="border-t border-rule pt-5">
           <h2 className="font-display text-2xl">{track.title}</h2>
@@ -802,13 +767,6 @@ export function SelectedWork() {
                         aria-hidden="true"
                         className="min-h-0 flex-1 w-full bg-card object-contain"
                       />
-                    ) : project.id === "junoon-podcast" ? (
-                      <img
-                        src={assetUrl(junoonPoster.url)}
-                        alt=""
-                        aria-hidden="true"
-                        className="min-h-0 flex-1 w-full object-contain"
-                      />
                     ) : project.id === "khaneh-mod-setareh" ? (
                       <img
                         src={assetUrl(kms1.url)}
@@ -906,26 +864,6 @@ export function SelectedWork() {
                   <a href={`/projects/${project.id}`} className="mt-5 inline-flex w-fit items-center gap-2 text-sm text-accent underline-offset-4 hover:underline">
                     Open case study <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>
-                  {project.id === "junoon-podcast" && (
-                    <div className="mt-5 border-t border-rule pt-5">
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <section>
-                          <p className="eyebrow">01 / Video editing</p>
-                          <p className="mt-2 text-sm font-medium">Brian Yassipour case</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                            Full episode edit, carried through to final export.
-                          </p>
-                        </section>
-                        <section>
-                          <p className="eyebrow">02 / Visual exploration</p>
-                          <p className="mt-2 text-sm font-medium">Documentary crime-podcast visuals</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                            Personal cover and social visual explorations — separate from Junoon's original identity.
-                          </p>
-                        </section>
-                      </div>
-                    </div>
-                  )}
                   {project.id === "nikmehr" && <PageLinks />}
                   <DialogTrigger asChild>
                     <Button
