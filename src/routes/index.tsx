@@ -15,13 +15,16 @@ const description =
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://setareh-portfolio.vercel.app/" }],
     meta: [
       { title },
       { name: "description", content: description },
       { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://setareh-portfolio.vercel.app/" },
       { property: "og:url", content: "https://setareh-portfolio.vercel.app/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
