@@ -20,7 +20,7 @@ describe("Project SEO routes", () => {
     }
   });
   it("keeps the sitemap aligned with the twelve active project routes", () => {
-    const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+    const sitemap = readFileSync("public/sitemap.xml", "utf8");
     expect(sitemap).not.toContain("/projects/touch-ups");
     expect(sitemap).not.toContain("junoon");
     for (const project of projects) {
