@@ -301,6 +301,28 @@ export function Contact() {
             {copied ? "Email copied to clipboard" : ""}
           </span>
         </div>
+        <div className="mt-12 flex flex-col items-start gap-4 border-t border-primary-foreground/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="eyebrow text-primary-foreground/60">SCAN TO VISIT</p>
+            <p className="mt-2 max-w-xs text-sm text-primary-foreground/75">Open my portfolio on your phone.</p>
+          </div>
+          <a
+            href="https://setareh-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Setareh Rahimi portfolio"
+            className="inline-flex rounded-sm bg-white p-3 transition-transform hover:scale-[1.03]"
+          >
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=18251f&bgcolor=ffffff&data=https%3A%2F%2Fsetareh-portfolio.vercel.app%2F"
+              alt="QR code linking to Setareh Rahimi's portfolio website"
+              width="180"
+              height="180"
+              loading="lazy"
+              className="h-36 w-36 sm:h-40 sm:w-40"
+            />
+          </a>
+        </div>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <a
             href={profile.linkedin}
