@@ -77,7 +77,10 @@ function ProjectPage() {
           className="mt-14 grid gap-3 border-t border-rule pt-6 sm:grid-cols-2"
         >
           {[
-            { label: "Previous project", project: projects[(projectIndex - 1 + projects.length) % projects.length] },
+            {
+              label: "Previous project",
+              project: projects[(projectIndex - 1 + projects.length) % projects.length],
+            },
             { label: "Next project", project: projects[(projectIndex + 1) % projects.length] },
           ].map((item) => (
             <Link
