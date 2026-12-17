@@ -189,40 +189,23 @@ export const projects: PortfolioProject[] = [
     note: "The LinkedIn presentation is part of the project scope; no publication or client-delivery claim is made.",
   },
   {
-    id: "junoon-podcast",
-    title: "Junoon Podcast",
-    coverLabel: "Recent team collaboration",
-    category: "Podcast · Video editing & visual design",
-    role: "Full video editing · Visual design exploration",
+    id: "the-jewel-edit",
+    title: "THE JEWEL EDIT — Fashion Editorial",
+    coverLabel: "Colour-led fashion editorial carousel",
+    category: "Fashion · Editorial · Visual Storytelling",
+    role: "Fashion Art Direction · Visual Storytelling",
     summary:
-      "Recently joined the team of this long-running true-crime podcast: full editing of the first completed video, plus personal cover and social visual explorations.",
+      "A colourful, fashion-led editorial carousel built around four distinct colour chapters: Rose, Sapphire, Gold and Emerald.",
     context:
-      "Junoon is a long-running true-crime podcast that existed before this collaboration. Setareh recently joined the team; her contribution is limited to the two tracks below.",
+      "THE JEWEL EDIT is a fashion and jewellery editorial presented as a twelve-slide panoramic carousel. Its visual narrative moves through four colour-led chapters, creating one cohesive editorial experience.",
     scope: [
-      "Full video editing — first completed video: Brian Yassipour",
-      "Personal documentary crime-podcast cover and social visual explorations",
+      "Twelve-slide panoramic editorial carousel",
+      "Four colour-led chapters: Rose, Sapphire, Gold and Emerald",
+      "Fashion and jewellery visual storytelling",
+      "Cohesive editorial sequencing from opening to final frame",
     ],
-    status: "team-collaboration",
-    note: "The podcast, its original identity and its brand history predate this collaboration and are not claimed. The five images shown here are Setareh's own visual explorations from this collaboration; no video file has been added to this portfolio.",
-    tracks: [
-      {
-        title: "Video Editing",
-        label: "Full video editing · First completed video: Brian Yassipour (برایان یاسی‌پور)",
-        items: [
-          "End-to-end editing of the episode video on the Brian Yassipour case",
-          "Carried through from editing to final export",
-        ],
-      },
-      {
-        title: "Visual Design Exploration",
-        label: "Own contribution · Exploration",
-        items: [
-          "Documentary crime-podcast cover explorations",
-          "High-contrast portrait treatments with red / black / white accents",
-          "Social visual treatments for highlight and reels covers",
-        ],
-      },
-    ],
+    status: "exploration",
+    note: "A self-directed editorial concept. The project is presented as visual storytelling and art direction, not as a manufactured jewellery collection or a commissioned campaign.",
   },
   {
     id: "moodbean",
