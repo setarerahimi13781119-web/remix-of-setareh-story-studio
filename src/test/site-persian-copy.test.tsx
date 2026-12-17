@@ -3,6 +3,13 @@ import { describe, expect, it } from "vitest";
 
 import { SelectedWork } from "@/components/portfolio/SelectedWork";
 
+describe("Portfolio project cards", () => {
+  it("does not render the removed Touch Ups project", () => {
+    render(<SelectedWork />);
+    expect(screen.queryByRole("button", { name: /touch ups project/i })).not.toBeInTheDocument();
+  });
+});
+
 describe("Khaneh Shalvar Persian campaign copy", () => {
   it("shows the approved slogan in the project details with RTL direction", () => {
     render(<SelectedWork />);
