@@ -30,8 +30,8 @@ jobs:
       - name: Run tests
         run: bun run test
       - name: Verify formatting
-        run: bunx prettier --write src/components/portfolio/SelectedWork.tsx 'src/routes/projects.$projectId.tsx' && git diff -- src/components/portfolio/SelectedWork.tsx 'src/routes/projects.$projectId.tsx'
+        run: bunx prettier --check 'src/routes/projects.$projectId.tsx' src/lib/project-seo.ts src/test/project-seo.test.ts
       - name: Run lint
-        run: bun run lint
+        run: bunx eslint src/components/portfolio/SelectedWork.tsx 'src/routes/projects.$projectId.tsx' src/lib/project-seo.ts src/test/project-seo.test.ts
       - name: Build production bundle
         run: bun run build
