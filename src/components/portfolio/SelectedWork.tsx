@@ -473,6 +473,41 @@ function PublishedExamples({ compact = false }: { compact?: boolean }) {
 }
 
 
+
+function TheJewelEditGallery() {
+  const slides = Array.from({ length: 12 }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      src: "/the-jewel-edit/slide-" + number + ".webp",
+      alt: "THE JEWEL EDIT fashion editorial — slide " + number + " of 12",
+    };
+  });
+
+  return (
+    <section className="space-y-5 border-t border-rule pt-5">
+      <div>
+        <p className="eyebrow">The complete editorial</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Twelve connected frames across Rose, Sapphire, Gold and Emerald.
+        </p>
+      </div>
+      <div className="space-y-4">
+        {slides.map((slide, index) => (
+          <figure key={slide.src} className="overflow-hidden bg-[#f4f0e9]">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              loading={index < 2 ? "eager" : "lazy"}
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
   return (
     <div className="space-y-5">
@@ -519,6 +554,7 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
           </p>
         </section>
       )}
+      {project.id === "the-jewel-edit" && <TheJewelEditGallery />}
       {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
       {project.id === "parla-perfume-ad" && <ParlaGallery />}
       {project.id === "sayeh-character-design" && <SayehGallery />}
@@ -605,33 +641,7 @@ export function SelectedWork() {
           <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
                   {project.id === "the-jewel-edit" ? (
-                    <span className="absolute inset-0 grid grid-cols-2 grid-rows-2 overflow-hidden bg-[#f4e8df]">
-                      <span className="relative overflow-hidden bg-[#e7a0a9]">
-                        <span className="absolute -left-8 top-8 size-44 rotate-45 rounded-[2rem] border-[18px] border-[#f8d7d4] shadow-2xl" />
-                        <span className="absolute bottom-[-2rem] right-[-1rem] size-36 rounded-full bg-[#a33c57] shadow-xl" />
-                      </span>
-                      <span className="relative overflow-hidden bg-[#263e78]">
-                        <span className="absolute -right-8 top-8 size-44 rotate-12 rounded-full border-[18px] border-[#a9c5e8] shadow-2xl" />
-                        <span className="absolute bottom-[-2rem] left-[-1rem] size-36 rotate-45 bg-[#d5b9a2] shadow-xl" />
-                      </span>
-                      <span className="relative overflow-hidden bg-[#d8ad55]">
-                        <span className="absolute -left-6 top-[-2rem] size-40 rotate-45 rounded-full border-[18px] border-[#f5e4ad] shadow-2xl" />
-                        <span className="absolute bottom-[-2rem] right-[-1rem] size-36 rounded-full bg-[#9c642e] shadow-xl" />
-                      </span>
-                      <span className="relative overflow-hidden bg-[#426b52]">
-                        <span className="absolute -right-8 top-4 size-44 rotate-45 rounded-[2rem] border-[18px] border-[#b8c99a] shadow-2xl" />
-                        <span className="absolute bottom-[-2rem] left-[-1rem] size-36 rounded-full bg-[#d7dfb4] shadow-xl" />
-                      </span>
-                      <span className="absolute inset-[18%] flex items-center justify-center border border-white/70 bg-[#f8f2e8]/90 shadow-2xl backdrop-blur-sm">
-                        <span className="font-display text-center text-[clamp(1.7rem,4vw,3.8rem)] leading-[0.88] tracking-[-0.06em] text-[#29251f]">
-                          THE
-                          <br />
-                          JEWEL
-                          <br />
-                          EDIT
-                        </span>
-                      </span>
-                    </span>
+                    <img src="/the-jewel-edit/slide-01.webp" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   ) : project.id === "stillness-wellness-spaces" ? (
                     <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   ) : project.id === "sayeh-character-design" ? (
