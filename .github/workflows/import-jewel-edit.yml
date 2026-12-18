@@ -1,0 +1,60 @@
+name: One-time THE JEWEL EDIT asset import
+
+on:
+  push:
+    branches:
+      - portfolio-completion
+    paths:
+      - .github/workflows/import-jewel-edit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-gallery:
+    if: contains(github.event.head_commit.message, 'Run one-time THE JEWEL EDIT asset import')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@v4
+        with:
+          ref: portfolio-completion
+
+      - name: Download and extract all 12 editorial slides
+        env:
+          ARCHIVE_URL: "https://uc45ac60ffb1dfb3d0d8dd9965d4.dl.dropboxusercontent.com/cd/0/get/DOCNjtI2Ichb0lyHyCOWci8GO6iY3UywjxRQAtRK0q68bGVoHcQZ-z5r0fDmZZ58PcIjrCue7BfTSl1_t6XkhlvYG3EJ3XMOz-KboP2W4oJNfbUdGPn5fPOqSqLwq4eNxFwfa7AWE9ZKooPu6iu2Q3toqore6mCQ6mGTmczUVAS1ng/file?c_luid=72978bdf"
+        run: |
+          python - <<'PY'
+          import os, re, zipfile
+          from pathlib import Path
+
+          archive = Path("/tmp/the-jewel-edit.zip")
+          out = Path("public/the-jewel-edit")
+          out.mkdir(parents=True, exist_ok=True)
+
+          import urllib.request
+          request = urllib.request.Request(os.environ["ARCHIVE_URL"], headers={"User-Agent": "GitHub-Actions"})
+          with urllib.request.urlopen(request, timeout=90) as response:
+              archive.write_bytes(response.read())
+
+          with zipfile.ZipFile(archive) as z:
+              names = [n for n in z.namelist() if re.fullmatch(r"slide-\\d{2}\\.webp", Path(n).name, re.I)]
+              if len(names) != 12:
+                  raise SystemExit(f"Expected 12 slides, found {len(names)}")
+              for name in names:
+                  (out / Path(name).name).write_bytes(z.read(name))
+
+          slides = sorted(out.glob("slide-*.webp"))
+          if len(slides) != 12:
+              raise SystemExit(f"Verification failed: {len(slides)} files")
+          print("Verified all 12 THE JEWEL EDIT slides.")
+          PY
+
+      - name: Commit permanent gallery assets and remove this one-time workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/the-jewel-edit
+          git rm .github/workflows/import-jewel-edit.yml
+          git commit -m "Add permanent THE JEWEL EDIT slide assets"
+          git push origin HEAD:portfolio-completion
