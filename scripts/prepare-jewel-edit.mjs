@@ -9,7 +9,7 @@ const archiveUrl = process.env.JEWEL_EDIT_ARCHIVE_URL;
 async function existingGalleryIsComplete() {
   try {
     const files = await readdir(outputDir);
-    return files.filter((name) => /^slide-\\d{2}\\.webp$/i.test(name)).length === 12;
+    return files.filter((name) => (name.startsWith("slide-") && name.slice(8).toLowerCase() === ".webp" && /^[0-9]{2}$/.test(name.slice(6, 8)))).length === 12;
   } catch {
     return false;
   }
@@ -53,7 +53,7 @@ if (!archiveUrl) {
     cursor += 46 + nameLength + extraLength + commentLength;
 
     const basename = path.posix.basename(name);
-    if (!/^slide-\\d{2}\\.webp$/i.test(basename)) continue;
+    if (!(basename.startsWith("slide-") && basename.slice(8).toLowerCase() === ".webp" && /^[0-9]{2}$/.test(basename.slice(6, 8)))) continue;
 
     if (zip.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
       throw new Error("Invalid ZIP local header for " + basename + ".");
