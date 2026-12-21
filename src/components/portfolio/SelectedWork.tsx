@@ -509,6 +509,29 @@ function TheJewelEditGallery() {
   );
 }
 
+const astreeVideoUrl = "ASTREE_PUBLIC_VIDEO_URL_PENDING";
+function AstreeGallery() {
+  return (
+    <section className="space-y-4 border-t border-rule pt-5">
+      <div className="overflow-hidden bg-[#062d24]">
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          poster="/astree-cover.svg"
+          className="mx-auto max-h-[820px] w-full bg-[#062d24] object-contain"
+        >
+          <source src={astreeVideoUrl} type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        ASTRÉE · THE EMERALD HOUR · Fashion film · 9:16 · 19 seconds
+      </p>
+    </section>
+  );
+}
+
 export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
   return (
     <div className="space-y-5">
@@ -614,6 +637,7 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       {project.id === "khaneh-mod-setareh" && <KhanehModGallery />}
       {project.id === "turquoise-jewelry-set" && <TurquoiseJewelryGallery />}
       {project.id === "setare-fashion-house-film" && <SetareFashionFilmGallery />}
+      {project.id === "astree-the-emerald-hour" && <AstreeGallery />}
       <p className="border-t border-rule pt-5 text-sm leading-relaxed text-muted-foreground">
         {project.note}
       </p>
@@ -641,7 +665,9 @@ export function SelectedWork() {
         <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
           <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
-                  {project.id === "the-jewel-edit" ? (
+                  {project.id === "astree-the-emerald-hour" ? (
+                    <img src="/astree-cover.svg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "the-jewel-edit" ? (
                     <img src={JEWEL_EDIT_ASSET_ORIGIN + "/the-jewel-edit/slide-01.webp"} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   ) : project.id === "stillness-wellness-spaces" ? (
                     <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
