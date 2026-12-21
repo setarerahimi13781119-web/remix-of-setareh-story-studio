@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - portfolio-completion
+      - astree-video-project
   pull_request:
     branches:
       - main
