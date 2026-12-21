@@ -9,7 +9,7 @@ describe("Profile contact links", () => {
 });
 
 describe("Verified portfolio project boundaries", () => {
-  it("keeps the current portfolio project order and all twelve projects", () => {
+  it("keeps the current portfolio project order and all thirteen projects", () => {
     expect(projects.map((project) => project.id)).toEqual([
       "parla-perfume-ad",
       "sayeh-character-design",
@@ -23,8 +23,9 @@ describe("Verified portfolio project boundaries", () => {
       "turkish-coffee-packaging",
       "nikmehr",
       "stillness-wellness-spaces",
+      "astree-the-emerald-hour",
     ]);
-    expect(new Set(projects.map((project) => project.id)).size).toBe(12);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(13);
   });
 
   it("treats independent visual projects as explorations, not verified delivered roles", () => {
@@ -42,8 +43,10 @@ describe("Verified portfolio project boundaries", () => {
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "stillness-wellness-spaces",
+      "astree-the-emerald-hour",
     ]);
     expect(projects.find((p) => p.id === "the-jewel-edit")?.status).toBe("exploration");
+    expect(projects.find((p) => p.id === "astree-the-emerald-hour")?.status).toBe("exploration");
     expect(
       projects.filter((project) => project.status === "verified-role").map((project) => project.id),
     ).toEqual(["nikmehr"]);
