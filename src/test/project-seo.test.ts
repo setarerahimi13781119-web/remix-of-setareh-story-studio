@@ -19,7 +19,7 @@ describe("Project SEO routes", () => {
       expect(item.description.length).toBeLessThanOrEqual(160);
     }
   });
-  it("keeps the sitemap aligned with the twelve active project routes", () => {
+  it("keeps the sitemap aligned with the thirteen active project routes", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
     expect(sitemap).not.toContain("/projects/touch-ups");
     expect(sitemap).not.toContain("junoon");
@@ -27,7 +27,7 @@ describe("Project SEO routes", () => {
       expect(sitemap).toContain(`${SITE_ORIGIN}/projects/${project.id}`);
     }
     const projectUrls = sitemap.split("<loc>").filter((url) => url.includes("/projects/"));
-    expect(projectUrls).toHaveLength(12);
+    expect(projectUrls).toHaveLength(13);
   });
 
   it("truncates long SEO descriptions at a word boundary", () => {
