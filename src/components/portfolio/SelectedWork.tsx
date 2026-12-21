@@ -509,7 +509,7 @@ function TheJewelEditGallery() {
   );
 }
 
-const astreeVideoUrl = "ASTREE_PUBLIC_VIDEO_URL_PENDING";
+const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
 function AstreeGallery() {
   return (
     <section className="space-y-4 border-t border-rule pt-5">
