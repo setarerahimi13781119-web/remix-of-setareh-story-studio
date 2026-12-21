@@ -314,6 +314,25 @@ export const projects: PortfolioProject[] = [
     status: "exploration",
     note: "A conceptual visual project, not architectural documentation or a claim of built interior-design work.",
   },
+  {
+    id: "astree-the-emerald-hour",
+    title: "ASTRÉE — THE EMERALD HOUR",
+    coverLabel: "Emerald fashion film",
+    category: "Fashion · Editorial · Motion Film",
+    role: "AI-assisted visual development & fashion film creation",
+    summary:
+      "A cinematic fashion film introducing the Emerald Hour through emerald velvet, statement jewellery and a series of refined editorial portraits.",
+    context:
+      "ASTRÉE — THE EMERALD HOUR is a short-form fashion film built around a deep emerald palette, sculptural velvet silhouettes and jewellery-led styling. The project is presented as one continuous motion piece rather than a carousel.",
+    scope: [
+      "19-second vertical fashion film",
+      "Emerald-led fashion and jewellery visual direction",
+      "Editorial portrait sequence and motion presentation",
+      "Dedicated project page with a single video player",
+    ],
+    status: "exploration",
+    note: "A self-directed fashion-film concept. The visuals are presented as an AI-assisted creative exploration, not a commissioned campaign or a physically produced collection.",
+  },
 ];
 
 export const capabilities = [
