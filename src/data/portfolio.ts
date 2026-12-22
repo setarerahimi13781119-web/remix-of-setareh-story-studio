@@ -279,6 +279,21 @@ export const projects: PortfolioProject[] = [
     note: "The role was coordination and publishing, not authorship, copywriting, graphic design, video editing, strategy ownership or account ownership. The selected reels relate to this Nikmehr work overall and are not assigned to either page individually.",
   },
   {
+    id: "touch-ups",
+    title: "Touch Ups",
+    coverLabel: "Restaurant food retouching",
+    category: "Food Photography · Retouching · Motion",
+    role: "Food photo retouching & logo motion",
+    summary: "A before-and-after collection of restaurant food image retouching, accompanied by a motion treatment for the Chenjeh logo.",
+    context: "A visual editing project focused on refining restaurant food photography, presenting each original image alongside its retouched result, with an additional animated logo treatment for Chenjeh.",
+    scope: [
+      "Restaurant and café image retouching — five before-and-after pairs",
+      "Logo motion — animated treatment of the Chenjeh logo",
+    ],
+    status: "exploration",
+    note: "The five food and café photo pairs show before-and-after image editing, and the Chenjeh logo animation is a separate motion piece. The tea BEFORE/AFTER cover is an AI-assisted visual reconstruction based on the original photograph, not a pixel-level retouch of that file.",
+  },
+  {
     id: "stillness-wellness-spaces",
     title: "STILLNESS — Wellness Space Concepts",
     coverLabel: "Restorative environments · Motion & stills",

@@ -8,7 +8,8 @@ describe("Project SEO routes", () => {
   it("provides a unique canonical URL and non-empty metadata for all thirteen projects", () => {
     const seo = projects.map(getProjectSeo);
     expect(projects).toHaveLength(13);
-    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(true);
+    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(false);
+    expect(projects.some((project) => project.id === "touch-ups")).toBe(true);
     expect(projects.some((project) => project.id === "junoon-podcast")).toBe(false);
     expect(new Set(seo.map((item) => item.canonical)).size).toBe(13);
 
@@ -19,10 +20,12 @@ describe("Project SEO routes", () => {
       expect(item.description.length).toBeLessThanOrEqual(160);
     }
   });
+
   it("keeps the sitemap aligned with the thirteen active project routes", () => {
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
-    expect(sitemap).not.toContain("/projects/touch-ups");
+    expect(sitemap).not.toContain("/projects/the-jewel-edit");
     expect(sitemap).not.toContain("junoon");
+    expect(sitemap).toContain("/projects/touch-ups");
     for (const project of projects) {
       expect(sitemap).toContain(`${SITE_ORIGIN}/projects/${project.id}`);
     }

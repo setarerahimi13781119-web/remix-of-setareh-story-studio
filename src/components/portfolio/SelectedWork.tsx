@@ -18,6 +18,7 @@ const turquoiseDetail =
   "https://www.dropbox.com/scl/fi/ysxlzqdqlbk000m10b36c/21c32000c543e8a70848b02e0dda227d65e0c2ee6d02316fd106f7308ff2c10f.png?rlkey=hgnv2et8heg9fassv18w175qt&raw=1";
 const turquoiseVideo =
   "https://www.dropbox.com/scl/fi/83wizcnapp7geg9n0t5j1/lv_0_20260924152412.mp4?rlkey=nfirr8y5k3tov77hodlhsbw2m&raw=1";
+const touchUpsCover = "https://www.dropbox.com/scl/fi/520jlx8lb3onl7is5qyag/Duck-ai-image-2026-11-20-11-49.jpeg?rlkey=8xu096c7hfkhfzucp5upclhrq&raw=1";
 const turkishCoffeeCover =
   "https://www.dropbox.com/scl/fi/kvfuw5kdovtngybol6ia0/lv_0_20260919130442.jpg?rlkey=h11cbdjbe82q6ztuygi7zq91g&raw=1";
 const setareFashionFilmVideo =
@@ -508,6 +509,111 @@ function TheJewelEditGallery() {
   );
 }
 
+const touchUpsPairs = [
+  {
+    title: "Food retouch 01",
+    before: "https://www.dropbox.com/scl/fi/axvf73zwc5sm8agsyg3fg/unnamed-10.webp?rlkey=aaht3kqgxkl9hxcqj4et489ka&raw=1",
+    after: "https://www.dropbox.com/scl/fi/qa3hmub11yh6fipsehqkp/1792682346570.jpg?rlkey=46bb5h90t7xmucidqf2jitq95&raw=1",
+  },
+  {
+    title: "Food retouch 02",
+    before: "https://www.dropbox.com/scl/fi/9mp0s87j662q4dkq8wcom/lv_0_20261022071125.jpg?rlkey=g6h1zkcmdejlfula2waafx9vh&raw=1",
+    after: "https://www.dropbox.com/scl/fi/sy0ea9y3iiez88halstxt/lv_0_20261022073202.jpg?rlkey=m15v1sl4gcpz6iyjh9xt5kmgy&raw=1",
+  },
+  {
+    title: "Food retouch 03",
+    before: "https://www.dropbox.com/scl/fi/uzz73p9sdl00u13lzbob4/unnamed-3.webp?rlkey=tcbnge742p26f7io36e9ykpot&raw=1",
+    after: "https://www.dropbox.com/scl/fi/5u4z479efuuz500xfty32/VEGA_1792654251368.jpg?rlkey=pazxycvftjmfljh4vdolpjd80&raw=1",
+  },
+  {
+    title: "Food retouch 04",
+    before: "https://www.dropbox.com/scl/fi/1414iztmvive8geiwbjww/lv_0_20261022070508.jpg?rlkey=12ryrwzrs60r40zzq3lu6212s&raw=1",
+    after: "https://www.dropbox.com/scl/fi/wo9gc0man2l1kkpgmcxe2/lv_0_20261022081616.jpg?rlkey=vyenwrqs5tcadtg6ut0tkpyvq&raw=1",
+  },
+  {
+    title: "Coffee retouch 01",
+    before: "https://uc38f78cd19cc07ef42d87a67c09.previews.dropboxusercontent.com/p/thumb/ADRPoncNzW7owGACetWSE5Ilz02u_6sFcVYL7TyhyZHJMgx4QNqKPaPzXxLUD9kN2XJ_MrUZakAFmKZNJh-JrmhOT-b1ZyAp1YeAv8nlLbiqDeJA0Hf1Q_UTM_Gx3iBOMwP8Lct1ab42aKMd1XxTM3c23_0z5v88Yfdhss9ovzk1aBDgpDjJhc0VDQwT__GwFDvSQjyiZGNf_W2_4zimXM7UKi2sh12SU76EyBZ8Dqj_xcAFat1Lj5zPY9gQduFeMG8yKWDj4tYGb_NOAQJ9ocWQr7i3PocvBPpznvW-vRTb-g/p.jpeg",
+    after: "https://uc525ae958c4cd815354cd89cc29.previews.dropboxusercontent.com/p/thumb/ADSnSJFCInzbhRQqAl-KpQgUDJTldV_E23gl4dBLHbYXcuVKUJRhQFU-kzBGNiqXm-2m4eFp1XOP9J1NPtBZFIVYxJ9D6YJUfBJfxluf6ESeXAw63oSebaxiizFWYKmL21lSoQ9nNsmBv1tWaapvrSXmL_sOnYhWRmmopFjozXQjeiM-lnaoNN5qeI0kGuWpVMYTmQJ1wQVV3LcT03ph0B2rwqjGWuaOxHX7T5RNOI57IZyT4i5cR1FPnHslpCohodS6JJWG6gwjAfIaOmEz4Cxk0_UxvVVSP2LTuMogdhk0nw/p.jpeg",
+  },
+];
+
+const chenjehLogoMotion =
+  "https://www.dropbox.com/scl/fi/qcfk7ije92kvmlolk5kg1/chenjeh-logo-motion.mp4?rlkey=39iwnl7f26s0g0rhkks4uk6kv&raw=1";
+
+function TouchUpsGallery() {
+  return (
+    <figure className="space-y-8 border-t border-rule pt-6">
+      <section className="space-y-4">
+        <div>
+          <h3 className="font-display text-2xl">Food Photo Retouching</h3>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Original and retouched restaurant food photography · Before / After
+          </p>
+        </div>
+        <ol className="space-y-6">
+          {touchUpsPairs.map((pair, index) => (
+            <li key={pair.title} className="space-y-3">
+              <h4 className="eyebrow">{String(index + 1).padStart(2, "0")} / {pair.title}</h4>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <img
+                    src={pair.before}
+                    alt={`${pair.title} — original food photograph before retouching`}
+                    loading="lazy"
+                    className="w-full bg-card object-contain"
+                  />
+                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">BEFORE</p>
+                </div>
+                <div className="min-w-0">
+                  <img
+                    src={pair.after}
+                    alt={`${pair.title} — retouched food photograph after editing`}
+                    loading="lazy"
+                    className="w-full bg-card object-contain"
+                  />
+                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">AFTER</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="space-y-4 border-t border-rule pt-6">
+        <div>
+          <h3 className="font-display text-2xl">AI-assisted Visual Reconstruction</h3>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Tea photograph · Original scene and AI-assisted reconstruction · Before / After
+          </p>
+        </div>
+        <img
+          src={touchUpsCover}
+          alt="Tea photograph before and AI-assisted visual reconstruction after"
+          loading="lazy"
+          className="w-full bg-card object-contain"
+        />
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          The AFTER is an AI-assisted reconstruction based on the original photograph, not a pixel-level retouch of the original file.
+        </p>
+      </section>
+      <section className="space-y-3 border-t border-rule pt-6">
+        <div>
+          <h3 className="font-display text-2xl">Chenjeh — Logo Motion</h3>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Motion treatment of the restaurant's static logo
+          </p>
+        </div>
+        <video controls playsInline preload="metadata" className="max-h-[560px] w-full bg-card">
+          <source src={chenjehLogoMotion} type="video/mp4" />
+          Your browser does not support the video element.
+        </video>
+      </section>
+      <figcaption className="text-xs leading-relaxed text-muted-foreground">
+        Restaurant food photo retouching and logo motion · Chenjeh
+      </figcaption>
+    </figure>
+  );
+}
+
 const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
 const astreeSecondVideoUrl = "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
 
@@ -802,6 +908,7 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       {project.id === "khaneh-mod-setareh" && <KhanehModGallery />}
       {project.id === "turquoise-jewelry-set" && <TurquoiseJewelryGallery />}
       {project.id === "setare-fashion-house-film" && <SetareFashionFilmGallery />}
+      {project.id === "touch-ups" && <TouchUpsGallery />}
       {project.id === "astree-the-emerald-hour" && <AstreeGallery />}
       <p className="border-t border-rule pt-5 text-sm leading-relaxed text-muted-foreground">
         {project.note}
@@ -830,7 +937,9 @@ export function SelectedWork() {
         <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
           <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
-                  {project.id === "astree-the-emerald-hour" ? (
+                  {project.id === "touch-ups" ? (
+                    <img src={touchUpsCover} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  ) : project.id === "astree-the-emerald-hour" ? (
                     <img src="/astree-cover.svg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /> ) : project.id === "stillness-wellness-spaces" ? (
                     <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   ) : project.id === "sayeh-character-design" ? (

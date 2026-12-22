@@ -16,12 +16,12 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "the-jewel-edit",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "nikmehr",
+      "touch-ups",
       "stillness-wellness-spaces",
       "astree-the-emerald-hour",
     ]);
@@ -37,15 +37,16 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "the-jewel-edit",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
+      "touch-ups",
       "stillness-wellness-spaces",
       "astree-the-emerald-hour",
     ]);
-    expect(projects.find((p) => p.id === "the-jewel-edit")?.status).toBe("exploration");
+    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(false);
+    expect(projects.find((p) => p.id === "touch-ups")?.status).toBe("exploration");
     expect(projects.find((p) => p.id === "astree-the-emerald-hour")?.status).toBe("exploration");
     expect(
       projects.filter((project) => project.status === "verified-role").map((project) => project.id),
@@ -58,11 +59,13 @@ describe("Verified portfolio project boundaries", () => {
     expect(coffeeAssets?.scope).toContain("Coffee-themed visual asset collection");
     expect(coffeeAssets?.context).toContain("gallery currently includes eight selected images");
   });
-  it("keeps THE JEWEL EDIT as a self-directed fashion editorial exploration", () => {
-    const jewelEdit = projects.find((p) => p.id === "the-jewel-edit");
-    expect(jewelEdit?.title).toBe("THE JEWEL EDIT — Fashion Editorial");
-    expect(jewelEdit?.status).toBe("exploration");
-    expect(jewelEdit?.scope).toContain("Twelve-slide panoramic editorial carousel");
+
+  it("keeps Touch Ups accurately scoped as retouching and logo motion", () => {
+    const touchUps = projects.find((p) => p.id === "touch-ups");
+    expect(touchUps?.title).toBe("Touch Ups");
+    expect(touchUps?.status).toBe("exploration");
+    expect(touchUps?.scope).toContain("Restaurant and café image retouching — five before-and-after pairs");
+    expect(touchUps?.scope).toContain("Logo motion — animated treatment of the Chenjeh logo");
   });
 
   it("preserves both confirmed page destinations including the full 1001 query", () => {
