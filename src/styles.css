@@ -7,7 +7,7 @@
 @theme inline {
   --font-display: "Instrument Serif", "Times New Roman", serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-persian: "Estedad", "Vazirmatn", sans-serif;
+  --font-persian: "Noto Sans Arabic", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -121,4 +121,9 @@
 
 @utility font-persian {
   font-family: var(--font-persian);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.9;
+  text-rendering: optimizeLegibility;
 }
