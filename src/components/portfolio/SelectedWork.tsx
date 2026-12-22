@@ -572,9 +572,14 @@ function AstreeGallery() {
         <div className="relative max-w-3xl">
           <p className="font-mono text-[10px] tracking-[0.28em] text-[#c9a96b]">ASTRÉE  /  FASHION &amp; FINE JEWELRY CAMPAIGN</p>
           <h2 className="mt-5 font-display text-4xl leading-[0.98] tracking-tight text-[#ead9b5] md:text-6xl">THE EMERALD<br />HOUR</h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-[#c9c2ad] md:text-base">
-            An intimate cinematic campaign built around one signature jewel: ruby and emerald tones, antique-gold detailing and the tactile depth of emerald velvet.
-          </p>
+          <div className="mt-5 max-w-2xl space-y-3">
+            <p className="text-sm leading-7 text-[#ead9b5] md:text-base">
+              A self-directed, AI-assisted luxury fashion-film concept built around a statement necklace. The visual direction combines emerald velvet, ruby and green gemstones, antique-gold details and controlled editorial lighting.
+            </p>
+            <p lang="fa" dir="rtl" className="text-right text-sm leading-8 text-[#c9c2ad] md:text-base">
+              یک کانسپت مستقل و با توسعه‌ی بصری مبتنی بر هوش مصنوعی در حوزه‌ی فیلم مد و جواهرات لوکس؛ با تمرکز بر گردنبند شاخص، مخمل زمردی، سنگ‌های سبز و یاقوتی، جزئیات طلایی و نورپردازی کنترل‌شده‌ی ادیتوریال.
+            </p>
+          </div>
           <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#c9a96b]/25 pt-5 sm:grid-cols-4">
             <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">01 / PALETTE</p><p className="mt-2 text-xs text-[#ead9b5]">Emerald · Ruby · Gold</p></div>
             <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">02 / MATERIAL</p><p className="mt-2 text-xs text-[#ead9b5]">Velvet · Gemstone</p></div>
@@ -615,9 +620,10 @@ function AstreeGallery() {
           </p>
         </div>
       </div>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        ASTRÉE · THE EMERALD HOUR · Two campaign films · 12.2-second lead edit + alternate model edit
-      </p>
+      <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
+        <p>ASTRÉE · THE EMERALD HOUR · Two campaign-film edits: the lead film and an alternate model edit.</p>
+        <p lang="fa" dir="rtl" className="text-right">دو نسخه‌ی ویدئویی از کمپین: فیلم اصلی و نسخه‌ی جایگزین با مدل دیگر. هر دو در همین پروژه ارائه شده‌اند.</p>
+      </div>
 
       <div id="astree-print-controls" className="flex justify-end border-t border-rule pt-4">
         <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
@@ -629,9 +635,10 @@ function AstreeGallery() {
         <div className="space-y-1">
           <p className="eyebrow">01 / Visual storyboard</p>
           <h2 className="font-display text-2xl md:text-3xl">Six scenes. One visual narrative.</h2>
-          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-            The final cut, mapped scene by scene from the wearer’s first close-up to the ASTRÉE signature.
-          </p>
+          <div className="max-w-prose space-y-2 text-sm leading-relaxed text-muted-foreground">
+            <p>The six-scene sequence maps the visual narrative from the opening portrait and jewellery details to the final brand signature.</p>
+            <p lang="fa" dir="rtl" className="text-right">این توالی شش‌صحنه‌ای، روایت بصری را از پرتره‌ی آغازین و جزئیات جواهر تا نمایش نهایی امضای برند دنبال می‌کند.</p>
+          </div>
         </div>
         <ol id="astree-scenes" className="grid gap-3 sm:grid-cols-2 print:grid-cols-3">
           {astreeScenes.map((scene) => (
@@ -655,36 +662,46 @@ function AstreeGallery() {
         </div>
         <div id="astree-notes-grid" className="grid gap-4 sm:grid-cols-2">
           <div className="border border-rule p-4">
-            <h3 className="eyebrow">Campaign idea</h3>
+            <h3 className="eyebrow">Campaign idea / ایده‌ی کمپین</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              THE EMERALD HOUR presents the necklace as a refined statement piece in an intimate world of deep green, warm gold and gemstone color. The narrative moves from the jewel on the wearer to a standalone product reveal, then resolves with a restrained brand signature.
+              THE EMERALD HOUR positions the necklace as the central statement piece. The narrative moves from the model wearing the jewellery to a dedicated product reveal, then closes with the brand signature.
+            </p>
+            <p lang="fa" dir="rtl" className="mt-2 text-right text-sm leading-8 text-muted-foreground">
+              در «ساعت زمردی»، گردنبند عنصر محوری روایت است. مسیر بصری از نمایش جواهر روی مدل به معرفی مستقل محصول می‌رسد و با امضای برند پایان می‌یابد.
             </p>
           </div>
           <div className="border border-rule p-4">
-            <h3 className="eyebrow">Visual language</h3>
+            <h3 className="eyebrow">Visual language / زبان بصری</h3>
             <ul className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
-              <li><b className="text-foreground">Palette:</b> deep emerald, antique gold, ruby red and warm skin tones.</li>
-              <li><b className="text-foreground">Materials:</b> velvet, polished gold and faceted gemstones.</li>
-              <li><b className="text-foreground">Lighting:</b> soft beauty light on the model; focused atmospheric light on the display bust.</li>
-              <li><b className="text-foreground">Typography:</b> elegant serif wordmark with restrained spacing.</li>
+              <li><b className="text-foreground">Palette / پالت رنگ:</b> deep emerald, antique gold, ruby red and warm neutrals / زمردی تیره، طلایی آنتیک، قرمز یاقوتی و خنثی‌های گرم.</li>
+              <li><b className="text-foreground">Materials / متریال:</b> velvet and faceted gemstones / مخمل و سنگ‌های تراش‌خورده.</li>
+              <li><b className="text-foreground">Lighting / نور:</b> soft portrait light and focused product lighting / نور نرم پرتره و نور متمرکز برای نمایش محصول.</li>
+              <li><b className="text-foreground">Typography / تایپوگرافی:</b> elegant serif typography with restrained spacing / تایپ‌فیس سریف ظریف با فاصله‌گذاری کنترل‌شده.</li>
             </ul>
           </div>
           <div className="border border-rule p-4">
-            <h3 className="eyebrow">Story &amp; editing</h3>
+            <h3 className="eyebrow">Story &amp; editing / روایت و تدوین</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Detail → Gesture → Muse → Product Reveal → Brand → Campaign Title. The 12.2-second edit prioritizes product readability, natural movement and restrained transitions over additional effects or unnecessary shots.
+              Detail → Gesture → Muse → Product Reveal → Brand → Campaign Title. The edit prioritizes product legibility, natural movement and restrained transitions.
+            </p>
+            <p lang="fa" dir="rtl" className="mt-2 text-right text-sm leading-8 text-muted-foreground">
+              جزئیات ← حرکت دست ← مدل ← معرفی محصول ← برند ← عنوان کمپین. تدوین بر خوانایی محصول، حرکت طبیعی و گذارهای کنترل‌شده تمرکز دارد.
             </p>
           </div>
           <div className="border border-rule p-4">
-            <h3 className="eyebrow">Sound direction &amp; continuity</h3>
+            <h3 className="eyebrow">Sound &amp; continuity / صدا و یکپارچگی</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              A minimal cinematic atmosphere—soft orchestral pulse, subtle metallic shimmer and gentle low-end movement—supports the reveal. Keep the necklace design, gemstone colors, model styling and emerald-and-gold palette consistent across all campaign extensions.
+              The sound direction is minimal and cinematic, supporting the product reveal without competing with it. Across campaign extensions, preserve the necklace design, gemstone colors, model styling and emerald-and-gold palette.
+            </p>
+            <p lang="fa" dir="rtl" className="mt-2 text-right text-sm leading-8 text-muted-foreground">
+              طراحی صدا مینیمال و سینمایی است و باید از معرفی محصول پشتیبانی کند، نه اینکه بر آن غلبه کند. در تمام خروجی‌های کمپین، فرم گردنبند، رنگ سنگ‌ها، استایل مدل و پالت زمردی‌ـ‌طلایی باید یکپارچه بمانند.
             </p>
           </div>
         </div>
-        <p className="border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted-foreground">
-          <b className="text-foreground">Creative principle:</b> The necklace remains the protagonist. Every frame and design decision should make its color, craftsmanship and presence more memorable.
-        </p>
+        <div className="border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted-foreground">
+          <p><b className="text-foreground">Creative principle:</b> The necklace remains the protagonist. Every frame should strengthen its visibility, craftsmanship and presence.</p>
+          <p lang="fa" dir="rtl" className="mt-2 text-right leading-8"><b className="text-foreground">اصل خلاقه:</b> گردنبند قهرمان اصلی روایت است؛ هر قاب باید دیده‌شدن، ظرافت ساخت و حضور بصری آن را تقویت کند.</p>
+        </div>
       </section>
     </section>
       </div>
