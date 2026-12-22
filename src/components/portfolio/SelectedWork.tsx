@@ -566,6 +566,24 @@ function AstreeGallery() {
       `}</style>
       <div id="astree-print-doc" className="space-y-8">
     <section className="space-y-8 border-t border-rule pt-5">
+      <header className="relative overflow-hidden border border-[#8d7447]/40 bg-[#041d16] px-6 py-8 md:px-10 md:py-12">
+        <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border border-[#c9a96b]/20" />
+        <div className="pointer-events-none absolute -right-10 -top-14 size-52 rounded-full border border-[#c9a96b]/15" />
+        <div className="relative max-w-3xl">
+          <p className="font-mono text-[10px] tracking-[0.28em] text-[#c9a96b]">ASTRÉE  /  FASHION &amp; FINE JEWELRY CAMPAIGN</p>
+          <h2 className="mt-5 font-display text-4xl leading-[0.98] tracking-tight text-[#ead9b5] md:text-6xl">THE EMERALD<br />HOUR</h2>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[#c9c2ad] md:text-base">
+            An intimate cinematic campaign built around one signature jewel: ruby and emerald tones, antique-gold detailing and the tactile depth of emerald velvet.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#c9a96b]/25 pt-5 sm:grid-cols-4">
+            <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">01 / PALETTE</p><p className="mt-2 text-xs text-[#ead9b5]">Emerald · Ruby · Gold</p></div>
+            <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">02 / MATERIAL</p><p className="mt-2 text-xs text-[#ead9b5]">Velvet · Gemstone</p></div>
+            <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">03 / LIGHT</p><p className="mt-2 text-xs text-[#ead9b5]">Soft · Sculpted</p></div>
+            <div><p className="font-mono text-[9px] tracking-[0.18em] text-[#c9a96b]">04 / MOOD</p><p className="mt-2 text-xs text-[#ead9b5]">Intimate · Timeless</p></div>
+          </div>
+        </div>
+      </header>
+
       <div id="astree-films" className="space-y-6">
         <div className="overflow-hidden bg-[#062d24]">
           <video
@@ -617,12 +635,14 @@ function AstreeGallery() {
         </div>
         <ol id="astree-scenes" className="grid gap-3 sm:grid-cols-2 print:grid-cols-3">
           {astreeScenes.map((scene) => (
-            <li key={scene.title} className="border border-rule bg-card p-4">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="eyebrow text-foreground">{scene.title}</h3>
-                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{scene.time}</span>
+            <li key={scene.title} className="group relative overflow-hidden border border-[#8d7447]/35 bg-[#061f18] p-5 transition-colors duration-300 hover:border-[#c9a96b]/75">
+              <div className="mb-5 flex items-center justify-between border-b border-[#c9a96b]/20 pb-3">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#c9a96b]">{scene.time}</span>
+                <span className="font-display text-2xl text-[#c9a96b]/70">{scene.title.slice(0, 2)}</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{scene.description}</p>
+              <h3 className="font-display text-xl leading-tight text-[#ead9b5]">{scene.title.slice(5)}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#bcb8a8]">{scene.description}</p>
+              <span className="pointer-events-none absolute -bottom-8 -right-3 font-display text-7xl text-[#c9a96b]/[0.045]">{scene.title.slice(0, 2)}</span>
             </li>
           ))}
         </ol>
