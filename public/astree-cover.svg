@@ -1,33 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
-  <title id="title">ASTRÉE — THE EMERALD HOUR</title>
-  <desc id="desc">An emerald-green editorial title card with a faceted gemstone motif.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#031b17"/>
-      <stop offset=".52" stop-color="#0b3b2e"/>
-      <stop offset="1" stop-color="#061f1b"/>
-    </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#4f9b72" stop-opacity=".36"/>
-      <stop offset="1" stop-color="#0b3b2e" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#b9e2c6"/>
-      <stop offset=".35" stop-color="#287c56"/>
-      <stop offset=".7" stop-color="#0a4937"/>
-      <stop offset="1" stop-color="#b6d7b7"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="1000" fill="url(#bg)"/>
-  <circle cx="400" cy="440" r="380" fill="url(#glow)"/>
-  <rect x="34" y="34" width="732" height="932" fill="none" stroke="#d7e5d7" stroke-opacity=".22"/>
-  <g transform="translate(400 345)" fill="none" stroke="url(#gem)" stroke-width="2">
-    <path d="M0 -105 L92 -38 L58 78 L0 120 L-58 78 L-92 -38 Z" fill="#1b6246" fill-opacity=".26"/>
-    <path d="M0 -105 L0 120 M-92 -38 L92 -38 M-58 78 L58 78 M-92 -38 L0 22 L92 -38 M-58 78 L0 22 L58 78" stroke-opacity=".82"/>
-    <path d="M0 -105 L-58 78 L0 22 L58 78 Z" fill="url(#gem)" fill-opacity=".12" stroke="none"/>
-  </g>
-  <text x="400" y="610" fill="#f3f1e8" font-family="Georgia,serif" font-size="82" letter-spacing="18" text-anchor="middle">ASTRÉE</text>
-  <path d="M265 648 H535" stroke="#d9e8d8" stroke-opacity=".55"/>
-  <text x="400" y="710" fill="#e9eee4" font-family="Georgia,serif" font-size="28" letter-spacing="8" text-anchor="middle">THE EMERALD HOUR</text>
-  <text x="400" y="760" fill="#b9d1c1" font-family="Arial,sans-serif" font-size="13" letter-spacing="5" text-anchor="middle">FASHION FILM · 2026</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+<title id="title">ASTRÉE — The Emerald Hour</title><desc id="desc">Luxury emerald fashion film cover with editorial typography and abstract jewellery-inspired details.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b30"/><stop offset=".52" stop-color="#071e18"/><stop offset="1" stop-color="#020d0a"/></linearGradient><radialGradient id="glow"><stop stop-color="#52775d" stop-opacity=".72"/><stop offset="1" stop-color="#10271e" stop-opacity="0"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0dfb2"/><stop offset=".48" stop-color="#b99a62"/><stop offset="1" stop-color="#f6e8c6"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="42"/></filter></defs>
+<rect width="1200" height="1500" fill="url(#bg)"/><ellipse cx="790" cy="590" rx="480" ry="500" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M760 80 C1020 230 1120 480 980 770 C900 935 1030 1130 1190 1240" fill="none" stroke="#b99a62" stroke-opacity=".22" stroke-width="2"/><path d="M820 110 C1050 260 1110 490 970 760" fill="none" stroke="#e6d3a6" stroke-opacity=".14"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2"><circle cx="850" cy="570" r="180" stroke-opacity=".68"/><circle cx="850" cy="570" r="150" stroke-opacity=".24"/><path d="M850 390 L910 510 L850 650 L790 510 Z" stroke-width="3"/><path d="M850 650 L850 820" stroke-opacity=".6"/><path d="M850 820 C760 930 740 1030 850 1120 C960 1030 940 930 850 820Z" stroke-opacity=".7"/></g>
+<circle cx="850" cy="570" r="36" fill="#0c4a36" stroke="url(#gold)" stroke-width="7"/><circle cx="850" cy="570" r="12" fill="#9cbd9b" fill-opacity=".7"/><g fill="url(#gold)"><circle cx="850" cy="390" r="7"/><circle cx="910" cy="510" r="6"/><circle cx="850" cy="650" r="7"/><circle cx="790" cy="510" r="6"/></g>
+<path d="M86 110 H1114 M86 1390 H1114 M86 110 V1390 M1114 110 V1390" fill="none" stroke="#d7c08d" stroke-opacity=".42"/>
+<text x="105" y="235" fill="#e9ddbd" font-family="Georgia,serif" font-size="24" letter-spacing="9">INDEPENDENT FASHION FILM</text><text x="96" y="790" fill="#f1e7cd" font-family="Georgia,serif" font-size="138" letter-spacing="-5">ASTRÉE</text><text x="108" y="858" fill="#d8c69b" font-family="Georgia,serif" font-size="31" letter-spacing="13">THE EMERALD HOUR</text><path d="M108 920 H520" stroke="url(#gold)" stroke-width="2"/><text x="108" y="985" fill="#d5d0bf" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">TWO FILM EDITS · ONE VISUAL STORY</text><text x="108" y="1320" fill="#b9a879" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">CREATIVE DIRECTION / AI-ASSISTED VISUAL DEVELOPMENT</text></svg>
