@@ -319,19 +319,19 @@ export const projects: PortfolioProject[] = [
     title: "ASTRÉE — THE EMERALD HOUR",
     coverLabel: "Emerald fashion film",
     category: "Fashion · Editorial · Motion Film",
-    role: "AI-assisted visual development & fashion-film creation / توسعه‌ی بصری و ساخت فیلم مد با کمک هوش مصنوعی",
+    role: "Creative direction · AI-assisted visual development",
     summary:
-      "A self-directed luxury fashion-film concept centred on a statement necklace, emerald velvet and ruby-green gemstones. / کانسپت مستقل فیلم مد لوکس با محوریت یک گردنبند شاخص، مخمل زمردی و سنگ‌های سبز و یاقوتی.",
+      "Independent fashion-film concept focused on a statement jewellery set.",
     context:
-      "ASTRÉE — THE EMERALD HOUR is an AI-assisted, self-directed fashion-film concept. It explores jewellery-led styling through an emerald-and-gold visual system, editorial portraiture, product-focused details and two video edits. / «ASTRÉE — THE EMERALD HOUR» کانسپتی مستقل برای فیلم مد است که با کمک هوش مصنوعی توسعه یافته است. این پروژه استایلینگ جواهرمحور را از طریق هویت بصری زمردی و طلایی، پرتره‌های ادیتوریال، نماهای متمرکز بر محصول و دو نسخه‌ی ویدئویی بررسی می‌کند.",
+      "An independent, AI-assisted fashion-film concept built around a statement jewellery set, with two video edits and a six-scene storyboard.",
     scope: [
-      "Two campaign-film edits: lead film and alternate-model edit / دو نسخه‌ی ویدئویی: فیلم اصلی و نسخه‌ی جایگزین با مدل دیگر",
-      "Emerald-and-gold visual direction for fashion and jewellery / جهت‌دهی بصری زمردی و طلایی برای مد و جواهرات",
-      "Editorial portrait and product-detail sequence / توالی پرتره‌های ادیتوریال و نماهای جزئیات محصول",
-      "Six-scene storyboard and creative/production notes / استوری‌بورد شش‌صحنه‌ای و یادداشت‌های خلاقه و تولید",
+      "Two video edits",
+      "Fashion and jewellery visual direction",
+      "Editorial portraits and product details",
+      "Six-scene storyboard",
     ],
     status: "exploration",
-    note: "Self-directed AI-assisted concept exploration; not a commissioned client campaign or a physically produced collection. / یک پروژه‌ی مفهومی مستقل با توسعه‌ی بصری مبتنی بر هوش مصنوعی؛ نه کمپین سفارشی برای مشتری و نه مجموعه‌ای که به‌صورت فیزیکی تولید شده باشد.",
+    note: "Independent AI-assisted concept; not a commissioned client campaign.",
   },
 ];
 
