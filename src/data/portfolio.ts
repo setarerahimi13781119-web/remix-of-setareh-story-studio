@@ -187,25 +187,7 @@ export const projects: PortfolioProject[] = [
     status: "exploration",
     note: "The LinkedIn presentation is part of the project scope; no publication or client-delivery claim is made.",
   },
-  {
-    id: "the-jewel-edit",
-    title: "THE JEWEL EDIT — Fashion Editorial",
-    coverLabel: "Colour-led fashion editorial carousel",
-    category: "Fashion · Editorial · Visual Storytelling",
-    role: "Fashion Art Direction · Visual Storytelling",
-    summary:
-      "A colourful, fashion-led editorial carousel built around four distinct colour chapters: Rose, Sapphire, Gold and Emerald.",
-    context:
-      "THE JEWEL EDIT is a fashion and jewellery editorial presented as a twelve-slide panoramic carousel. Its visual narrative moves through four colour-led chapters, creating one cohesive editorial experience.",
-    scope: [
-      "Twelve-slide panoramic editorial carousel",
-      "Four colour-led chapters: Rose, Sapphire, Gold and Emerald",
-      "Fashion and jewellery visual storytelling",
-      "Cohesive editorial sequencing from opening to final frame",
-    ],
-    status: "exploration",
-    note: "A self-directed editorial concept. The project is presented as visual storytelling and art direction, not as a manufactured jewellery collection or a commissioned campaign.",
-  },
+
   {
     id: "moodbean",
     title: "Coffee Assets",
