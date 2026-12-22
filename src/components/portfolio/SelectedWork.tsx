@@ -554,6 +554,7 @@ function AstreeGallery() {
           #astree-print-doc, #astree-print-doc * { visibility: visible !important; }
           #astree-print-doc { position: absolute; inset: 0; width: 100%; color: #f2e9d8; background: #031a15; padding: 8mm; }
           #astree-print-controls { display: none !important; }
+          #astree-film { display: none !important; }
           #astree-storyboard { break-after: page; page-break-after: always; border: 0 !important; padding-top: 0 !important; }
           #astree-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
           #astree-scenes li { break-inside: avoid; padding: 8px !important; }
@@ -564,7 +565,7 @@ function AstreeGallery() {
       `}</style>
       <div id="astree-print-doc" className="space-y-8">
     <section className="space-y-8 border-t border-rule pt-5">
-      <div className="overflow-hidden bg-[#062d24]">
+      <div id="astree-film" className="overflow-hidden bg-[#062d24]">
         <video
           controls
           playsInline
@@ -645,6 +646,7 @@ function AstreeGallery() {
           <b className="text-foreground">Creative principle:</b> The necklace remains the protagonist. Every frame and design decision should make its color, craftsmanship and presence more memorable.
         </p>
       </section>
+    </section>
       </div>
     </>
   );
