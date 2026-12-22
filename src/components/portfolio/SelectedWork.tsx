@@ -680,26 +680,57 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
       <h1 className="pr-6 font-display text-3xl font-normal leading-tight tracking-normal md:text-5xl">
         {project.title}
       </h1>
-      <p className="text-base leading-relaxed text-muted-foreground">
-        {project.context}
-      </p>
-      <dl className="border-t border-rule pt-5">
-        <dt className="eyebrow">Role</dt>
-        <dd className="mt-2 text-accent">{project.role}</dd>
-        <dt className="eyebrow mt-6">Scope</dt>
-        <dd>
-          <ul className="mt-2 space-y-2">
-            {project.scope.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed">
-                <span aria-hidden="true" className="text-accent">
-                  —
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </dd>
-      </dl>
+      {project.id === "astree-the-emerald-hour" ? (
+        <section className="space-y-5 border-t border-rule pt-5">
+          <div className="grid gap-3 md:grid-cols-2 md:gap-8">
+            <p className="text-sm leading-6 text-muted-foreground">{project.context}</p>
+            <p lang="fa" dir="rtl" className="font-persian text-right text-sm leading-7 text-muted-foreground">
+              کانسپت مستقل فیلم مد با توسعه‌ی بصری مبتنی بر هوش مصنوعی؛ با محوریت ست جواهر، دو نسخه‌ی ویدئویی و استوری‌بورد شش‌صحنه‌ای.
+            </p>
+          </div>
+          <div className="grid gap-4 border-t border-rule pt-4 sm:grid-cols-2">
+            <div>
+              <p className="eyebrow">ROLE / نقش</p>
+              <p className="mt-2 text-sm text-accent">{project.role}</p>
+              <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-muted-foreground">جهت‌دهی خلاقه و توسعه‌ی بصری با کمک هوش مصنوعی</p>
+            </div>
+            <div>
+              <p className="eyebrow">SCOPE / دامنه‌ی کار</p>
+              <ul className="mt-2 space-y-1.5 text-sm leading-6 text-muted-foreground">
+                <li>— Two video edits</li>
+                <li>— Fashion &amp; jewellery visual direction</li>
+                <li>— Editorial portraits and product details</li>
+                <li>— Six-scene storyboard</li>
+              </ul>
+              <ul lang="fa" dir="rtl" className="font-persian mt-2 space-y-1 text-right text-sm leading-7 text-muted-foreground">
+                <li>— دو نسخه‌ی ویدئویی</li>
+                <li>— جهت‌دهی بصری مد و جواهر</li>
+                <li>— پرتره و جزئیات محصول</li>
+                <li>— استوری‌بورد شش‌صحنه‌ای</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          <p className="text-base leading-relaxed text-muted-foreground">{project.context}</p>
+          <dl className="border-t border-rule pt-5">
+            <dt className="eyebrow">Role</dt>
+            <dd className="mt-2 text-accent">{project.role}</dd>
+            <dt className="eyebrow mt-6">Scope</dt>
+            <dd>
+              <ul className="mt-2 space-y-2">
+                {project.scope.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm leading-relaxed">
+                    <span aria-hidden="true" className="text-accent">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </dl>
+        </>
+      )}
       {project.id === "khaneh-shalvar" && (
         <section className="border-t border-rule pt-5">
           <p className="eyebrow">Autumn campaign line</p>
