@@ -510,11 +510,43 @@ function TheJewelEditGallery() {
 }
 
 const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
-const astreeStoryboardPdf = "/astree/ASTREE_The_Emerald_Hour_FINAL_Storyboard_Notes.pdf";
+
+const astreeScenes = [
+  {
+    time: "00:00–00:01.6",
+    title: "01 / The Opening Detail",
+    description: "A tight opening crop places the necklace immediately in focus, allowing the ruby centerpiece and surrounding stones to establish the campaign’s visual signature.",
+  },
+  {
+    time: "00:01.6–00:03.1",
+    title: "02 / The Human Gesture",
+    description: "The model’s hand approaches the necklace, introducing a tactile moment and bringing intimacy to the product presentation.",
+  },
+  {
+    time: "00:03.1–00:04.4",
+    title: "03 / The Muse",
+    description: "A wider portrait reveals the model wearing the piece and connects the jewelry to the styling, silhouette and mood of the campaign.",
+  },
+  {
+    time: "00:04.4–00:06.5",
+    title: "04 / The Product Reveal",
+    description: "The visual transitions from the wearer to the necklace displayed on a deep emerald velvet bust. The product becomes the sole focus.",
+  },
+  {
+    time: "00:06.5–00:08.8",
+    title: "05 / The Brand Emerges",
+    description: "The ASTRÉE wordmark enters over the product display, connecting the hero object with the identity of the brand.",
+  },
+  {
+    time: "00:08.8–00:12.2",
+    title: "06 / The Signature",
+    description: "The campaign title THE EMERALD HOUR joins the wordmark. The final composition holds to leave a clear, memorable brand sign-off.",
+  },
+];
 
 function AstreeGallery() {
   return (
-    <section className="space-y-6 border-t border-rule pt-5">
+    <section className="space-y-8 border-t border-rule pt-5">
       <div className="overflow-hidden bg-[#062d24]">
         <video
           controls
@@ -531,39 +563,64 @@ function AstreeGallery() {
         ASTRÉE · THE EMERALD HOUR · Final fashion film · 9:16 · 12.2 seconds
       </p>
 
-      <section className="space-y-3 border-t border-rule pt-6">
+      <section className="space-y-4 border-t border-rule pt-6">
         <div className="space-y-1">
-          <p className="eyebrow">Campaign documentation</p>
-          <h2 className="font-display text-2xl md:text-3xl">Visual Storyboard &amp; Production Notes</h2>
+          <p className="eyebrow">01 / Visual storyboard</p>
+          <h2 className="font-display text-2xl md:text-3xl">Six scenes. One visual narrative.</h2>
           <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-            The final six-scene storyboard, with frames sampled from the delivered film,
-            alongside the creative direction and production notes.
+            The final cut, mapped scene by scene from the wearer’s first close-up to the ASTRÉE signature.
           </p>
         </div>
-        <div className="overflow-hidden border border-rule bg-[#031a15]">
-          <iframe
-            title="ASTRÉE — The Emerald Hour visual storyboard and production notes"
-            src={astreeStoryboardPdf + "#view=FitH"}
-            className="h-[560px] w-full bg-[#031a15] md:h-[720px]"
-          />
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {astreeScenes.map((scene) => (
+            <li key={scene.title} className="border border-rule bg-card p-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="eyebrow text-foreground">{scene.title}</h3>
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{scene.time}</span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{scene.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="space-y-4 border-t border-rule pt-6">
+        <div className="space-y-1">
+          <p className="eyebrow">02 / Creative &amp; production notes</p>
+          <h2 className="font-display text-2xl md:text-3xl">The creative language</h2>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={astreeStoryboardPdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
-          >
-            View full PDF <ArrowUpRight aria-hidden="true" className="size-4" />
-          </a>
-          <a
-            href={astreeStoryboardPdf}
-            download="ASTREE_The_Emerald_Hour_Storyboard_Notes.pdf"
-            className="inline-flex items-center gap-2 border border-rule px-4 py-3 text-sm transition-colors hover:border-foreground"
-          >
-            Download PDF
-          </a>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="border border-rule p-4">
+            <h3 className="eyebrow">Campaign idea</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              THE EMERALD HOUR presents the necklace as a refined statement piece in an intimate world of deep green, warm gold and gemstone color. The narrative moves from the jewel on the wearer to a standalone product reveal, then resolves with a restrained brand signature.
+            </p>
+          </div>
+          <div className="border border-rule p-4">
+            <h3 className="eyebrow">Visual language</h3>
+            <ul className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
+              <li><b className="text-foreground">Palette:</b> deep emerald, antique gold, ruby red and warm skin tones.</li>
+              <li><b className="text-foreground">Materials:</b> velvet, polished gold and faceted gemstones.</li>
+              <li><b className="text-foreground">Lighting:</b> soft beauty light on the model; focused atmospheric light on the display bust.</li>
+              <li><b className="text-foreground">Typography:</b> elegant serif wordmark with restrained spacing.</li>
+            </ul>
+          </div>
+          <div className="border border-rule p-4">
+            <h3 className="eyebrow">Story &amp; editing</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Detail → Gesture → Muse → Product Reveal → Brand → Campaign Title. The 12.2-second edit prioritizes product readability, natural movement and restrained transitions over additional effects or unnecessary shots.
+            </p>
+          </div>
+          <div className="border border-rule p-4">
+            <h3 className="eyebrow">Sound direction &amp; continuity</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              A minimal cinematic atmosphere—soft orchestral pulse, subtle metallic shimmer and gentle low-end movement—supports the reveal. Keep the necklace design, gemstone colors, model styling and emerald-and-gold palette consistent across all campaign extensions.
+            </p>
+          </div>
         </div>
+        <p className="border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted-foreground">
+          <b className="text-foreground">Creative principle:</b> The necklace remains the protagonist. Every frame and design decision should make its color, craftsmanship and presence more memorable.
+        </p>
       </section>
     </section>
   );
