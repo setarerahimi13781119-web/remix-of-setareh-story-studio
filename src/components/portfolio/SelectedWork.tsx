@@ -510,6 +510,7 @@ function TheJewelEditGallery() {
 }
 
 const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
+const astreeSecondVideoUrl = "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
 
 const astreeScenes = [
   {
@@ -554,7 +555,7 @@ function AstreeGallery() {
           #astree-print-doc, #astree-print-doc * { visibility: visible !important; }
           #astree-print-doc { position: absolute; inset: 0; width: 100%; color: #f2e9d8; background: #031a15; padding: 8mm; }
           #astree-print-controls { display: none !important; }
-          #astree-film { display: none !important; }
+          #astree-films { display: none !important; }
           #astree-storyboard { break-after: page; page-break-after: always; border: 0 !important; padding-top: 0 !important; }
           #astree-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
           #astree-scenes li { break-inside: avoid; padding: 8px !important; }
@@ -565,20 +566,39 @@ function AstreeGallery() {
       `}</style>
       <div id="astree-print-doc" className="space-y-8">
     <section className="space-y-8 border-t border-rule pt-5">
-      <div id="astree-film" className="overflow-hidden bg-[#062d24]">
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster="/astree-cover.svg"
-          className="mx-auto max-h-[820px] w-full bg-[#062d24] object-contain"
-        >
-          <source src={astreeVideoUrl} type="video/mp4" />
-          Your browser does not support the video element.
-        </video>
+      <div id="astree-films" className="space-y-6">
+        <div className="overflow-hidden bg-[#062d24]">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster="/astree-cover.svg"
+            className="block h-auto w-full bg-[#062d24] object-contain"
+          >
+            <source src={astreeVideoUrl} type="video/mp4" />
+            Your browser does not support the video element.
+          </video>
+          <p className="border-t border-white/10 px-4 py-3 text-xs tracking-wide text-white/75">
+            FILM 01 · THE EMERALD HOUR
+          </p>
+        </div>
+        <div className="overflow-hidden bg-[#062d24]">
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            className="block h-auto w-full bg-[#062d24] object-contain"
+          >
+            <source src={astreeSecondVideoUrl} type="video/mp4" />
+            Your browser does not support the video element.
+          </video>
+          <p className="border-t border-white/10 px-4 py-3 text-xs tracking-wide text-white/75">
+            FILM 02 · ALTERNATE MODEL EDIT
+          </p>
+        </div>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        ASTRÉE · THE EMERALD HOUR · Final fashion film · 9:16 · 12.2 seconds
+        ASTRÉE · THE EMERALD HOUR · Two campaign films · 12.2-second lead edit + alternate model edit
       </p>
 
       <div id="astree-print-controls" className="flex justify-end border-t border-rule pt-4">
