@@ -510,9 +510,11 @@ function TheJewelEditGallery() {
 }
 
 const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
+const astreeStoryboardPdf = "/astree/ASTREE_The_Emerald_Hour_FINAL_Storyboard_Notes.pdf";
+
 function AstreeGallery() {
   return (
-    <section className="space-y-4 border-t border-rule pt-5">
+    <section className="space-y-6 border-t border-rule pt-5">
       <div className="overflow-hidden bg-[#062d24]">
         <video
           controls
@@ -526,8 +528,43 @@ function AstreeGallery() {
         </video>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        ASTRÉE · THE EMERALD HOUR · Fashion film · 9:16 · 19 seconds
+        ASTRÉE · THE EMERALD HOUR · Final fashion film · 9:16 · 12.2 seconds
       </p>
+
+      <section className="space-y-3 border-t border-rule pt-6">
+        <div className="space-y-1">
+          <p className="eyebrow">Campaign documentation</p>
+          <h2 className="font-display text-2xl md:text-3xl">Visual Storyboard &amp; Production Notes</h2>
+          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+            The final six-scene storyboard, with frames sampled from the delivered film,
+            alongside the creative direction and production notes.
+          </p>
+        </div>
+        <div className="overflow-hidden border border-rule bg-[#031a15]">
+          <iframe
+            title="ASTRÉE — The Emerald Hour visual storyboard and production notes"
+            src={astreeStoryboardPdf + "#view=FitH"}
+            className="h-[560px] w-full bg-[#031a15] md:h-[720px]"
+          />
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={astreeStoryboardPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+          >
+            View full PDF <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+          <a
+            href={astreeStoryboardPdf}
+            download="ASTREE_The_Emerald_Hour_Storyboard_Notes.pdf"
+            className="inline-flex items-center gap-2 border border-rule px-4 py-3 text-sm transition-colors hover:border-foreground"
+          >
+            Download PDF
+          </a>
+        </div>
+      </section>
     </section>
   );
 }
