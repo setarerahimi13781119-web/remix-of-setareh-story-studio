@@ -546,6 +546,9 @@ const astreeScenes = [
 
 function AstreeGallery() {
   return (
+    <>
+      <style>{`\n        @media print {\n          @page { size: A4 landscape; margin: 11mm; }\n          body * { visibility: hidden !important; }\n          #astree-print-doc, #astree-print-doc * { visibility: visible !important; }\n          #astree-print-doc { position: absolute; inset: 0; width: 100%; color: #f2e9d8; background: #031a15; padding: 8mm; }\n          #astree-print-controls { display: none !important; }\n          #astree-storyboard { break-after: page; page-break-after: always; border: 0 !important; padding-top: 0 !important; }\n          #astree-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }\n          #astree-scenes li { break-inside: avoid; padding: 8px !important; }\n          #astree-notes { border: 0 !important; padding-top: 0 !important; }\n          #astree-notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }\n          #astree-notes-grid > div { break-inside: avoid; padding: 10px !important; }\n        }\n      `}</style>
+      <div id="astree-print-doc" className="space-y-8">
     <section className="space-y-8 border-t border-rule pt-5">
       <div className="overflow-hidden bg-[#062d24]">
         <video
@@ -563,7 +566,7 @@ function AstreeGallery() {
         ASTRÉE · THE EMERALD HOUR · Final fashion film · 9:16 · 12.2 seconds
       </p>
 
-      <section className="space-y-4 border-t border-rule pt-6">
+      <div id="astree-print-controls" className="flex justify-end border-t border-rule pt-4">\n        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">\n          Print / Save as PDF\n        </button>\n      </div>\n\n      <section id="astree-storyboard" className="space-y-4 border-t border-rule pt-6">
         <div className="space-y-1">
           <p className="eyebrow">01 / Visual storyboard</p>
           <h2 className="font-display text-2xl md:text-3xl">Six scenes. One visual narrative.</h2>
@@ -571,7 +574,7 @@ function AstreeGallery() {
             The final cut, mapped scene by scene from the wearer’s first close-up to the ASTRÉE signature.
           </p>
         </div>
-        <ol className="grid gap-3 sm:grid-cols-2">
+        <ol id="astree-scenes" className="grid gap-3 sm:grid-cols-2 print:grid-cols-3">
           {astreeScenes.map((scene) => (
             <li key={scene.title} className="border border-rule bg-card p-4">
               <div className="flex items-baseline justify-between gap-3">
@@ -584,12 +587,12 @@ function AstreeGallery() {
         </ol>
       </section>
 
-      <section className="space-y-4 border-t border-rule pt-6">
+      <section id="astree-notes" className="space-y-4 border-t border-rule pt-6">
         <div className="space-y-1">
           <p className="eyebrow">02 / Creative &amp; production notes</p>
           <h2 className="font-display text-2xl md:text-3xl">The creative language</h2>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div id="astree-notes-grid" className="grid gap-4 sm:grid-cols-2">
           <div className="border border-rule p-4">
             <h3 className="eyebrow">Campaign idea</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -622,9 +625,7 @@ function AstreeGallery() {
           <b className="text-foreground">Creative principle:</b> The necklace remains the protagonist. Every frame and design decision should make its color, craftsmanship and presence more memorable.
         </p>
       </section>
-    </section>
-  );
-}
+      </div>\n    </>\n  );\n}
 
 export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
   return (
