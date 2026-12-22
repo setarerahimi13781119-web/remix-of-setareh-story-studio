@@ -5,9 +5,21 @@ import { ProjectCaseStudy, SelectedWork } from "@/components/portfolio/SelectedW
 import { projects } from "@/data/portfolio";
 
 describe("Portfolio project cards", () => {
-  it("does not render the removed Touch Ups project", () => {
+  it("keeps Touch Ups as an active project with its own case-study route", () => {
     render(<SelectedWork />);
-    expect(screen.queryByRole("link", { name: /touch ups project/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view Touch Ups project/i })).toHaveAttribute(
+      "href",
+      "/projects/touch-ups",
+    );
+  });
+
+  it("renders the Touch Ups retouching and logo-motion gallery", () => {
+    const project = projects.find((item) => item.id === "touch-ups");
+    if (!project) throw new Error("Touch Ups project is missing");
+    render(<ProjectCaseStudy project={project} />);
+    expect(screen.getByText("Food Photo Retouching")).toBeInTheDocument();
+    expect(screen.getByText("AI-assisted Visual Reconstruction")).toBeInTheDocument();
+    expect(screen.getByText("Chenjeh — Logo Motion")).toBeInTheDocument();
   });
 });
 
