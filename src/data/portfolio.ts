@@ -319,19 +319,19 @@ export const projects: PortfolioProject[] = [
     title: "ASTRÉE — THE EMERALD HOUR",
     coverLabel: "Emerald fashion film",
     category: "Fashion · Editorial · Motion Film",
-    role: "AI-assisted visual development & fashion film creation",
+    role: "AI-assisted visual development & fashion-film creation / توسعه‌ی بصری و ساخت فیلم مد با کمک هوش مصنوعی",
     summary:
-      "A cinematic fashion film introducing the Emerald Hour through emerald velvet, statement jewellery and a series of refined editorial portraits.",
+      "A self-directed luxury fashion-film concept centred on a statement necklace, emerald velvet and ruby-green gemstones. / کانسپت مستقل فیلم مد لوکس با محوریت یک گردنبند شاخص، مخمل زمردی و سنگ‌های سبز و یاقوتی.",
     context:
-      "ASTRÉE — THE EMERALD HOUR is a short-form fashion film built around a deep emerald palette, sculptural velvet silhouettes and jewellery-led styling. The project is presented as one continuous motion piece rather than a carousel.",
+      "ASTRÉE — THE EMERALD HOUR is an AI-assisted, self-directed fashion-film concept. It explores jewellery-led styling through an emerald-and-gold visual system, editorial portraiture, product-focused details and two video edits. / «ASTRÉE — THE EMERALD HOUR» کانسپتی مستقل برای فیلم مد است که با کمک هوش مصنوعی توسعه یافته است. این پروژه استایلینگ جواهرمحور را از طریق هویت بصری زمردی و طلایی، پرتره‌های ادیتوریال، نماهای متمرکز بر محصول و دو نسخه‌ی ویدئویی بررسی می‌کند.",
     scope: [
-      "12.2-second vertical fashion film",
-      "Emerald-led fashion and jewellery visual direction",
-      "Editorial portrait sequence and motion presentation",
-      "Scene-by-scene visual storyboard and creative/production notes",
+      "Two campaign-film edits: lead film and alternate-model edit / دو نسخه‌ی ویدئویی: فیلم اصلی و نسخه‌ی جایگزین با مدل دیگر",
+      "Emerald-and-gold visual direction for fashion and jewellery / جهت‌دهی بصری زمردی و طلایی برای مد و جواهرات",
+      "Editorial portrait and product-detail sequence / توالی پرتره‌های ادیتوریال و نماهای جزئیات محصول",
+      "Six-scene storyboard and creative/production notes / استوری‌بورد شش‌صحنه‌ای و یادداشت‌های خلاقه و تولید",
     ],
     status: "exploration",
-    note: "A self-directed fashion-film concept. The visuals are presented as an AI-assisted creative exploration, not a commissioned campaign or a physically produced collection.",
+    note: "Self-directed AI-assisted concept exploration; not a commissioned client campaign or a physically produced collection. / یک پروژه‌ی مفهومی مستقل با توسعه‌ی بصری مبتنی بر هوش مصنوعی؛ نه کمپین سفارشی برای مشتری و نه مجموعه‌ای که به‌صورت فیزیکی تولید شده باشد.",
   },
 ];
 
