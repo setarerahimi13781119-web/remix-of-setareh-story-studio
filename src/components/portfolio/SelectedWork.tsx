@@ -617,16 +617,19 @@ function AstreeGallery() {
         </div>
         <ol id="astree-scenes" className="grid gap-3 sm:grid-cols-2 print:grid-cols-3">
           {astreeScenes.map((scene) => (
-            <li key={scene.title} className="group relative overflow-hidden border border-[#8d7447]/35 bg-[#061f18] p-5 transition-colors duration-300 hover:border-[#c9a96b]/75">
-              <div className="mb-5 flex items-center justify-between border-b border-[#c9a96b]/20 pb-3">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#c9a96b]">{scene.time}</span>
-                <span className="font-display text-2xl text-[#c9a96b]/70">{scene.title.slice(0, 2)}</span>
+            <li key={scene.title} className="group relative isolate overflow-hidden rounded-xl border border-[#b99a62]/35 bg-[linear-gradient(145deg,#0b3026_0%,#041b15_72%)] p-5 shadow-[0_12px_30px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d6b979]/75 hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)]">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-lg border border-[#c9a96b]/10" />
+              <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-bl-full border-b border-l border-[#c9a96b]/15" />
+              <div className="relative mb-5 flex items-center justify-between border-b border-[#c9a96b]/25 pb-3">
+                <span className="font-mono text-[10px] tracking-[0.16em] text-[#d5b875]">{scene.time}</span>
+                <span className="font-display text-3xl leading-none text-[#c9a96b]/80">{scene.title.slice(0, 2)}</span>
               </div>
-              <h3 className="font-display text-lg leading-tight text-[#ead9b5]">{scene.title.slice(5)}</h3>
-              <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm text-[#ead9b5]">{scene.fa}</p>
-              <p className="mt-3 text-xs leading-5 text-[#bcb8a8]">{scene.description}</p>
-              <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-xs leading-6 text-[#bcb8a8]">{scene.faDescription}</p>
-              <span className="pointer-events-none absolute -bottom-8 -right-3 font-display text-7xl text-[#c9a96b]/[0.045]">{scene.title.slice(0, 2)}</span>
+              <div className="relative">
+                <h3 className="font-display text-lg leading-tight text-[#f0dfbd]">{scene.title.slice(5)}</h3>
+                <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm font-semibold text-[#f0dfbd]">{scene.fa}</p>
+                <p className="mt-4 text-xs leading-5 text-[#c8c2b1]">{scene.description}</p>
+                <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-xs text-[#c8c2b1]">{scene.faDescription}</p>
+              </div>
             </li>
           ))}
         </ol>
