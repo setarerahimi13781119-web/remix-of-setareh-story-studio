@@ -513,12 +513,12 @@ const astreeVideoUrl = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/AST
 const astreeSecondVideoUrl = "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
 
 const astreeScenes = [
-  { time: "00:00–00:01.6", title: "01 / Jewel detail", fa: "جزئیات جواهر", description: "Macro focus on the ruby centre stone.", faDescription: "نمای نزدیک از سنگ یاقوتِ مرکزی." },
-  { time: "00:01.6–00:03.1", title: "02 / The gesture", fa: "حرکت دست", description: "A subtle hand movement introduces the piece.", faDescription: "حرکت ظریف دست، جواهر را وارد روایت می‌کند." },
-  { time: "00:03.1–00:04.4", title: "03 / The muse", fa: "پرتره‌ی مدل", description: "The necklace is revealed in the full styling.", faDescription: "گردنبند در ترکیب کامل استایل دیده می‌شود." },
-  { time: "00:04.4–00:06.5", title: "04 / Product reveal", fa: "معرفی محصول", description: "The necklace takes centre stage on velvet.", faDescription: "گردنبند روی زمینه‌ی مخملی در مرکز توجه قرار می‌گیرد." },
-  { time: "00:06.5–00:08.8", title: "05 / Brand reveal", fa: "نمایش برند", description: "The ASTRÉE wordmark enters the frame.", faDescription: "نشان نوشتاری ASTRÉE وارد قاب می‌شود." },
-  { time: "00:08.8–00:12.2", title: "06 / Final signature", fa: "امضای پایانی", description: "Campaign title and brand close the film.", faDescription: "عنوان کمپین و نام برند، فیلم را به پایان می‌رسانند." },
+  { time: "00:00–00:01.6", title: "01 / Jewel detail", fa: "نمای نزدیک جواهر", description: "Macro focus on the ruby centre stone.", faDescription: "نمای نزدیک از سنگ یاقوت در مرکز گردنبند." },
+  { time: "00:01.6–00:03.1", title: "02 / The gesture", fa: "اشاره‌ی دست", description: "A subtle hand movement introduces the piece.", faDescription: "حرکت دست، توجه را به جواهر جلب می‌کند." },
+  { time: "00:03.1–00:04.4", title: "03 / The muse", fa: "نمای مدل", description: "The necklace is revealed in the full styling.", faDescription: "گردنبند در کنار لباس و استایل کامل مدل نمایش داده می‌شود." },
+  { time: "00:04.4–00:06.5", title: "04 / Product reveal", fa: "نمایش محصول", description: "The necklace takes centre stage on velvet.", faDescription: "گردنبند به‌تنهایی و روی زمینه‌ی مخملی نمایش داده می‌شود." },
+  { time: "00:06.5–00:08.8", title: "05 / Brand reveal", fa: "معرفی برند", description: "The ASTRÉE wordmark enters the frame.", faDescription: "لوگوی نوشتاری ASTRÉE روی تصویر ظاهر می‌شود." },
+  { time: "00:08.8–00:12.2", title: "06 / Final signature", fa: "پایان‌بندی برند", description: "Campaign title and brand close the film.", faDescription: "فیلم با عنوان کمپین و هویت بصری برند به پایان می‌رسد." },
 ];
 function AstreeGallery() {
   return (
@@ -552,7 +552,7 @@ function AstreeGallery() {
               An independent, AI-assisted fashion-film concept centred on a statement jewellery set.
             </p>
             <p lang="fa" dir="rtl" className="font-persian text-right text-sm leading-7 text-[#ead9b5]">
-              کانسپت مستقل فیلم مد با توسعه‌ی بصری مبتنی بر هوش مصنوعی؛ با محوریت یک ست جواهر شاخص.
+              ایده‌پردازی و ساخت یک فیلم مد مستقل با کمک هوش مصنوعی؛ با تمرکز بر یک ست جواهر شاخص.
             </p>
           </div>
           <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-[#c9a96b]/25 pt-5 sm:grid-cols-4">
@@ -597,7 +597,7 @@ function AstreeGallery() {
       </div>
       <div className="grid gap-2 text-xs leading-6 text-muted-foreground sm:grid-cols-2">
         <p>Two edits · Main film + alternate model edit</p>
-        <p lang="fa" dir="rtl" className="font-persian text-right">دو نسخه: فیلم اصلی و تدوین با مدل جایگزین</p>
+        <p lang="fa" dir="rtl" className="font-persian text-right">دو تدوین: نسخه‌ی اصلی و نسخه‌ای با مدل جایگزین</p>
       </div>
 
       <div id="astree-print-controls" className="flex justify-end border-t border-rule pt-4">
@@ -612,7 +612,7 @@ function AstreeGallery() {
           <h2 className="font-display text-2xl md:text-3xl">Six scenes. One visual narrative.</h2>
           <div className="grid gap-2 text-sm leading-6 text-muted-foreground sm:grid-cols-2">
             <p>Six frames tracing the product reveal and brand sign-off.</p>
-            <p lang="fa" dir="rtl" className="font-persian text-right">شش قاب؛ از معرفی جواهر تا امضای نهایی برند.</p>
+            <p lang="fa" dir="rtl" className="font-persian text-right">شش صحنه؛ از نمایش نمای نزدیک جواهر تا پایان‌بندی با هویت برند.</p>
           </div>
         </div>
         <ol id="astree-scenes" className="grid gap-3 sm:grid-cols-2 print:grid-cols-3">
@@ -636,28 +636,28 @@ function AstreeGallery() {
         <div className="space-y-1">
           <p className="eyebrow">02 / CREATIVE DIRECTION</p>
           <h2 className="font-display text-2xl text-[#ead9b5] md:text-3xl">Campaign essentials</h2>
-          <p lang="fa" dir="rtl" className="font-persian text-right text-sm text-[#c9c2ad]">مشخصات خلاقه‌ی کمپین</p>
+          <p lang="fa" dir="rtl" className="font-persian text-right text-sm text-[#c9c2ad]">جهت‌گیری خلاقه‌ی کمپین</p>
         </div>
         <div id="astree-notes-grid" className="grid gap-3 md:grid-cols-3">
           <div className="border border-[#8d7447]/35 bg-[#061f18] p-4">
             <h3 className="font-mono text-[10px] tracking-widest text-[#c9a96b]">CONCEPT</h3>
             <p className="mt-2 text-sm leading-6 text-[#ead9b5]">Jewellery-led luxury fashion film.</p>
-            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">فیلم مد لوکس با محوریت جواهر.</p>
+            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">فیلم مد لوکس با تمرکز بر جواهرات.</p>
           </div>
           <div className="border border-[#8d7447]/35 bg-[#061f18] p-4">
             <h3 className="font-mono text-[10px] tracking-widest text-[#c9a96b]">VISUAL SYSTEM</h3>
             <p className="mt-2 text-sm leading-6 text-[#ead9b5]">Emerald velvet · Ruby stones · Antique gold.</p>
-            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">مخمل زمردی · سنگ یاقوت · طلایی آنتیک.</p>
+            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">مخمل سبز زمردی · سنگ‌های سرخ و سبز · طلای کهنه‌نما.</p>
           </div>
           <div className="border border-[#8d7447]/35 bg-[#061f18] p-4">
             <h3 className="font-mono text-[10px] tracking-widest text-[#c9a96b]">EDIT &amp; SOUND</h3>
             <p className="mt-2 text-sm leading-6 text-[#ead9b5]">Product-first pacing, restrained transitions and cinematic sound.</p>
-            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">ریتم محصول‌محور، گذارهای محدود و صدای سینمایی.</p>
+            <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]">تدوین با تمرکز بر محصول، برش‌های کنترل‌شده و طراحی صدای سینمایی.</p>
           </div>
         </div>
         <div className="border-l-2 border-[#c9a96b] pl-4">
           <p className="text-xs leading-5 text-[#c9c2ad]"><b className="text-[#ead9b5]">Creative focus:</b> Keep the necklace as the hero of every frame.</p>
-          <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]"><b className="text-[#ead9b5]">تمرکز خلاقه:</b> گردنبند باید قهرمان تمام قاب‌ها بماند.</p>
+          <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-[#c9c2ad]"><b className="text-[#ead9b5]">تمرکز خلاقه:</b> گردنبند باید عنصر اصلی و نقطه‌ی تمرکز هر قاب باشد.</p>
         </div>
       </section>
     </section>
@@ -692,7 +692,7 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
             <div>
               <p className="eyebrow">ROLE / نقش</p>
               <p className="mt-2 text-sm text-accent">{project.role}</p>
-              <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-muted-foreground">جهت‌دهی خلاقه و توسعه‌ی بصری با کمک هوش مصنوعی</p>
+              <p lang="fa" dir="rtl" className="font-persian mt-1 text-right text-sm leading-7 text-muted-foreground">هدایت هنری و توسعه‌ی بصری با کمک هوش مصنوعی</p>
             </div>
             <div>
               <p className="eyebrow">SCOPE / دامنه‌ی کار</p>
