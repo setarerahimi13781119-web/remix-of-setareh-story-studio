@@ -504,6 +504,15 @@ function AstreEmeraldHourGallery() {
           </figure>
         ))}
       </div>
+      <a
+        href="https://www.dropbox.com/scl/fi/p133khptrmkm4pkl6wn3w"
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 border border-rule px-4 py-3 text-sm transition-colors hover:border-accent hover:text-accent"
+      >
+        View storyboard &amp; creative notes (PDF)
+        <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }
