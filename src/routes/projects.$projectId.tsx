@@ -13,7 +13,8 @@ const ASTREE_VIDEO_METADATA = [
       "The Emerald Hour: a short-form luxury jewellery campaign film developed around an emerald-toned visual direction.",
     contentUrl:
       "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
-    thumbnailUrl: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
+    thumbnailUrl:
+      "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
   },
   {
     name: "ASTRE-E — Model Film",
@@ -22,7 +23,8 @@ const ASTREE_VIDEO_METADATA = [
       "A second short-form model film from the ASTRE-E jewellery campaign concept.",
     contentUrl:
       "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
-    thumbnailUrl: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
+    thumbnailUrl:
+      "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
   },
 ];
 
