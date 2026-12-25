@@ -8,7 +8,7 @@ const videos = {
     contentUrl:
       "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
     thumbnailUrl:
-      "https://ucff99202e476558f0349ea69bb2.previews.dropboxusercontent.com/p/thumb/ADRKQWiwpC8Osdg9qRzva9BmZDm0XtIxbR-wyjrSDz-AhVjkhvp6moaDTamH9KRfQr3JR0QgY9TQMA9y_sBKUrXYlVC_VOXxr78Ff0jdRZSa20M3ecSDflNl_RTBnZCEQspuBKGsct_g3h84Pt2sizsfSnAfbSkiKaAb0Cki59rxR_jK3ZTXWfsYngq2IdQe5GpmY31DdJfEoHfcykH58seqqNzpTHUdEegVZzIDTpK4vG6u5LH-2MnkhIesiRaMmEwlotggiDZmbcK9VYK12ao2rIY0lnJYssfQwnlUWRdbzKTaJq3Mam8Jz5HV4rIxoWEpugbNOqq310nDhq0Qk3ycSKXl8NE-qlRQ_lSWdffi3hS0CcyGc7oUVYPRm30whsWKY92fvHeEINHvvsz7UK7lhJnnqdBWkamXAZnZGMJHcfxqGKI2tUKBuEupXOaZv2eSQMkT_MTw1bzsbomE949G1DRyAH_zbzU92OPuAKBz30VqxaZe8yJXx1Wv8T1x2D5QVRyuUY0GoC4TOpNNBa4NIzo9IePBkJYM4HMSJT-JUJjYL9VP0Espu-IlgJBXiUiXTmnIYFzKdEFHX5C9LHaoSwsPGyt0SKtpYDx7j3SQjgaqHGELcAl91c-NlLQfvLI/p.jpeg?size=640x480&size_mode=3",
+      "https://www.dropbox.com/scl/fi/w1wf8idrnsidj9jm5sql1/grok_1798229628591.jpg?rlkey=h0zmw80iepys1hxwrkr5yxt35&raw=1",
     uploadDate: "2026-12-21T15:01:35Z",
     pageTitle: "ASTRE-E — THE EMERALD HOUR | Campaign Film",
   },
