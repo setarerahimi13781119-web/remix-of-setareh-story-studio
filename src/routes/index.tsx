@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { projects } from "@/data/portfolio";
 import {
   About,
   Capabilities,
@@ -33,8 +34,31 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Setareh Rahimi — AI Creative Lead Portfolio",
+    url: "https://setareh-portfolio.vercel.app/",
+    description,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: projects.length,
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.title,
+        url: `https://setareh-portfolio.vercel.app/projects/${encodeURIComponent(project.id)}`,
+      })),
+    },
+  };
+
   return (
     <div className="grain min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
