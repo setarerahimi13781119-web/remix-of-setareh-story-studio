@@ -68,7 +68,9 @@ function ProjectPage() {
 
   if (!project) {
     return (
-      <main className="grain flex min-h-screen items-center justify-center bg-background px-6">
+      <main
+        className="grain flex min-h-screen items-center justify-center bg-background px-6"
+      >
         <div className="max-w-lg text-center">
           <p className="eyebrow">404 · Project not found</p>
           <h1 className="mt-4 font-display text-4xl">This project is unavailable.</h1>
@@ -178,13 +180,17 @@ function ProjectPage() {
               className="group flex min-h-24 flex-col justify-between border border-rule p-4 transition-colors hover:border-accent hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span className="eyebrow">{item.label}</span>
-              <span className="mt-4 font-display text-xl leading-tight transition-colors group-hover:text-accent">
+              <span
+                className="mt-4 font-display text-xl leading-tight transition-colors group-hover:text-accent"
+              >
                 {item.project.title}
               </span>
             </Link>
           ))}
         </nav>
-        <footer className="mt-14 border-t border-rule pt-6 text-xs text-muted-foreground">
+        <footer
+          className="mt-14 border-t border-rule pt-6 text-xs text-muted-foreground"
+        >
           © {new Date().getFullYear()} Setareh Rahimi ·{" "}
           <a href={SITE_ORIGIN} className="underline underline-offset-4">
             Portfolio
