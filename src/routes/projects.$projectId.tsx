@@ -5,6 +5,23 @@ import { ProjectCaseStudy } from "@/components/portfolio/SelectedWork";
 import { projects } from "@/data/portfolio";
 import { getProjectSeo, SITE_ORIGIN } from "@/lib/project-seo";
 
+const ASTREE_VIDEO_METADATA = [
+  {
+    name: "ASTRE-E — THE EMERALD HOUR",
+    description:
+      "The Emerald Hour: a short-form luxury jewellery campaign film developed around an emerald-toned visual direction.",
+    contentUrl:
+      "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
+  },
+  {
+    name: "ASTRE-E — Model Film",
+    description:
+      "A second short-form model film from the ASTRE-E jewellery campaign concept.",
+    contentUrl:
+      "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
+  },
+];
+
 export const Route = createFileRoute("/projects/$projectId")({
   head: ({ params }) => {
     const project = projects.find((item) => item.id === params.projectId);
@@ -60,42 +77,67 @@ function ProjectPage() {
     );
   }
 
+  const projectUrl = `${SITE_ORIGIN}/projects/${encodeURIComponent(project.id)}`;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    description: project.summary,
-    url: `${SITE_ORIGIN}/projects/${encodeURIComponent(project.id)}`,
-    creator: {
-      "@type": "Person",
-      name: "Setareh Rahimi",
-    },
-    genre: project.category,
-    keywords: [project.category, project.role],
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Portfolio",
-          item: SITE_ORIGIN,
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.summary,
+        url: projectUrl,
+        creator: {
+          "@type": "Person",
+          name: "Setareh Rahimi",
         },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: project.title,
-          item: `${SITE_ORIGIN}/projects/${encodeURIComponent(project.id)}`,
-        },
-      ],
-    },
+        genre: project.category,
+        keywords: [project.category, project.role],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Portfolio",
+            item: SITE_ORIGIN,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
+      },
+      ...(project.id === "astree-the-emerald-hour"
+        ? ASTREE_VIDEO_METADATA.map((video) => ({
+            "@type": "VideoObject",
+            name: video.name,
+            description: video.description,
+            contentUrl: video.contentUrl,
+            inLanguage: "en",
+            publisher: {
+              "@type": "Person",
+              name: "Setareh Rahimi",
+            },
+            isPartOf: {
+              "@type": "CreativeWork",
+              name: "ASTRE-E — The Emerald Hour",
+              url: projectUrl,
+            },
+          }))
+        : []),
+    ],
   };
 
   return (
     <div className="grain min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
       <main className="mx-auto w-full max-w-5xl px-5 py-10 md:px-10 md:py-16">
         <Link
