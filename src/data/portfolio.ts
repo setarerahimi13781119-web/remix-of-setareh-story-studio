@@ -188,25 +188,6 @@ export const projects: PortfolioProject[] = [
     note: "The LinkedIn presentation is part of the project scope; no publication or client-delivery claim is made.",
   },
   {
-    id: "the-jewel-edit",
-    title: "THE JEWEL EDIT — Fashion Editorial",
-    coverLabel: "Colour-led fashion editorial carousel",
-    category: "Fashion · Editorial · Visual Storytelling",
-    role: "Fashion Art Direction · Visual Storytelling",
-    summary:
-      "A colourful, fashion-led editorial carousel built around four distinct colour chapters: Rose, Sapphire, Gold and Emerald.",
-    context:
-      "THE JEWEL EDIT is a fashion and jewellery editorial presented as a twelve-slide panoramic carousel. Its visual narrative moves through four colour-led chapters, creating one cohesive editorial experience.",
-    scope: [
-      "Twelve-slide panoramic editorial carousel",
-      "Four colour-led chapters: Rose, Sapphire, Gold and Emerald",
-      "Fashion and jewellery visual storytelling",
-      "Cohesive editorial sequencing from opening to final frame",
-    ],
-    status: "exploration",
-    note: "A self-directed editorial concept. The project is presented as visual storytelling and art direction, not as a manufactured jewellery collection or a commissioned campaign.",
-  },
-  {
     id: "moodbean",
     title: "Coffee Assets",
     coverLabel: "Coffee visual collection",
@@ -345,7 +326,25 @@ export const experience = [
     period: "Nov 2022 — Jul 2023",
     description:
       "Followed up on orders and day-to-day operational tasks, communicated with audiences, and supported the continuity of the publishing workflow.",
+  },  {
+    id: "astree-the-emerald-hour",
+    title: "ASTRE-E — The Emerald Hour",
+    coverLabel: "Luxury jewellery campaign",
+    category: "Fashion · Jewellery · Campaign",
+    role: "AI-assisted creative development & video editing",
+    summary:
+      "A campaign concept for ASTRE-E, developed around an emerald-toned visual direction and presented through two short-form video pieces.",
+    context:
+      "THE EMERALD HOUR explores a refined jewellery campaign language through model-led imagery, cinematic pacing and a cohesive emerald palette.",
+    scope: [
+      "Campaign concept and visual direction",
+      "AI-assisted model and product visual development",
+      "Two short-form campaign video presentations",
+    ],
+    status: "exploration",
+    note: "A self-directed campaign concept. Visuals are presented as creative exploration, not as a commissioned or commercially released campaign.",
   },
+
 ];
 
 export const about = {
