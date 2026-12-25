@@ -108,26 +108,18 @@ function VideoWatchPage() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {video.description}
       </p>
-      <figure
-        className={`mt-8 w-full ${
-          videoId === "model-film" ? "flex flex-col items-center" : ""
-        }`}
-      >
+      <figure className="mt-8 flex w-full flex-col items-center">
         <video
           controls
           playsInline
           preload="metadata"
           poster={video.thumbnailUrl}
-          className={`max-h-[760px] bg-black object-contain ${videoId === "model-film" ? "aspect-[9/16] w-full max-w-[420px]" : "aspect-video w-full"}`}
+          className="h-auto max-h-[760px] w-full bg-black object-contain"
         >
           <source src={video.contentUrl} type="video/mp4" />
           Your browser does not support the video element.
         </video>
-        <figcaption
-          className={`mt-3 w-full text-xs text-muted-foreground ${
-            videoId === "model-film" ? "max-w-[420px]" : ""
-          }`}
-        >
+        <figcaption className="mt-3 w-full text-xs text-muted-foreground">
           ASTRE-E · The Emerald Hour campaign · Creative direction and AI-driven visual development
         </figcaption>
       </figure>
