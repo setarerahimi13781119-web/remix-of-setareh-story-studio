@@ -8,6 +8,7 @@ import { getProjectSeo, SITE_ORIGIN } from "@/lib/project-seo";
 const ASTREE_VIDEO_METADATA = [
   {
     name: "ASTRE-E — THE EMERALD HOUR",
+    uploadDate: "2026-12-21T15:01:35Z",
     description:
       "The Emerald Hour: a short-form luxury jewellery campaign film developed around an emerald-toned visual direction.",
     contentUrl:
@@ -17,6 +18,7 @@ const ASTREE_VIDEO_METADATA = [
   },
   {
     name: "ASTRE-E — Model Film",
+    uploadDate: "2026-12-22T08:12:44Z",
     description:
       "A second short-form model film from the ASTRE-E jewellery campaign concept.",
     contentUrl:
@@ -121,6 +123,7 @@ function ProjectPage() {
             description: video.description,
             contentUrl: video.contentUrl,
             thumbnailUrl: video.thumbnailUrl,
+            uploadDate: video.uploadDate,
             inLanguage: "en",
             publisher: {
               "@type": "Person",
