@@ -16,13 +16,13 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "the-jewel-edit",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "nikmehr",
       "stillness-wellness-spaces",
+      "astree-the-emerald-hour",
     ]);
     expect(new Set(projects.map((project) => project.id)).size).toBe(12);
   });
@@ -43,7 +43,6 @@ describe("Verified portfolio project boundaries", () => {
       "turkish-coffee-packaging",
       "stillness-wellness-spaces",
     ]);
-    expect(projects.find((p) => p.id === "the-jewel-edit")?.status).toBe("exploration");
     expect(
       projects.filter((project) => project.status === "verified-role").map((project) => project.id),
     ).toEqual(["nikmehr"]);
@@ -55,11 +54,10 @@ describe("Verified portfolio project boundaries", () => {
     expect(coffeeAssets?.scope).toContain("Coffee-themed visual asset collection");
     expect(coffeeAssets?.context).toContain("gallery currently includes eight selected images");
   });
-  it("keeps THE JEWEL EDIT as a self-directed fashion editorial exploration", () => {
-    const jewelEdit = projects.find((p) => p.id === "the-jewel-edit");
-    expect(jewelEdit?.title).toBe("THE JEWEL EDIT — Fashion Editorial");
-    expect(jewelEdit?.status).toBe("exploration");
-    expect(jewelEdit?.scope).toContain("Twelve-slide panoramic editorial carousel");
+  it("includes the ASTRE-E campaign as a standalone project", () => {
+    const astre = projects.find((p) => p.id === "astree-the-emerald-hour");
+    expect(astre?.title).toBe("ASTRE-E — The Emerald Hour");
+    expect(astre?.scope).toContain("Two short-form campaign video presentations");
   });
 
   it("preserves both confirmed page destinations including the full 1001 query", () => {
