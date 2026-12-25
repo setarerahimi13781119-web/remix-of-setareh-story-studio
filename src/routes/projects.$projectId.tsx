@@ -18,8 +18,7 @@ const ASTREE_VIDEO_METADATA = [
   {
     name: "ASTRE-E — Model Film",
     uploadDate: "2026-12-22T08:12:44Z",
-    description:
-      "A second short-form model film from the ASTRE-E jewellery campaign concept.",
+    description: "A second short-form model film from the ASTRE-E jewellery campaign concept.",
     contentUrl:
       "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
     thumbnailUrl:
