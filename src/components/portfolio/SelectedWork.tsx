@@ -506,6 +506,31 @@ function AstreEmeraldHourGallery() {
           </figure>
         ))}
       </div>
+      <section className="space-y-3 border-t border-rule pt-5">
+        <div>
+          <p className="eyebrow">Storyboard &amp; Campaign Visual Direction</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Final campaign reference board.
+          </p>
+        </div>
+        <a
+          href="https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group block border border-rule bg-card"
+          aria-label="Open the full ASTRE-E campaign reference board"
+        >
+          <img
+            src="https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1"
+            alt="ASTRE-E The Emerald Hour — final campaign storyboard and visual reference board"
+            loading="lazy"
+            className="h-auto max-h-[1100px] w-full object-contain transition-opacity group-hover:opacity-95"
+          />
+        </a>
+        <p className="text-xs text-muted-foreground">
+          Select the board to view it at full size.
+        </p>
+      </section>
     </section>
   );
 }
