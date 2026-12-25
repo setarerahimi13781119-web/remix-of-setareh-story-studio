@@ -486,7 +486,7 @@ function AstreEmeraldHourGallery() {
       title: "ASTRE-E · Model Film",
       watchPath: "/videos/model-film",
       src: "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
-      poster: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
+      poster: "https://www.dropbox.com/scl/fi/w1wf8idrnsidj9jm5sql1/grok_1798229628591.jpg?rlkey=h0zmw80iepys1hxwrkr5yxt35&raw=1",
     },
   ];
   return (
