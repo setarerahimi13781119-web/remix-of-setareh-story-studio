@@ -14,3 +14,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://setareh-portfolio.vercel.app/sitemap.xml
+Sitemap: https://setareh-portfolio.vercel.app/video-sitemap.xml
