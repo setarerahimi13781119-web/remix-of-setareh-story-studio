@@ -60,8 +60,43 @@ function ProjectPage() {
     );
   }
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    url: `${SITE_ORIGIN}/projects/${encodeURIComponent(project.id)}`,
+    creator: {
+      "@type": "Person",
+      name: "Setareh Rahimi",
+    },
+    genre: project.category,
+    keywords: [project.category, project.role],
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Portfolio",
+          item: SITE_ORIGIN,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: project.title,
+          item: `${SITE_ORIGIN}/projects/${encodeURIComponent(project.id)}`,
+        },
+      ],
+    },
+  };
+
   return (
     <div className="grain min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <main className="mx-auto w-full max-w-5xl px-5 py-10 md:px-10 md:py-16">
         <Link
           to="/"
