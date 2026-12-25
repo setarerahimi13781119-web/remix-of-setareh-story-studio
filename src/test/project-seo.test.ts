@@ -5,10 +5,10 @@ import { projects } from "@/data/portfolio";
 import { getProjectSeo, SITE_ORIGIN } from "@/lib/project-seo";
 
 describe("Project SEO routes", () => {
-  it("provides a unique canonical URL and non-empty metadata for all twelve projects", () => {
+  it("provides a unique canonical URL and non-empty metadata for all twelve active projects", () => {
     const seo = projects.map(getProjectSeo);
     expect(projects).toHaveLength(12);
-    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(true);
+    expect(projects.some((project) => project.id === "the-jewel-edit")).toBe(false);
     expect(projects.some((project) => project.id === "junoon-podcast")).toBe(false);
     expect(new Set(seo.map((item) => item.canonical)).size).toBe(12);
 
