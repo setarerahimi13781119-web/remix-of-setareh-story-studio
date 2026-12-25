@@ -36,7 +36,7 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "the-jewel-edit",
+      "astree-the-emerald-hour",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
