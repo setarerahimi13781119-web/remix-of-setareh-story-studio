@@ -19,7 +19,7 @@ const videos = {
     contentUrl:
       "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
     thumbnailUrl:
-      "https://www.dropbox.com/scl/fi/5scelhmdb37jhxtax988b/grok_1798229780584.jpg?rlkey=zgls23i2wrl9onremddfmnezk&raw=1",
+      "https://www.dropbox.com/scl/fi/w1wf8idrnsidj9jm5sql1/grok_1798229628591.jpg?rlkey=h0zmw80iepys1hxwrkr5yxt35&raw=1",
     uploadDate: "2026-12-22T08:12:44Z",
     pageTitle: "ASTRE-E — Model Film | Campaign Video",
   },
@@ -108,13 +108,13 @@ function VideoWatchPage() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         {video.description}
       </p>
-      <figure className="mt-8 w-full">
+      <figure className={`mt-8 w-full ${videoId === "model-film" ? "flex justify-center" : ""}`}>
         <video
           controls
           playsInline
           preload="metadata"
           poster={video.thumbnailUrl}
-          className="aspect-video max-h-[760px] w-full bg-black object-contain"
+          className={`max-h-[760px] bg-black object-contain ${videoId === "model-film" ? "aspect-[9/16] w-full max-w-[420px]" : "aspect-video w-full"}`}
         >
           <source src={video.contentUrl} type="video/mp4" />
           Your browser does not support the video element.
