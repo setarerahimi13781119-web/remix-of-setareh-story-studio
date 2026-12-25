@@ -36,12 +36,12 @@ describe("Verified portfolio project boundaries", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "astree-the-emerald-hour",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "stillness-wellness-spaces",
+      "astree-the-emerald-hour",
     ]);
     expect(
       projects.filter((project) => project.status === "verified-role").map((project) => project.id),
