@@ -6,7 +6,7 @@ const videos = {
     description:
       "A luxury jewellery campaign film for ASTRE-E, built around an emerald-toned visual direction.",
     contentUrl:
-      "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
+      "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1",
     thumbnailUrl:
       "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     uploadDate: "2026-12-21T15:01:35Z",
@@ -17,7 +17,7 @@ const videos = {
     description:
       "A model-led jewellery campaign film from the ASTRE-E visual concept.",
     contentUrl:
-      "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
+      "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1",
     thumbnailUrl:
       "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     uploadDate: "2026-12-22T08:12:44Z",
