@@ -9,7 +9,8 @@ const ASTREE_VIDEO_METADATA = [
   {
     name: "ASTRE-E — THE EMERALD HOUR",
     uploadDate: "2026-12-21T15:01:35Z",
-    description: "The Emerald Hour: a short-form luxury jewellery campaign film developed around an emerald-toned visual direction.",
+    description:
+      "The Emerald Hour: a short-form luxury jewellery campaign film developed around an emerald-toned visual direction.",
     contentUrl:
       "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
     thumbnailUrl:
