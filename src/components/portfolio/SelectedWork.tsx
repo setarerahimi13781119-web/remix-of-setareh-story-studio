@@ -478,11 +478,13 @@ function AstreEmeraldHourGallery() {
   const videos = [
     {
       title: "THE EMERALD HOUR",
+      watchPath: "/videos/the-emerald-hour",
       src: "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
       poster: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     },
     {
       title: "ASTRE-E · Model Film",
+      watchPath: "/videos/model-film",
       src: "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
       poster: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     },
@@ -503,6 +505,12 @@ function AstreEmeraldHourGallery() {
               <source src={video.src} type="video/mp4" />
               Your browser does not support the video element.
             </video>
+            <a
+              href={video.watchPath}
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              Open dedicated video page <ArrowUpRight aria-hidden="true" className="size-3" />
+            </a>
           </figure>
         ))}
       </div>
