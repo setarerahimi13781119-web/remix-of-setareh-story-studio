@@ -12,7 +12,6 @@ import kms5 from "@/assets/khaneh_mod_setareh_slide_05.png.asset.json";
 const LOVABLE_ASSET_ORIGIN =
   "https://id-preview--c40cda6a-8161-45d2-9902-76acbf71b9f3.lovable.app";
 const assetUrl = (path: string) => new URL(path, LOVABLE_ASSET_ORIGIN).toString();
-const JEWEL_EDIT_ASSET_ORIGIN = "https://setareh-portfolio-650n5nl91-setarerahimi13781119-9132s-projects.vercel.app";
 const turquoiseCover =
   "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1";
 const turquoiseDetail =
@@ -475,33 +474,33 @@ function PublishedExamples({ compact = false }: { compact?: boolean }) {
 
 
 
-function TheJewelEditGallery() {
-  const slides = Array.from({ length: 12 }, (_, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    return {
-      src: JEWEL_EDIT_ASSET_ORIGIN + "/the-jewel-edit/slide-" + number + ".webp",
-      alt: "THE JEWEL EDIT fashion editorial — slide " + number + " of 12",
-    };
-  });
-
+function AstreEmeraldHourGallery() {
+  const videos = [
+    {
+      title: "THE EMERALD HOUR",
+      src: "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
+    },
+    {
+      title: "ASTRE-E · Model Film",
+      src: "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
+    },
+  ];
   return (
     <section className="space-y-5 border-t border-rule pt-5">
       <div>
-        <p className="eyebrow">The complete editorial</p>
+        <p className="eyebrow">Campaign films</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Twelve connected frames across Rose, Sapphire, Gold and Emerald.
+          Two video pieces from the ASTRE-E jewellery campaign concept.
         </p>
       </div>
-      <div className="space-y-4">
-        {slides.map((slide, index) => (
-          <figure key={slide.src} className="overflow-hidden bg-[#f4f0e9]">
-            <img
-              src={slide.src}
-              alt={slide.alt}
-              loading={index < 2 ? "eager" : "lazy"}
-              decoding="async"
-              className="block h-auto w-full"
-            />
+      <div className="grid gap-5">
+        {videos.map((video) => (
+          <figure key={video.src} className="space-y-2">
+            <h3 className="font-display text-xl">{video.title}</h3>
+            <video controls playsInline preload="metadata" className="max-h-[720px] w-full bg-card">
+              <source src={video.src} type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
           </figure>
         ))}
       </div>
@@ -555,8 +554,8 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
           </p>
         </section>
       )}
-      {project.id === "the-jewel-edit" && <TheJewelEditGallery />}
       {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
+      {project.id === "astree-the-emerald-hour" && <AstreEmeraldHourGallery />}
       {project.id === "parla-perfume-ad" && <ParlaGallery />}
       {project.id === "sayeh-character-design" && <SayehGallery />}
       {project.id === "khaneh-shalvar" && <KhanehShalvarGallery />}
@@ -641,9 +640,7 @@ export function SelectedWork() {
         <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
           <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
-                  {project.id === "the-jewel-edit" ? (
-                    <img src={JEWEL_EDIT_ASSET_ORIGIN + "/the-jewel-edit/slide-01.webp"} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                  ) : project.id === "stillness-wellness-spaces" ? (
+                  {project.id === "stillness-wellness-spaces" ? (
                     <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   ) : project.id === "sayeh-character-design" ? (
                     <img src={sayehArtwork} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
