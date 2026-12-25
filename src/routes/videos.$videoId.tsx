@@ -19,7 +19,7 @@ const videos = {
     contentUrl:
       "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
     thumbnailUrl:
-      "https://uc25f445725155c3c90de3f28e71.previews.dropboxusercontent.com/p/thumb/ADRTMXzj845hH37DYLSW0p9aHYWKgCORe5MkJ4xLFjQSggBGrvGrTRhUYKR7zRUe8Oh1TlncdlAk8p-gnv_S80rgenbMqRleSYsQHZPdgZREZfoQ1P4mLQY_MlSm5M1Ua1_mdwCRtb-7PZ-SDldvncIcqsy3bOz5DRV5I0kkGVv43lw1pJV4hx4ua2FT2OXR5XP9VUbHDygaFcy1AzAtsHnoy9gTD5o35XE8uELag3v2lKWg1WBhpiP4c9UY6MYYbOhMa0hZZyIX8i9AFKhHe8vIDPDBWWmlQ6D9-tNCh2I9OuHdpyzZtmMxglZ4h6J9cpd7Z2e4x9PvULTOZmHLVoK0kuEBbLgcVfPHb3XKsiZyB_I1ddTVs8whNCz4R1Ctu8WRrpVwCEItMFAYjJx1-Ha3p_CGpTY31HvN3VzYjo0ULE0f49-N0gLEqQhD9W31swlkNt2mbBeGzJG3yrjQPlBn/p.jpeg?size=640x480&size_mode=3",
+      "https://www.dropbox.com/scl/fi/5scelhmdb37jhxtax988b/grok_1798229780584.jpg?rlkey=zgls23i2wrl9onremddfmnezk&raw=1",
     uploadDate: "2026-12-22T08:12:44Z",
     pageTitle: "ASTRE-E — Model Film | Campaign Video",
   },
