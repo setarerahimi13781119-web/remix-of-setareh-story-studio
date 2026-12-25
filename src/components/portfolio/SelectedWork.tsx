@@ -479,12 +479,12 @@ function AstreEmeraldHourGallery() {
     {
       title: "THE EMERALD HOUR",
       src: "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&st=xkw7lioi&raw=1",
-      poster: "https://ucff99202e476558f0349ea69bb2.previews.dropboxusercontent.com/p/thumb/ADRKQWiwpC8Osdg9qRzva9BmZDm0XtIxbR-wyjrSDz-AhVjkhvp6moaDTamH9KRfQr3JR0QgY9TQMA9y_sBKUrXYlVC_VOXxr78Ff0jdRZSa20M3ecSDflNl_RTBnZCEQspuBKGsct_g3h84Pt2sizsfSnAfbSkiKaAb0Cki59rxR_jK3ZTXWfsYngq2IdQe5GpmY31DdJfEoHfcykH58seqqNzpTHUdEegVZzIDTpK4vG6u5LH-2MnkhIesiRaMmEwlotggiDZmbcK9VYK12ao2rIY0lnJYssfQwnlUWRdbzKTaJq3Mam8Jz5HV4rIxoWEpugbNOqq310nDhq0Qk3ycSKXl8NE-qlRQ_lSWdffi3hS0CcyGc7oUVYPRm30whsWKY92fvHeEINHvvsz7UK7lhJnnqdBWkamXAZnZGMJHcfxqGKI2tUKBuEupXOaZv2eSQMkT_MTw1bzsbomE949G1DRyAH_zbzU92OPuAKBz30VqxaZe8yJXx1Wv8T1x2D5QVRyuUY0GoC4TOpNNBa4NIzo9IePBkJYM4HMSJT-JUJjYL9VP0Espu-IlgJBXiUiXTmnIYFzKdEFHX5C9LHaoSwsPGyt0SKtpYDx7j3SQjgaqHGELcAl91c-NlLQfvLI/p.jpeg?size=640x480&size_mode=3",
+      poster: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     },
     {
       title: "ASTRE-E · Model Film",
       src: "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&st=xb1sz7&raw=1",
-      poster: "https://uc25f445725155c3c90de3f28e71.previews.dropboxusercontent.com/p/thumb/ADRTMXzj845hH37DYLSW0p9aHYWKgCORe5MkJ4xLFjQSggBGrvGrTRhUYKR7zRUe8Oh1TlncdlAk8p-gnv_S80rgenbMqRleSYsQHZPdgZREZfoQ1P4mLQY_MlSm5M1Ua1_mdwCRtb-7PZ-SDldvncIcqsy3bOz5DRV5I0kkGVv43lw1pJV4hx4ua2FT2OXR5XP9VUbHDygaFcy1AzAtsHnoy9gTD5o35XE8uELag3v2lKWg1WBhpiP4c9UY6MYYbOhMa0hZZyIX8i9AFKhHe8vIDPDBWWmlQ6D9-tNCh2I9OuHdpyzZtmMxglZ4h6J9cpd7Z2e4x9PvULTOZmHLVoK0kuEBbLgcVfPHb3XKsiZyB_I1ddTVs8whNCz4R1Ctu8WRrpVwCEItMFAYjJx1-Ha3p_CGpTY31HvN3VzYjo0ULE0f49-N0gLEqQhD9W31swlkNt2mbBeGzJG3yrjQPlBn/p.jpeg?size=640x480&size_mode=3",
+      poster: "https://www.dropbox.com/scl/fi/z71q5e8x2t4wfb6rmtana/Screenshot_20261226_000431_Chrome.jpg?rlkey=7dvzb6yvw3jl9gyxhqk74b2mg&raw=1",
     },
   ];
   return (
