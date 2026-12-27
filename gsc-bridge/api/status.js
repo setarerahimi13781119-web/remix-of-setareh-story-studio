@@ -1,2 +1,2 @@
-const {getSession,json}=require("./_lib");
+const {getSession,json}=require("../lib");
 module.exports=async function(req,res){if(req.method!=="GET")return json(res,405,{error:"Method not allowed"});try{const s=getSession(req);return json(res,200,{connected:true,email:s.email})}catch(e){return json(res,401,{error:e.message})}};
