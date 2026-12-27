@@ -1,4 +1,4 @@
-const {SITE_URL,getSession,accessToken,google,json}=require("./_lib");
+const {SITE_URL,getSession,accessToken,google,json}=require("../lib");
 module.exports=async function(req,res){
  if(req.method!=="POST")return json(res,405,{error:"Method not allowed"});
  try{
