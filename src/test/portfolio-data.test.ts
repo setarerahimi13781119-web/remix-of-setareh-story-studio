@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { profile, nikmehrWork, projects, work } from "@/data/portfolio";
+import { categories, filterProjects, getProjectCategory } from "@/data/project-showcase";
 
 describe("Profile contact links", () => {
   it("keeps the confirmed LinkedIn and JobVision CV destinations", () => {
@@ -75,5 +76,35 @@ describe("Verified portfolio project boundaries", () => {
       "https://www.instagram.com/reel/DG0vrqaID2v/",
     ]);
     for (const reel of work) expect(reel).not.toHaveProperty("page");
+  });
+});
+
+describe("Project showcase categories", () => {
+  it("assigns every portfolio project to exactly one of the five requested categories", () => {
+    expect(categories.map((category) => category.id)).toEqual([
+      "campaign-motion",
+      "fashion-brand-worlds",
+      "character-visual-exploration",
+      "products-image-making",
+      "spaces-environments",
+    ]);
+    expect(projects.every((project) => Boolean(getProjectCategory(project.id)))).toBe(true);
+    expect(projects).toHaveLength(12);
+  });
+
+  it("filters projects without changing their original order", () => {
+    expect(filterProjects(projects, "campaign-motion").map((project) => project.id)).toEqual([
+      "parla-perfume-ad",
+      "setare-fashion-house-film",
+      "astree-the-emerald-hour",
+    ]);
+    expect(filterProjects(projects, "all")).toEqual(projects);
+  });
+
+  it("provides Persian and English category labels", () => {
+    for (const category of categories) {
+      expect(category.title.en.length).toBeGreaterThan(0);
+      expect(category.title.fa.length).toBeGreaterThan(0);
+    }
   });
 });
