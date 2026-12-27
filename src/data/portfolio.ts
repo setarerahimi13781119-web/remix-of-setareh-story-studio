@@ -95,6 +95,21 @@ export type PortfolioProject = {
   liveUrl?: string;
 };
 
+export const portfolioProjectOrder = [
+  "parla-perfume-ad",
+  "sayeh-character-design",
+  "setare-fashion-house-film",
+  "khaneh-shalvar",
+  "khaneh-mod-setareh",
+  "moodbean",
+  "random-pieces",
+  "turquoise-jewelry-set",
+  "turkish-coffee-packaging",
+  "nikmehr",
+  "stillness-wellness-spaces",
+  "astree-emerald-hour",
+] as const;
+
 export const projects: PortfolioProject[] = [
   {
     id: "parla-perfume-ad",
@@ -153,26 +168,6 @@ export const projects: PortfolioProject[] = [
     note: "A self-directed personal project.",
   },
   {
-    id: "jewel-edit",
-    title: "THE JEWEL EDIT — Fashion Editorial",
-    coverLabel: "One night · Four jewels · 12-slide editorial",
-    category: "Fashion · Editorial & Visual Storytelling",
-    role: "AI Art Direction · Visual Development · Editorial Design",
-    summary:
-      "A 12-slide fashion editorial built around four jewel-inspired chapters: Rose, Sapphire, Gold and Emerald.",
-    context:
-      "THE JEWEL EDIT is a self-directed fashion editorial that turns a single evening into a visual story told through four distinct jewel identities. The sequence combines fashion imagery, beauty details, accessories and concise editorial copy.",
-    scope: [
-      "12-slide editorial sequence and visual narrative",
-      "Four color-led chapters: Rose, Sapphire, Gold and Emerald",
-      "AI-assisted fashion imagery and visual development",
-      "Editorial typography, pacing and art direction",
-    ],
-    status: "exploration",
-    note:
-      "An independent AI-assisted fashion editorial concept. Presented as a visual exploration, not a commissioned campaign or a claim of physical production.",
-  },
-  {
     id: "khaneh-shalvar",
     title: "Khaneh Shalvar",
     coverLabel: "Autumn campaign",
@@ -225,6 +220,22 @@ export const projects: PortfolioProject[] = [
     ],
     status: "exploration",
     note: "Coffee imagery and process-led visual storytelling.",
+  },
+  {
+    id: "random-pieces",
+    title: "Random Pieces — Graphic Experiments",
+    coverLabel: "Independent graphic archive",
+    category: "Graphic Design · Visual Exploration",
+    role: "Independent visual exploration",
+    summary: "A collection of independent graphic experiments, compositions and poster-led visual studies.",
+    context: "Random Pieces brings together exploratory graphic work as a flexible visual archive, focused on composition, color, typography and form.",
+    scope: [
+      "Graphic compositions and poster explorations",
+      "Typography, color and layout studies",
+      "Independent visual experiments",
+    ],
+    status: "exploration",
+    note: "An independent visual archive rather than a commissioned client project.",
   },
   {
     id: "turquoise-jewelry-set",
@@ -281,39 +292,6 @@ export const projects: PortfolioProject[] = [
     note: "The role was coordination and publishing, not authorship, copywriting, graphic design, video editing, strategy ownership or account ownership. The selected reels relate to this Nikmehr work overall and are not assigned to either page individually.",
   },
   {
-    id: "chocolate-making",
-    title: "The Art of Homemade Chocolate",
-    coverLabel: "Handmade chocolate · Product imagery",
-    category: "Food · Product Photography",
-    role: "Visual documentation & process storytelling",
-    summary:
-      "A visual collection of handmade chocolate, combining independent product and detail photographs with a video of the making process.",
-    context:
-      "A focused visual presentation of handmade chocolate. The still photographs are presented as individual product and detail images, while the video documents the process.",
-    scope: [
-      "Seven selected product and detail photographs",
-      "Behind-the-process video of chocolate making",
-    ],
-    status: "exploration",
-    note:
-      "The photographs are standalone product and detail shots, not sequential stages of the making process. The process itself is documented separately in the video.",
-  },
-  {
-    id: "touch-ups",
-    title: "Touch Ups",
-    coverLabel: "Restaurant food retouching",
-    category: "Food Photography · Retouching · Motion",
-    role: "Food photo retouching & logo motion",
-    summary: "A before-and-after collection of restaurant food image retouching, accompanied by a motion treatment for the Chenjeh logo.",
-    context: "A visual editing project focused on refining restaurant food photography, presenting each original image alongside its retouched result, with an additional animated logo treatment for Chenjeh.",
-    scope: [
-      "Restaurant and café image retouching — five before-and-after pairs",
-      "Logo motion — animated treatment of the Chenjeh logo",
-    ],
-    status: "exploration",
-    note: "The five food and café photo pairs show before-and-after image editing, and the Chenjeh logo animation is a separate motion piece. The tea BEFORE/AFTER cover is an AI-assisted visual reconstruction based on the original photograph, not a pixel-level retouch of that file.",
-  },
-  {
     id: "stillness-wellness-spaces",
     title: "STILLNESS — Wellness Space Concepts",
     coverLabel: "Restorative environments · Motion & stills",
@@ -332,6 +310,23 @@ export const projects: PortfolioProject[] = [
     note: "A conceptual visual project, not architectural documentation or a claim of built interior-design work.",
   },
 
+  {
+    id: "astree-emerald-hour",
+    title: "ASTRÉE — The Emerald Hour",
+    coverLabel: "Fashion campaign · The Emerald Hour",
+    category: "Fashion Campaign · AI-assisted Visual Development",
+    role: "AI-assisted art direction & campaign visual development",
+    summary: "A self-directed fashion campaign concept shaped through cinematic model imagery, motion pieces and a storyboard-led visual narrative.",
+    context: "The Emerald Hour explores an emerald-toned fashion world through two campaign videos and a supporting storyboard and creative notes document.",
+    scope: [
+      "Campaign concept and visual direction",
+      "AI-assisted model and fashion imagery",
+      "Two campaign video pieces",
+      "Storyboard and creative notes",
+    ],
+    status: "exploration",
+    note: "A self-directed AI-assisted campaign concept. Visuals are presented as creative development, not as a commissioned brand campaign or physical production.",
+  },
 ];
 
 export const capabilities = [

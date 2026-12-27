@@ -22,16 +22,15 @@ describe("Portfolio project integrity", () => {
       "setare-fashion-house-film",
       "khaneh-shalvar",
       "khaneh-mod-setareh",
-      "junoon-podcast",
       "moodbean",
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "nikmehr",
-      "touch-ups",
       "stillness-wellness-spaces",
+      "astree-emerald-hour",
     ]);
-    expect(new Set(projects.map((project) => project.id)).size).toBe(13);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(12);
   });
 
   it("distinguishes verified work, explorations and team collaboration", () => {
@@ -48,12 +47,10 @@ describe("Portfolio project integrity", () => {
       "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
-      "touch-ups",
       "stillness-wellness-spaces",
+      "astree-emerald-hour",
     ]);
-    expect(
-      projects.filter((project) => project.status === "team-collaboration").map((p) => p.id),
-    ).toEqual(["junoon-podcast"]);
+    expect(projects.every((project) => project.status !== "team-collaboration")).toBe(true);
   });
 
   it("requires every project to have a unique id and complete case-study content", () => {
@@ -68,14 +65,7 @@ describe("Portfolio project integrity", () => {
     }
   });
 
-  it("separates Junoon into video editing and visual exploration tracks", () => {
-    const junoon = projects.find((project) => project.id === "junoon-podcast");
-    expect(junoon?.tracks?.map((track) => track.title)).toEqual([
-      "Video Editing",
-      "Visual Design Exploration",
-    ]);
-    expect(junoon?.tracks?.[0]?.label).toContain("Brian Yassipour");
-  });
+
 });
 
 describe("Verified Nikmehr work", () => {

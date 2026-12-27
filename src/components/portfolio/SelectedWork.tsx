@@ -210,6 +210,38 @@ function SayehGallery() {
   );
 }
 
+const astreeReferenceBoard = "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1";
+const astreeMainVideo = "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
+const astreeModelVideo = "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
+const astreeStoryboardPdf = "https://www.dropbox.com/scl/fi/p133khptrmkm4pkl6wn3w/ASTREE_The_Emerald_Hour_Storyboard_and_Notes-1.pdf?rlkey=e1indu6s15pihu78pgqswg0nr&dl=0";
+
+function AstreeCampaignGallery() {
+  return (
+    <figure className="border-t border-rule pt-5">
+      <img
+        src={astreeReferenceBoard}
+        alt="ASTRÉE The Emerald Hour campaign reference board"
+        loading="lazy"
+        className="mb-5 max-h-[900px] w-full bg-card object-contain"
+      />
+      <div className="grid gap-5">
+        <video controls playsInline preload="metadata" poster={astreeReferenceBoard} className="max-h-[850px] w-full bg-card object-contain">
+          <source src={astreeMainVideo} type="video/mp4" />
+        </video>
+        <video controls playsInline preload="metadata" poster={astreeReferenceBoard} className="max-h-[850px] w-full bg-card object-contain">
+          <source src={astreeModelVideo} type="video/mp4" />
+        </video>
+      </div>
+      <a href={astreeStoryboardPdf} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
+        Open storyboard & creative notes <ArrowUpRight aria-hidden="true" className="size-4" />
+      </a>
+      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        A self-directed AI-assisted fashion campaign concept · Reference board, two video pieces and storyboard documentation.
+      </figcaption>
+    </figure>
+  );
+}
+
 function SetareFashionFilmGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -762,43 +794,44 @@ function PublishedExamples({ compact = false }: { compact?: boolean }) {
 
 const categoryGroups = [
   {
-    id: "prism-form",
-    title: "The Prism & Form",
-    subtitle: "Character, campaigns & graphic explorations",
-    cover: "https://www.dropbox.com/scl/fi/0i11h61bf2v55as0rqzrw/portfolio_card_branding_v2.jpg?rlkey=86qbjl7b25lfco4yvtvbrlh6x&raw=1",
-    projectIds: [
-      "turquoise-jewelry-set",
-      "parla-perfume-ad",
-      "khaneh-mod-setareh",
-      "sayeh-character-design",
-      "turkish-coffee-packaging",
-    ],
-  },
-  {
-    id: "spatial-architectures",
-    title: "Spatial Architectures",
-    subtitle: "Atmosphere, environments & visual worlds",
-    cover: "https://www.dropbox.com/scl/fi/v0modiigtebmdqcswhswt/portfolio_card_spatial_3d_v3.jpg?rlkey=l3w6cucxhi28ntu0h03rvk3m3&raw=1",
-    projectIds: ["stillness-wellness-spaces", "moodbean"],
-  },
-  {
-    id: "vision-lens",
-    title: "Vision & Lens",
-    subtitle: "Fashion, image-making & content",
+    id: "campaign-motion",
+    title: "Campaign & Motion",
+    subtitle: "Campaign concepts, films & media content",
     cover: "https://www.dropbox.com/scl/fi/6uwq123o8dnxpey22g08s/portfolio_card_photography_v4.jpg?rlkey=fs5exohgxrkyy74n1oufh7tqp&raw=1",
-    projectIds: [
-      "jewel-edit",
-      "setare-fashion-house-film",
-      "khaneh-shalvar",
-      "touch-ups",
-      "chocolate-making",
-      "nikmehr",
-    ],
+    projectIds: ["parla-perfume-ad", "setare-fashion-house-film", "nikmehr", "astree-emerald-hour"],
+  },
+  {
+    id: "fashion-brand-worlds",
+    title: "Fashion & Brand Worlds",
+    subtitle: "Fashion identity, campaigns & digital storefronts",
+    cover: "https://www.dropbox.com/scl/fi/0i11h61bf2v55as0rqzrw/portfolio_card_branding_v2.jpg?rlkey=86qbjl7b25lfco4yvtvbrlh6x&raw=1",
+    projectIds: ["khaneh-shalvar", "khaneh-mod-setareh"],
+  },
+  {
+    id: "character-visual-exploration",
+    title: "Character & Visual Exploration",
+    subtitle: "Original characters, graphic studies & experiments",
+    cover: sayehArtwork,
+    projectIds: ["sayeh-character-design", "random-pieces"],
+  },
+  {
+    id: "products-image-making",
+    title: "Products & Image-making",
+    subtitle: "Product concepts, packaging & visual assets",
+    cover: turquoiseCover,
+    projectIds: ["moodbean", "turquoise-jewelry-set", "turkish-coffee-packaging"],
+  },
+  {
+    id: "spaces-environments",
+    title: "Spaces & Environments",
+    subtitle: "Atmosphere, wellness & spatial visual worlds",
+    cover: "https://www.dropbox.com/scl/fi/v0modiigtebmdqcswhswt/portfolio_card_spatial_3d_v3.jpg?rlkey=l3w6cucxhi28ntu0h03rvk3m3&raw=1",
+    projectIds: ["stillness-wellness-spaces"],
   },
 ];
 
-// Update this ID whenever a new portfolio post is published.
-const latestPostId = "jewel-edit";
+// The newest featured project is the ASTRÉE campaign.
+const latestPostId = "astree-emerald-hour";
 
 export function SelectedWork() {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
@@ -863,7 +896,7 @@ export function SelectedWork() {
             </span>
             <span className="relative block min-h-[240px] overflow-hidden bg-background md:min-h-[340px]">
               <img
-                src={jewelEditCover}
+                src={astreeReferenceBoard}
                 alt=""
                 aria-hidden="true"
                 loading="eager"
@@ -935,7 +968,15 @@ export function SelectedWork() {
                         void frame.offsetWidth;
                         frame.classList.add("is-rippling");
                       }}>
-                    {project.id === "jewel-edit" ? (
+                    {project.id === "astree-emerald-hour" ? (
+                      <img
+                        src={astreeReferenceBoard}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="min-h-0 flex-1 w-full bg-card object-contain"
+                      />
+                    ) : project.id === "jewel-edit" ? (
                       <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
                         <img src={jewelEditCover} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
                       </span>
@@ -1149,6 +1190,7 @@ export function SelectedWork() {
                 {project.id === "chocolate-making" && <ChocolateMakingGallery />}
                 {project.id === "touch-ups" && <TouchUpsGallery />}
                 {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
+                {project.id === "astree-emerald-hour" && <AstreeCampaignGallery />}
                 {project.id === "parla-perfume-ad" && <ParlaGallery />}
                 {project.id === "sayeh-character-design" && <SayehGallery />}
                 {project.id === "khaneh-shalvar" && <KhanehShalvarGallery />}
