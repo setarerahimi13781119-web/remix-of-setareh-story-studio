@@ -1,4 +1,4 @@
-const {need,cookie,unsign,clearCookie,setCookie,seal,redirectUri,json}=require("./_lib");
+const {need,cookie,unsign,clearCookie,setCookie,seal,redirectUri,json}=require("../lib");
 module.exports=async function(req,res){
  if(req.method!=="GET")return json(res,405,{error:"Method not allowed"});
  try{
