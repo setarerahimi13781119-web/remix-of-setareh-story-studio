@@ -19,6 +19,9 @@ export const Route = createFileRoute("/")({
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "googlebot", content: "index, follow, max-image-preview:large" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
@@ -28,6 +31,45 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: "https://setareh-portfolio.vercel.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": "https://setareh-portfolio.vercel.app/#person",
+              name: "Setareh Rahimi",
+              url: "https://setareh-portfolio.vercel.app/",
+              jobTitle: "AI Creative Lead",
+              description,
+              sameAs: [
+                "https://linkedin.com/in/setareh-rahimi-968a0a274",
+                "https://jobvision.ir/cv/setareh-rahimi-174320",
+              ],
+              knowsAbout: [
+                "AI-driven creative development",
+                "Creative direction",
+                "Visual design",
+                "Social media content production",
+                "Video editing",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://setareh-portfolio.vercel.app/#website",
+              url: "https://setareh-portfolio.vercel.app/",
+              name: "Setareh Rahimi — AI Creative Lead",
+              inLanguage: "en",
+              publisher: {
+                "@id": "https://setareh-portfolio.vercel.app/#person",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: Index,
 });
