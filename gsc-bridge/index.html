@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio · Search Console</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101411;color:#f2f4ee}
+body{max-width:760px;margin:48px auto;padding:0 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.1}p{color:#b7c1b6}
+.panel{background:#1b241d;border:1px solid #354238;border-radius:16px;padding:22px;margin:18px 0}
+button{border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:650;background:#c9f27a;color:#142012;cursor:pointer;margin:5px 8px 5px 0}
+button.secondary{background:#354238;color:#f2f4ee}button:disabled{opacity:.5;cursor:wait}
+#status{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4dfd2}
+small{color:#98a69a}a{color:#c9f27a}
+</style>
+</head>
+<body>
+<p>SETAREH RAHIMI · PRIVATE ADMIN TOOL</p>
+<h1>Google Search Console</h1>
+<p>Private utility for checking the portfolio’s Google index status and submitting its sitemap. No paid SEO lookups are used.</p>
+<div class="panel">
+<h2>1 · Google connection</h2><p id="status">Checking connection…</p>
+<button id="connect">Connect Google account</button>
+</div>
+<div class="panel">
+<h2>2 · Sitemap</h2><p>Submit the portfolio sitemap to Google Search Console. This is a sitemap submission, not a guaranteed indexing request.</p>
+<button id="submit" disabled>Submit sitemap</button>
+</div>
+<div class="panel">
+<h2>3 · URL inspection</h2><p>Inspect the homepage and project URLs already listed in the live sitemap. Google’s inspection API reports the indexed version; it does not request indexing.</p>
+<button id="inspect" disabled>Inspect all sitemap URLs</button>
+</div>
+<div class="panel"><h2>Results</h2><pre id="result">No actions run yet.</pre></div>
+<small>Access is restricted to the Google account configured by the site owner. Tokens are held in an encrypted, HttpOnly browser session and are never exposed to page JavaScript.</small>
+<script>
+const $=id=>document.getElementById(id);
+async function request(path,options){const r=await fetch(path,{credentials:"same-origin",...options});const data=await r.json().catch(()=>({error:"Unexpected response"}));if(!r.ok)throw new Error(data.error||r.statusText);return data}
+async function refresh(){try{const d=await request("/api/status");$("status").textContent="Connected as "+d.email;$("submit").disabled=false;$("inspect").disabled=false;$("connect").textContent="Reconnect Google account"}catch(e){$("status").textContent="Not connected. "+e.message;$("submit").disabled=true;$("inspect").disabled=true}}
+$("connect").onclick=()=>location.href="/api/auth";
+$("submit").onclick=async()=>{const b=$("submit");b.disabled=true;$("result").textContent="Submitting sitemap…";try{$("result").textContent=JSON.stringify(await request("/api/submit-sitemap",{method:"POST"}),null,2)}catch(e){$("result").textContent=e.message}finally{b.disabled=false}};
+$("inspect").onclick=async()=>{const b=$("inspect");b.disabled=true;$("result").textContent="Reading live sitemap and inspecting URLs…";try{$("result").textContent=JSON.stringify(await request("/api/inspect",{method:"POST"}),null,2)}catch(e){$("result").textContent=e.message}finally{b.disabled=false}};
+refresh();
+</script>
+</body></html>
