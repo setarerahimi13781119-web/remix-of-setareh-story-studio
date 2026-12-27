@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Play, Plus } from "lucide-react";
-import { categories, filterProjects, getProjectCategory } from "@/data/project-showcase";
+import { categories, filterProjects, getProjectCategory, type ProjectCategoryId } from "@/data/project-showcase";
 import { nikmehrWork, projects, work, type PortfolioProject } from "@/data/portfolio";
 import kms1 from "@/assets/khaneh_mod_setareh_slide_01.png.asset.json";
 import kms2 from "@/assets/khaneh_mod_setareh_slide_02.png.asset.json";
@@ -671,7 +671,7 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
 }
 
 export function SelectedWork() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryId | "all">("all");
   const [language, setLanguage] = useState<"en" | "fa">("en");
   const isPersian = language === "fa";
   const visibleProjects = filterProjects(projects, selectedCategory);
