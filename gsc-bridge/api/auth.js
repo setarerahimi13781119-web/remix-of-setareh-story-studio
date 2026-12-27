@@ -1,5 +1,5 @@
 const crypto=require("node:crypto");
-const {need,signed,setCookie,redirectUri,json}=require("./_lib");
+const {need,signed,setCookie,redirectUri,json}=require("../lib");
 module.exports=async function(req,res){
  if(req.method!=="GET")return json(res,405,{error:"Method not allowed"});
  try{
