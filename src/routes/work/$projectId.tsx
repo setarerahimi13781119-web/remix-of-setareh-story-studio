@@ -24,7 +24,7 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "Coffee rituals visual study",
   },
   "random-pieces": {
-    src: "/assets/portfolio/random-1.webp",
+    src: `${siteUrl}/assets/portfolio/random-1.webp`,
     alt: "Random Pieces independent graphic experiment",
   },
   "turquoise-jewelry-set": {
@@ -36,11 +36,11 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "Turkish coffee packaging concept",
   },
   nikmehr: {
-    src: "/assets/portfolio/nikmehr-v2.webp",
+    src: `${siteUrl}/assets/portfolio/nikmehr-v2.webp`,
     alt: "Nikmehr content publishing work",
   },
   "stillness-wellness-spaces": {
-    src: "/assets/portfolio/stillness-2.webp",
+    src: `${siteUrl}/assets/portfolio/stillness-2.webp`,
     alt: "STILLNESS wellness space visual concept",
   },
   "astree-emerald-hour": {
