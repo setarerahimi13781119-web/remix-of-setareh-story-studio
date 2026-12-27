@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { ArrowUpRight, Play, Plus } from "lucide-react";
+import { categories, filterProjects, getProjectCategory } from "@/data/project-showcase";
 import { nikmehrWork, projects, work, type PortfolioProject } from "@/data/portfolio";
 import kms1 from "@/assets/khaneh_mod_setareh_slide_01.png.asset.json";
 import kms2 from "@/assets/khaneh_mod_setareh_slide_02.png.asset.json";
@@ -669,11 +671,59 @@ export function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
 }
 
 export function SelectedWork() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [language, setLanguage] = useState<"en" | "fa">("en");
+  const isPersian = language === "fa";
+  const visibleProjects = filterProjects(projects, selectedCategory);
+  const allLabel = isPersian ? "همهٔ پروژه‌ها" : "All projects";
+  const countLabel = isPersian ? "پروژه" : "projects";
+
   return (
-    <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:gap-x-8 xl:gap-y-16">
-      {projects.map((project, index) => (
-        <li key={project.id} className={`min-w-0 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
-          <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
+    <div dir={isPersian ? "rtl" : "ltr"} lang={language} className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="eyebrow">{isPersian ? "دسته‌بندی پروژه‌ها" : "Explore by discipline"}</p>
+        <div className="inline-flex items-center gap-1 border border-rule p-1" role="group" aria-label="Display language">
+          <button type="button" onClick={() => setLanguage("en")} aria-pressed={!isPersian} className={`px-3 py-1.5 text-xs transition-colors ${!isPersian ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>EN</button>
+          <button type="button" onClick={() => setLanguage("fa")} aria-pressed={isPersian} className={`px-3 py-1.5 text-xs transition-colors ${isPersian ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>فا</button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label={isPersian ? "فیلتر دسته‌بندی" : "Filter by category"}>
+        <button
+          type="button"
+          aria-pressed={selectedCategory === "all"}
+          onClick={() => setSelectedCategory("all")}
+          className={`rounded-full border px-4 py-2 text-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${selectedCategory === "all" ? "border-accent bg-accent text-accent-foreground" : "border-rule bg-transparent text-foreground hover:border-accent"}`}
+        >
+          {allLabel} <span className="ml-1 opacity-70">({projects.length})</span>
+        </button>
+        {categories.map((category) => {
+          const count = projects.filter((project) => getProjectCategory(project.id) === category.id).length;
+          const active = selectedCategory === category.id;
+          return (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setSelectedCategory(category.id)}
+              className={`rounded-full border px-4 py-2 text-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${active ? "border-accent bg-accent text-accent-foreground" : "border-rule bg-transparent text-foreground hover:border-accent"}`}
+            >
+              {category.title[language]} <span className="ml-1 opacity-70">({count})</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="sr-only" aria-live="polite">
+        {visibleProjects.length} {countLabel}
+      </p>
+
+      <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:gap-x-8 xl:gap-y-16">
+        {visibleProjects.map((project, index) => {
+          const category = categories.find((item) => item.id === getProjectCategory(project.id));
+          return (
+            <li key={project.id} className={`min-w-0 animate-in fade-in duration-300 ${index % 4 === 1 ? "sm:mt-12" : ""}`}>
+              <a href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.title} project`} className="group flex h-auto w-full flex-col items-stretch gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden bg-card">
                   {project.id === "stillness-wellness-spaces" ? (
                     <img src="https://uce3574d77083caa64e47b4d0bbd.previews.dropboxusercontent.com/p/thumb/ADSOka9f8eq4nhKoixYJWFfcHA43aAqRDZNv7t1DzuslPSVsVOEn_XdvEnNJ5L3ucSUhXnvzNeEHrbmPdMe9yCnSuB87vKq6Jr5fKxrXXsMP9tPelaurS4bR8fwz60p6d96WvkyyUrNIp2CsxVntjCzcvsk1Dy-KCXJ_CTflIaMUUN-JGKqylbGlGojKKeeXHhsO0nji8yJykaEAIKJfE3tde5cWo_KbBJ924Yb1LhSle4RVV__BAkQLxpT6okW1gDA42A3I32PW_dv5uihmrZ78d6iqjmG5NqPVyQa7stqIIQ/p.jpeg" alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -716,12 +766,24 @@ export function SelectedWork() {
                     <Plus className="size-5" aria-hidden="true" />
                   </span>
                 </span>
-                <span className="block border-b border-rule pb-3 font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
-                  {project.title}
+                <span className="block">
+                  <span className={`eyebrow mb-2 block ${isPersian ? "font-persian tracking-normal text-right" : ""}`}>
+                    {category?.title[language]}
+                  </span>
+                  <span className="block border-b border-rule pb-3 font-display text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-3xl">
+                    {project.title}
+                  </span>
                 </span>
-          </a>
-        </li>
-      ))}
-    </ol>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      {visibleProjects.length === 0 && (
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          {isPersian ? "پروژه‌ای در این دسته‌بندی نیست." : "No projects in this category yet."}
+        </p>
+      )}
+    </div>
   );
 }
