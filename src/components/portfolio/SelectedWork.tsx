@@ -886,9 +886,6 @@ export function SelectedWork() {
                 <span id="latest-post-title" className="mt-6 block font-display text-3xl leading-tight md:text-5xl">
                   {latestPost.title}
                 </span>
-                <span className="mt-4 block max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  {latestPost.summary}
-                </span>
               </span>
               <span className="inline-flex items-center gap-2 border-b border-foreground pb-2 text-sm font-medium">
                 Explore the latest project <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -950,10 +947,7 @@ export function SelectedWork() {
                     variant="ghost"
                     aria-label={`View ${project.title} project`}                    className="portfolio-cover-trigger group relative flex h-auto w-full flex-col items-stretch justify-between gap-4 whitespace-normal rounded-none bg-transparent p-0 text-left font-normal hover:bg-transparent"
                   >
-                    <span className="eyebrow flex items-center justify-between gap-3">
-                      <span>{project.coverLabel}</span>
-                      <Plus className="shrink-0 text-foreground" aria-hidden="true" />
-                    </span>
+                    <span className="sr-only">Open project: {project.title}</span>
                     <span
                       className="portfolio-art-frame"
                       data-project={project.id}
@@ -1117,34 +1111,6 @@ export function SelectedWork() {
                     </span>
                   </Button>
                 </DialogTrigger>
-                <div className="mt-5 flex flex-1 flex-col">
-                  <p className="eyebrow">{project.category}</p>
-                  <p className="mt-2 text-sm text-accent">{project.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {project.summary}
-                  </p>
-                  {project.id === "junoon-podcast" && (
-                    <div className="mt-5 border-t border-rule pt-5">
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <section>
-                          <p className="eyebrow">01 / Video editing</p>
-                          <p className="mt-2 text-sm font-medium">Brian Yassipour case</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                            Full episode edit, carried through to final export.
-                          </p>
-                        </section>
-                        <section>
-                          <p className="eyebrow">02 / Visual exploration</p>
-                          <p className="mt-2 text-sm font-medium">Documentary crime-podcast visuals</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                            Personal cover and social visual explorations — separate from Junoon's original identity.
-                          </p>
-                        </section>
-                      </div>
-                    </div>
-                  )}
-                  {project.id === "nikmehr" && <PageLinks />}
-                </div>
               </article>
               <DialogContent className={`z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${project.id === "jewel-edit" ? "max-w-[min(96vw,900px)]" : "max-w-3xl"} gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10`}>
                 <p className="eyebrow pr-8">
