@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { profile } from "@/data/portfolio";
 import {
   About,
   Capabilities,
@@ -44,10 +45,7 @@ export const Route = createFileRoute("/")({
               url: "https://setareh-portfolio.vercel.app/",
               jobTitle: "AI Creative Lead",
               description,
-              sameAs: [
-                "https://linkedin.com/in/setareh-rahimi-968a0a274",
-                "https://jobvision.ir/cv/setareh-rahimi-174320",
-              ],
+              sameAs: [profile.linkedin, profile.cv],
               knowsAbout: [
                 "AI-driven creative development",
                 "Creative direction",
