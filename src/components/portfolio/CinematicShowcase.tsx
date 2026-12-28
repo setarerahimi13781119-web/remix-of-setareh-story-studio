@@ -66,8 +66,30 @@ function EmblemArtwork({ kind, tone, accent }: { kind: EmblemKind; tone: string;
         <feColorMatrix values="0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .28 0" />
         <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
       </filter>
+      <linearGradient id="emblem-specular" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff" stopOpacity=".88" />
+        <stop offset=".18" stopColor="#fff" stopOpacity=".08" />
+        <stop offset=".48" stopColor={accent} stopOpacity=".12" />
+        <stop offset=".72" stopColor="#fff" stopOpacity=".02" />
+        <stop offset="1" stopColor="#fff" stopOpacity=".58" />
+      </linearGradient>
+      <radialGradient id="emblem-reflection" cx=".2" cy=".12" r=".78">
+        <stop offset="0" stopColor="#fff" stopOpacity=".76" />
+        <stop offset=".24" stopColor="#fff" stopOpacity=".18" />
+        <stop offset="1" stopColor="#fff" stopOpacity="0" />
+      </radialGradient>
       <filter id="emblem-glow" x="-100%" y="-100%" width="300%" height="300%">
         <feGaussianBlur stdDeviation="13" />
+      </filter>
+      <filter id="emblem-sculpt" x="-45%" y="-45%" width="190%" height="210%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="softShadow" />
+        <feOffset in="softShadow" dx="2" dy="15" result="offsetShadow" />
+        <feColorMatrix in="offsetShadow" type="matrix" values="0 0 0 0 .04 0 0 0 0 .12 0 0 0 0 .09 0 0 0 .32 0" result="deepShadow" />
+        <feSpecularLighting in="SourceAlpha" surfaceScale="7" specularConstant=".72" specularExponent="24" lightingColor="#fff" result="specular">
+          <fePointLight x="-180" y="-220" z="260" />
+        </feSpecularLighting>
+        <feComposite in="specular" in2="SourceAlpha" operator="in" result="specularClip" />
+        <feMerge><feMergeNode in="deepShadow" /><feMergeNode in="SourceGraphic" /><feMergeNode in="specularClip" /></feMerge>
       </filter>
     </defs>
   );
@@ -181,11 +203,16 @@ function EmblemArtwork({ kind, tone, accent }: { kind: EmblemKind; tone: string;
   return (
     <svg className="living-emblem__svg" viewBox="0 0 500 500" role="img" aria-label={kind.replace("-", " ")}>
       {common}
-      <ellipse cx="250" cy="432" rx="124" ry="18" fill={p.deep} opacity=".22" filter="url(#emblem-glow)" />
-      {art}
-      <path d="M105 112c-8 14-13 30-14 47M388 325c8-13 13-29 14-46" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".7" />
-      <circle cx="390" cy="105" r="6" fill="#fff" />
-      <circle cx="110" cy="365" r="4" fill={accent} />
+      <ellipse cx="250" cy="432" rx="138" ry="20" fill={p.deep} opacity=".25" filter="url(#emblem-glow)" />
+      <g filter="url(#emblem-sculpt)">
+        {art}
+      </g>
+      <path d="M105 112c-8 14-13 30-14 47M388 325c8-13 13-29 14-46" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".62" />
+      <path d="M110 105c70-56 162-65 246-4 44 32 68 87 70 145" fill="none" stroke="url(#emblem-specular)" strokeWidth="18" strokeLinecap="round" opacity=".54" />
+      <path d="M128 350c54 56 136 80 216 50" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".24" />
+      <ellipse cx="202" cy="130" rx="76" ry="28" transform="rotate(-32 202 130)" fill="url(#emblem-reflection)" opacity=".34" />
+      <circle cx="390" cy="105" r="5" fill="#fff" opacity=".8" />
+      <circle cx="110" cy="365" r="3.5" fill={accent} opacity=".9" />
     </svg>
   );
 }
@@ -236,8 +263,10 @@ export function CinematicShowcase() {
         .living-emblem{position:relative;display:block;width:min(72vw,470px);aspect-ratio:1;transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.2,.8,.2,1),filter 700ms;filter:drop-shadow(0 28px 30px color-mix(in srgb,var(--living-accent) 22%,transparent));animation:living-arrive 900ms cubic-bezier(.18,.75,.2,1) both;outline:none}
         .living-emblem::before{content:"";position:absolute;inset:13% 17% 5%;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--living-accent) 28%,transparent),transparent 68%);filter:blur(26px);transform:translateZ(-50px);pointer-events:none}
         .living-emblem:hover{filter:drop-shadow(0 38px 42px color-mix(in srgb,var(--living-accent) 34%,transparent))}
-        .living-emblem__svg{display:block;width:100%;height:100%;overflow:visible;transform:translateZ(30px);animation:living-bob 5.8s ease-in-out infinite}
+        .living-emblem__svg{display:block;width:100%;height:100%;overflow:visible;transform:translateZ(30px);animation:living-bob 5.8s ease-in-out infinite;filter:saturate(1.12) contrast(1.06)}
         .living-emblem__svg path,.living-emblem__svg ellipse,.living-emblem__svg circle,.living-emblem__svg rect{vector-effect:non-scaling-stroke}
+        .living-emblem__svg path[fill^="url"],.living-emblem__svg ellipse[fill^="url"],.living-emblem__svg circle[fill^="url"],.living-emblem__svg rect[fill^="url"]{paint-order:stroke fill}
+        .living-emblem:after{content:"";position:absolute;inset:12% 18% 18%;border-radius:48%;background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.2) 42%,rgba(255,255,255,.04) 48%,transparent 62%);filter:blur(8px);mix-blend-mode:screen;opacity:.72;transform:translateX(-22%) rotate(-12deg);animation:living-glint 6.5s ease-in-out infinite;pointer-events:none}
         .living-showcase__project{margin:0 auto;max-width:760px;padding:0 1rem}
         .living-showcase__world{margin:0 0 .65rem;color:var(--living-accent);font:700 .65rem/1.2 var(--font-mono);letter-spacing:.2em}
         .living-showcase__title{margin:0;color:var(--living-ink);font:500 clamp(1.7rem,4vw,3.2rem)/1.08 var(--font-display);letter-spacing:-.045em}
@@ -255,6 +284,7 @@ export function CinematicShowcase() {
         .living-showcase__hint{margin:.8rem 0 0;color:var(--muted-foreground);font-size:.7rem}
         @keyframes living-bob{0%,100%{transform:translate3d(0,0,30px) rotate(-1deg)}50%{transform:translate3d(0,-13px,30px) rotate(1.2deg)}}
         @keyframes living-halo{from{transform:scale(.88);opacity:.5}to{transform:scale(1.08);opacity:.9}}
+        @keyframes living-glint{0%,18%{transform:translateX(-34%) rotate(-12deg);opacity:0}34%{opacity:.72}58%{transform:translateX(32%) rotate(-12deg);opacity:.38}78%,100%{transform:translateX(42%) rotate(-12deg);opacity:0}}
         @keyframes living-arrive{from{opacity:0;transform:perspective(1000px) translate3d(0,30px,-80px) rotateX(-9deg) scale(.86);filter:blur(8px)}to{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}}
         @media(hover:hover) and (pointer:fine){.living-showcase__stage:hover .living-emblem{transition-duration:180ms}.living-showcase__stage:hover .living-emblem__svg{animation-duration:3.8s}}
         @media(max-width:640px){.living-showcase__stage{min-height:clamp(300px,88vw,430px)}.living-emblem{width:min(86vw,390px)}.living-showcase__note{font-size:.82rem}.living-showcase__controls{margin-top:1.1rem}}
