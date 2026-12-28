@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "pretypecheck": "vite build",
     "typecheck": "tsc --noEmit"
   },
   "overrides": {
