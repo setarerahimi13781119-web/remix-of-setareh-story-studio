@@ -36,10 +36,12 @@
 :root {
   --radius: 1rem;
   --portfolio-cream: #f4f1ea;
-  --portfolio-dark-olive: #243e24;
-  --portfolio-sage: #9eb67a;
-  --portfolio-magenta: #c12864;
-  --portfolio-soft-pink: #f5e6ed;
+  --portfolio-dark-olive: #174b35;
+  --portfolio-sage: #79cf9c;
+  --portfolio-magenta: #e85f9a;
+  --portfolio-soft-pink: #f9dce9;
+  --portfolio-lilac: #aa8be8;
+  --portfolio-fresh-green: #55b978;
   --page-gutter: clamp(1.25rem, 5vw, 5.5rem);
   --content-width: 1440px;
   --background: var(--portfolio-cream);
@@ -187,11 +189,11 @@
     height: 3px;
     background: linear-gradient(
       90deg,
-      #65c64a 0 24%,
-      #c9ef62 24% 43%,
-      #f18db8 43% 66%,
-      #f47768 66% 82%,
-      #66c7d0 82% 100%
+      #239b67 0 18%,
+      #8bd66b 18% 36%,
+      #f07eaa 36% 58%,
+      #b18ce9 58% 80%,
+      #6bcf9b 80% 100%
     );
     pointer-events: none;
   }
@@ -278,7 +280,7 @@
     position: absolute;
     z-index: -1;
     inset: 8% 2%;
-    background: radial-gradient(ellipse at 52% 48%, rgb(158 182 122 / 13%), transparent 66%);
+    background: radial-gradient(ellipse at 52% 48%, rgb(121 207 156 / 24%), transparent 66%), radial-gradient(ellipse at 72% 24%, rgb(170 139 232 / 18%), transparent 55%);
     filter: blur(24px);
   }
   .pm-hero-art::after {
