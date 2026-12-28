@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { about, capabilities, experience, profile } from "@/data/portfolio";
-import { SelectedWork } from "./SelectedWork";
+import { CinematicShowcase } from "./CinematicShowcase";
 import { Reveal, SectionHead } from "./shared";
 
 export function Work() {
   return (
     <section aria-labelledby="work" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
       <SectionHead index="01" title="Selected Work" id="work" />
-      <SelectedWork />
+      <CinematicShowcase />
     </section>
   );
 }
