@@ -95,9 +95,11 @@ function Index() {
         const mix = scaled - index;
         const currentStop = stops[index] ?? [244, 241, 234];
         const nextStop = stops[index + 1] ?? currentStop;
-        const color = currentStop.map((value, channel) =>
-          Math.round(value + (nextStop[channel] - value) * mix)
-        );
+        const color = [0, 1, 2].map((channel) => {
+          const start = currentStop[channel] ?? 0;
+          const end = nextStop[channel] ?? start;
+          return Math.round(start + (end - start) * mix);
+        });
         root.style.setProperty("--scroll-background", `rgb(${color.join(" ")})`);
       });
     };
