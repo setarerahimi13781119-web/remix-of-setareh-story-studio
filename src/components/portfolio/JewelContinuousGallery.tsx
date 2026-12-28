@@ -116,39 +116,39 @@ export default function JewelContinuousGallery({
 
   const safeActiveIndex = Math.min(Math.max(activeIndex, 0), slides.length - 1);
   const activeSlide = slides[safeActiveIndex];
-  const activeChapter = activeSlide.chapter?.trim() || 'Editorial sequence';
+  const activeChapter = activeSlide?.chapter?.trim() || 'Editorial sequence';
   const progress = ((safeActiveIndex + 1) / slides.length) * 100;
 
   return (
     <section
-      className={styles.gallery}
+      className={styles["gallery"]}
       data-chapter={activeChapter.toLowerCase()}
       aria-label={`${label} image gallery`}
     >
-      <div className={styles.topline}>
-        <span className={styles.chapter}>
+      <div className={styles["topline"]}>
+        <span className={styles["chapter"]}>
           {activeChapter}
         </span>
-        <span className={styles.mode}>Continuous spread</span>
+        <span className={styles["mode"]}>Continuous spread</span>
       </div>
 
-      <p className={styles.hint}>
+      <p className={styles["hint"]}>
         {slides.length} فریم · برای دیدن ادامه، افقی بکشید یا از فلش‌ها استفاده کنید
       </p>
 
       <div
         ref={viewportRef}
-        className={styles.viewport}
+        className={styles["viewport"]}
         role="region"
         aria-label={`${label}, ${slides.length} frames. Swipe horizontally to explore.`}
         aria-roledescription="carousel"
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >
-        <ol className={styles.track}>
+        <ol className={styles["track"]}>
           {slides.map((slide, index) => (
             <li
-              className={styles.frame}
+              className={styles["frame"]}
               key={`${slide.src}-${index}`}
               ref={(node) => {
                 slideRefs.current[index] = node;
@@ -156,7 +156,7 @@ export default function JewelContinuousGallery({
               aria-label={`Frame ${index + 1} of ${slides.length}`}
             >
               <img
-                className={styles.image}
+                className={styles["image"]}
                 src={slide.src}
                 alt={slide.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
@@ -168,9 +168,9 @@ export default function JewelContinuousGallery({
         </ol>
       </div>
 
-      <div className={styles.controls}>
+      <div className={styles["controls"]}>
         <button
-          className={styles.arrow}
+          className={styles["arrow"]}
           type="button"
           aria-label="Previous frame"
           onClick={() => goToSlide(Math.max(0, activeIndex - 1))}
@@ -179,13 +179,13 @@ export default function JewelContinuousGallery({
           <span aria-hidden="true">←</span>
         </button>
 
-        <span className={styles.counter} aria-live="polite" aria-atomic="true">
+        <span className={styles["counter"]} aria-live="polite" aria-atomic="true">
           {pad(activeIndex + 1)} <span aria-hidden="true">/</span>{' '}
           {pad(slides.length)}
         </span>
 
         <button
-          className={styles.arrow}
+          className={styles["arrow"]}
           type="button"
           aria-label="Next frame"
           onClick={() =>
@@ -196,22 +196,22 @@ export default function JewelContinuousGallery({
           <span aria-hidden="true">→</span>
         </button>
 
-        <div className={styles.progressTrack} aria-hidden="true">
+        <div className={styles["progressTrack"]} aria-hidden="true">
           <span
-            className={styles.progressFill}
+            className={styles["progressFill"]}
             style={{ width: `${progress}%` }}
           />
         </div>
       </div>
 
       <div
-        className={styles.thumbnails}
+        className={styles["thumbnails"]}
         role="group"
         aria-label="پیش‌نمایش همهٔ اسلایدها"
       >
         {slides.map((slide, index) => (
           <button
-            className={styles.thumbnail}
+            className={styles["thumbnail"]}
             key={`thumbnail-${slide.src}-${index}`}
             type="button"
             aria-label={`رفتن به اسلاید ${index + 1}`}
