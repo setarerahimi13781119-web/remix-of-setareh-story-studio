@@ -93,9 +93,13 @@ function Index() {
         const scaled = progress * (stops.length - 1);
         const index = Math.min(stops.length - 2, Math.floor(scaled));
         const mix = scaled - index;
-        const color = stops[index].map((value, channel) =>
-          Math.round(value + (stops[index + 1][channel] - value) * mix)
-        );
+        const currentStop = stops[index] ?? [244, 241, 234];
+        const nextStop = stops[index + 1] ?? currentStop;
+        const color = [0, 1, 2].map((channel) => {
+          const start = currentStop[channel] ?? 0;
+          const end = nextStop[channel] ?? start;
+          return Math.round(start + (end - start) * mix);
+        });
         root.style.setProperty("--scroll-background", `rgb(${color.join(" ")})`);
       });
     };
@@ -113,12 +117,14 @@ function Index() {
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     const observeRevealTargets = (scope: ParentNode) => {
-      scope.querySelectorAll(".portfolio-category-section, .portfolio-work-item").forEach((element) => {
-        if (!revealTargets.has(element)) {
-          revealTargets.add(element);
-          revealObserver.observe(element);
-        }
-      });
+      scope
+        .querySelectorAll(".portfolio-category-section, .portfolio-work-item")
+        .forEach((element) => {
+          if (!revealTargets.has(element)) {
+            revealTargets.add(element);
+            revealObserver.observe(element);
+          }
+        });
     };
     root.classList.add("has-scroll-observer");
     observeRevealTargets(document);

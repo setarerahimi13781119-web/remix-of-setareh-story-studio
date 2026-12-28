@@ -10,10 +10,26 @@ export function BrandMark() {
   return (
     <a href="#top" className="pm-brand" aria-label="Setareh Rahimi — Back to top">
       <svg className="pm-brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-        <path d="M18.7 8.2C15.4 5.8 8.2 6.4 7.1 11.2C5.9 16.4 13.1 17.4 18.2 20.1C23.4 22.9 23.3 30.1 17.5 33.2C12.7 35.8 6.9 33.8 5.2 30.9" stroke="#243E24" strokeWidth="5" strokeLinecap="round" />
-        <path d="M23.5 34V8.5H29.3C35.5 8.5 37.1 17.1 31.4 19.8L23.5 23.5" stroke="#9EB67A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M18.7 8.2C15.4 5.8 8.2 6.4 7.1 11.2C5.9 16.4 13.1 17.4 18.2 20.1C23.4 22.9 23.3 30.1 17.5 33.2C12.7 35.8 6.9 33.8 5.2 30.9"
+          stroke="#243E24"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M23.5 34V8.5H29.3C35.5 8.5 37.1 17.1 31.4 19.8L23.5 23.5"
+          stroke="#9EB67A"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
         <path d="M27.2 22.1L36.5 34" stroke="#9EB67A" strokeWidth="4" strokeLinecap="round" />
-        <path d="M5 7.5C8.1 4.4 11.2 3.2 14.7 3.5" stroke="#C12864" strokeWidth="2" strokeLinecap="round" />
+        <path
+          d="M5 7.5C8.1 4.4 11.2 3.2 14.7 3.5"
+          stroke="#C12864"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
         <circle cx="36.5" cy="6.5" r="2.5" fill="#C12864" />
       </svg>
       <span>Setareh Rahimi</span>
@@ -31,7 +47,9 @@ export function Header() {
           <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="pm-nav-link">{item.label}</a>
+                <a href={item.href} className="pm-nav-link">
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>

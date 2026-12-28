@@ -17,8 +17,7 @@
 export const profile = {
   name: "Setareh Rahimi",
   headline: "AI Creative Lead",
-  intro:
-    "AI-Driven Creative Development",
+  intro: "AI-Driven Creative Development",
   email: "setarerahimi1119@gmail.com",
   linkedin: "https://linkedin.com/in/setare-rahimi-968a0a274",
   cv: "https://jobvision.ir/cv/setare-rahimi-174320",
@@ -121,10 +120,7 @@ export const projects: PortfolioProject[] = [
       "A vertical short-form advertisement created for a Parla fragrance, presented as a finished video piece.",
     context:
       "A perfume advertising video for Parla, prepared in a vertical 9:16 format for social media placement.",
-    scope: [
-      "Short-form fragrance advertising video",
-      "Vertical 9:16 video presentation",
-    ],
+    scope: ["Short-form fragrance advertising video", "Vertical 9:16 video presentation"],
     status: "exploration",
     note: "Presented as a video-content project. Production, scripting and art-direction responsibilities are not claimed.",
   },
@@ -147,8 +143,7 @@ export const projects: PortfolioProject[] = [
       "Material definition, color palette and final visual documentation",
     ],
     status: "exploration",
-    note:
-      "An independently designed original character. All character design and visual development were completed by Setareh Rahimi.",
+    note: "An independently designed original character. All character design and visual development were completed by Setareh Rahimi.",
   },
   {
     id: "setare-fashion-house-film",
@@ -160,10 +155,7 @@ export const projects: PortfolioProject[] = [
       "A self-directed fashion film created around an autumn collection concept for Setare Fashion House.",
     context:
       "An independent fashion video project developed as a personal creative work, separate from the Khaneh Mod Setareh and Khaneh Shalvar projects.",
-    scope: [
-      "Autumn collection fashion-film concept",
-      "Video creation and visual presentation",
-    ],
+    scope: ["Autumn collection fashion-film concept", "Video creation and visual presentation"],
     status: "exploration",
     note: "A self-directed personal project.",
   },
@@ -227,8 +219,10 @@ export const projects: PortfolioProject[] = [
     coverLabel: "Independent graphic archive",
     category: "Graphic Design · Visual Exploration",
     role: "Independent visual exploration",
-    summary: "A collection of independent graphic experiments, compositions and poster-led visual studies.",
-    context: "Random Pieces brings together exploratory graphic work as a flexible visual archive, focused on composition, color, typography and form.",
+    summary:
+      "A collection of independent graphic experiments, compositions and poster-led visual studies.",
+    context:
+      "Random Pieces brings together exploratory graphic work as a flexible visual archive, focused on composition, color, typography and form.",
     scope: [
       "Graphic compositions and poster explorations",
       "Typography, color and layout studies",
@@ -316,8 +310,10 @@ export const projects: PortfolioProject[] = [
     coverLabel: "Fashion campaign · The Emerald Hour",
     category: "Fashion Campaign · AI-assisted Visual Development",
     role: "AI-assisted art direction & campaign visual development",
-    summary: "A self-directed fashion campaign concept shaped through cinematic model imagery, motion pieces and a storyboard-led visual narrative.",
-    context: "The Emerald Hour explores an emerald-toned fashion world through two campaign videos and a supporting storyboard and creative notes document.",
+    summary:
+      "A self-directed fashion campaign concept shaped through cinematic model imagery, motion pieces and a storyboard-led visual narrative.",
+    context:
+      "The Emerald Hour explores an emerald-toned fashion world through two campaign videos and a supporting storyboard and creative notes document.",
     scope: [
       "Campaign concept and visual direction",
       "AI-assisted model and fashion imagery",
@@ -359,7 +355,6 @@ export const experience = [
     description:
       "Followed up on orders and day-to-day operational tasks, communicated with audiences, and supported the continuity of the publishing workflow.",
   },
-
 ];
 
 export const about = {

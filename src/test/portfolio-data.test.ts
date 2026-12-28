@@ -37,19 +37,21 @@ describe("Portfolio project integrity", () => {
     expect(
       projects.filter((project) => project.status === "verified-role").map((p) => p.id),
     ).toEqual(["nikmehr"]);
-    expect(projects.filter((project) => project.status === "exploration").map((p) => p.id)).toEqual([
-      "parla-perfume-ad",
-      "sayeh-character-design",
-      "setare-fashion-house-film",
-      "khaneh-shalvar",
-      "khaneh-mod-setareh",
-      "moodbean",
-      "random-pieces",
-      "turquoise-jewelry-set",
-      "turkish-coffee-packaging",
-      "stillness-wellness-spaces",
-      "astree-emerald-hour",
-    ]);
+    expect(projects.filter((project) => project.status === "exploration").map((p) => p.id)).toEqual(
+      [
+        "parla-perfume-ad",
+        "sayeh-character-design",
+        "setare-fashion-house-film",
+        "khaneh-shalvar",
+        "khaneh-mod-setareh",
+        "moodbean",
+        "random-pieces",
+        "turquoise-jewelry-set",
+        "turkish-coffee-packaging",
+        "stillness-wellness-spaces",
+        "astree-emerald-hour",
+      ],
+    );
     expect(projects.every((project) => project.status !== "team-collaboration")).toBe(true);
   });
 
@@ -64,8 +66,6 @@ describe("Portfolio project integrity", () => {
       expect(project.note.trim()).not.toBe("");
     }
   });
-
-
 });
 
 describe("Verified Nikmehr work", () => {
