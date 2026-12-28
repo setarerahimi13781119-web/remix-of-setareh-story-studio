@@ -30,31 +30,28 @@ describe("Responsive navigation", () => {
 });
 
 describe("Selected work interactions", () => {
-  it("renders all restored project cards", () => {
+  it("renders the current expandable project categories", () => {
     render(<SelectedWork />);
 
     for (const title of [
-      "Parla — Perfume Campaign",
-      "SAYEH — Character Design",
-      "Setare Fashion House — Autumn Collection Film",
-      "Khaneh Shalvar",
-      "Khaneh Mod Setareh",
-      "Junoon Podcast",
-      "Coffee Assets",
-      "Random Pieces",
-      "Turquoise Jewelry Set",
-      "Turkish Coffee Packaging Concept",
-      "Nikmehr",
-      "Touch Ups",
-      "STILLNESS — Wellness Space Concepts",
+      "Campaign & Motion",
+      "Fashion & Brand Worlds",
+      "Character & Visual Exploration",
+      "Products & Image-making",
+      "Spaces & Environments",
     ]) {
-      expect(screen.getByRole("button", { name: `View ${title} project` })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: new RegExp(title) })).toBeInTheDocument();
     }
+
+    expect(
+      screen.getByRole("button", { name: "Open latest project: ASTRÉE — The Emerald Hour" }),
+    ).toBeInTheDocument();
   });
 
-  it("opens a labelled project dialog and closes it with Escape", async () => {
+  it("opens a labelled project dialog from its expanded category and closes it with Escape", async () => {
     render(<SelectedWork />);
 
+    fireEvent.click(screen.getByRole("button", { name: /Campaign & Motion/ }));
     fireEvent.click(screen.getByRole("button", { name: "View Nikmehr project" }));
 
     const dialog = await screen.findByRole("dialog", { name: "Nikmehr" });
