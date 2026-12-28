@@ -976,7 +976,7 @@ export function SelectedWork() {
                       </span>
                     ) : project.id === "chocolate-making" ? (
                       <img
-                        src={chocolateImages[0].src}
+                        src={chocolateImages[0]?.src ?? ""}
                         alt=""
                         aria-hidden="true"
                         loading="lazy"
