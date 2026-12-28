@@ -259,9 +259,10 @@ export function CinematicShowcase() {
         onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; setPaused(true); }}
         onTouchEnd={(event) => {
           if (touchStart.current === null) return;
-          const delta = event.changedTouches[0]?.clientX - touchStart.current;
+          const endX = event.changedTouches[0]?.clientX;
+          const startX = touchStart.current;
           touchStart.current = null;
-          if (typeof delta === "number" && Math.abs(delta) > 48) move(delta < 0 ? 1 : -1);
+          if (typeof endX === "number" && Math.abs(endX - startX) > 48) move(endX < startX ? 1 : -1);
         }}
       >
         <div className="living-showcase__halo" aria-hidden="true" />
