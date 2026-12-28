@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { projects } from "@/data/portfolio";
 
@@ -194,7 +195,7 @@ export function CinematicShowcase() {
     setActive((index) => (index + direction + slides.length) % slides.length);
   };
 
-  const tilt = (event: React.PointerEvent<HTMLDivElement>) => {
+  const tilt = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -211,7 +212,7 @@ export function CinematicShowcase() {
   if (!current || !world) return null;
 
   return (
-    <section className="living-showcase" aria-label="Explore selected creative projects">
+    <section className="living-showcase" aria-label="Explore selected creative projects" style={{ "--living-accent": world.accent } as CSSProperties}>
       <style>{`
         .living-showcase{--living-ink:#174b35;position:relative;isolation:isolate;margin-block:clamp(2rem,6vw,5.5rem);padding:clamp(1rem,3vw,2rem) 0 1.5rem;color:var(--living-ink);text-align:center;overflow:hidden}
         .living-showcase::before{content:"";position:absolute;z-index:-1;inset:4% 12% 8%;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--living-accent) 22%,transparent),transparent 58%),radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--living-accent) 12%,transparent),transparent 54%);filter:blur(18px);pointer-events:none}
@@ -248,7 +249,7 @@ export function CinematicShowcase() {
       <p className="living-showcase__eyebrow">A living index of selected work · {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</p>
       <div
         className="living-showcase__stage"
-        style={{ "--living-accent": world.accent } as React.CSSProperties}
+        style={{ "--living-accent": world.accent } as CSSProperties}
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={(event) => { setHovered(false); resetTilt(event); }}
         onPointerMove={tilt}
