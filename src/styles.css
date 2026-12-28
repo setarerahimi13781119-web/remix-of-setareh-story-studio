@@ -4977,3 +4977,132 @@
     .cinema-showcase__actions button, .cinema-showcase__progress button span { transition: none; }
   }
 }
+
+
+/* Cinematic showcase refinement — fluid transitions and a tactile 3D stage */
+@layer components {
+  .cinema-showcase {
+    perspective: 1800px;
+    perspective-origin: 50% 42%;
+  }
+  .cinema-window {
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    will-change: transform, box-shadow;
+    transition:
+      transform 900ms cubic-bezier(.2,.72,.18,1),
+      box-shadow 900ms cubic-bezier(.2,.72,.18,1),
+      border-color 500ms ease;
+    box-shadow:
+      0 2px 0 rgb(255 255 255 / 88%),
+      0 10px 24px rgb(25 38 29 / 12%),
+      0 30px 60px rgb(25 38 29 / 16%),
+      0 58px 100px rgb(25 38 29 / 10%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cinema-window:hover {
+      transform: rotateX(1.15deg) rotateY(-1.25deg) translateY(-5px);
+      box-shadow:
+        0 3px 0 rgb(255 255 255 / 88%),
+        0 18px 34px rgb(25 38 29 / 15%),
+        0 42px 84px rgb(25 38 29 / 19%),
+        0 70px 115px rgb(25 38 29 / 12%);
+    }
+  }
+  .cinema-window::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      linear-gradient(132deg, rgb(255 255 255 / 20%), transparent 22% 72%, rgb(10 24 18 / 15%)),
+      linear-gradient(180deg, rgb(255 255 255 / 9%), transparent 20%);
+    mix-blend-mode: screen;
+  }
+  .cinema-window__image {
+    transform: translateZ(0);
+    transform-style: preserve-3d;
+  }
+  .cinema-window__image img,
+  .cinema-window__image video {
+    backface-visibility: hidden;
+    transform-origin: 52% 48%;
+    will-change: transform, opacity, filter;
+    filter: saturate(1.035) contrast(1.025);
+    animation: cinema-media-arrive 1250ms cubic-bezier(.18,.72,.18,1) both,
+      cinema-media-drift 12s ease-in-out 1.25s infinite alternate;
+  }
+  .cinema-window__copy {
+    transform: translate3d(0, 0, 54px);
+    transform-style: preserve-3d;
+    transition: transform 850ms cubic-bezier(.2,.72,.18,1);
+  }
+  .cinema-window__frame-line {
+    transform: translateZ(24px);
+    box-shadow: inset 0 0 24px rgb(255 255 255 / 3%), 0 0 24px rgb(255 255 255 / 4%);
+  }
+  .cinema-window::before {
+    transform: translateZ(32px);
+    box-shadow: inset 0 0 18px rgb(255 255 255 / 5%);
+  }
+  .cinema-window__ambient {
+    transform: translateZ(12px);
+    animation: cinema-ambient-float 9s ease-in-out infinite alternate;
+  }
+  .cinema-showcase__progress button span {
+    transform-origin: left center;
+    transition: background 420ms ease, height 420ms ease, transform 420ms ease;
+  }
+  .cinema-showcase__actions button {
+    transition:
+      color 320ms ease,
+      background 320ms ease,
+      transform 420ms cubic-bezier(.2,.8,.2,1),
+      box-shadow 420ms ease;
+  }
+  .cinema-showcase__actions button:hover {
+    transform: translateY(-3px) scale(1.045);
+    box-shadow: 0 8px 18px rgb(25 38 29 / 14%);
+  }
+  @keyframes cinema-media-arrive {
+    0% {
+      opacity: .25;
+      filter: blur(7px) saturate(.82);
+      transform: perspective(1500px) translate3d(4%, 0, -100px) rotateY(-5deg) scale(1.09);
+    }
+    55% { opacity: 1; filter: blur(0) saturate(1.02); }
+    100% {
+      opacity: 1;
+      filter: blur(0) saturate(1.035) contrast(1.025);
+      transform: perspective(1500px) translate3d(0, 0, 0) rotateY(0) scale(1.025);
+    }
+  }
+  @keyframes cinema-media-drift {
+    from { transform: scale(1.025) translate3d(0, 0, 0); }
+    to { transform: scale(1.075) translate3d(-.65%, -.35%, 0); }
+  }
+  @keyframes cinema-ambient-float {
+    from { transform: translate3d(0, 0, 12px) scale(.92); opacity: .34; }
+    to { transform: translate3d(-7%, 8%, 26px) scale(1.12); opacity: .56; }
+  }
+  @media (max-width: 640px) {
+    .cinema-window { transform: none; }
+    .cinema-window__copy { transform: translateZ(28px); }
+    .cinema-window__image img,
+    .cinema-window__image video {
+      animation: cinema-media-arrive 1000ms cubic-bezier(.18,.72,.18,1) both;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cinema-window,
+    .cinema-window__image img,
+    .cinema-window__image video,
+    .cinema-window__ambient {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
