@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 const pageUrl = "https://setareh-portfolio.vercel.app/coffee-rituals";
-const cover = "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1";
+const cover =
+  "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1";
 const description =
   "A visual exploration of coffee rituals, from bean preparation and grinding to the final espresso extraction.";
 
@@ -16,7 +17,10 @@ export const Route = createFileRoute("/coffee-rituals")({
       { property: "og:description", content: description },
       { property: "og:url", content: pageUrl },
       { property: "og:image", content: cover },
-      { property: "og:image:alt", content: "Coffee Rituals visual — coffee preparation and espresso" },
+      {
+        property: "og:image:alt",
+        content: "Coffee Rituals visual — coffee preparation and espresso",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,7 +37,10 @@ function CoffeeRitualsPage() {
   return (
     <main className="grain min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-5 py-8 md:px-10 md:py-14">
-        <Link to="/" className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-foreground">
+        <Link
+          to="/"
+          className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+        >
           ← BACK TO PORTFOLIO
         </Link>
         <article className="mt-10">
@@ -67,7 +74,8 @@ function CoffeeRitualsPage() {
             <p className="eyebrow">01 / FROM BEAN TO ESPRESSO</p>
             <h2 className="mt-3 font-display text-3xl md:text-4xl">The espresso process</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              A short film following the process — from whole beans and grinding to the final extraction.
+              A short film following the process — from whole beans and grinding to the final
+              extraction.
             </p>
             <div className="mt-6 aspect-video w-full overflow-hidden bg-card">
               <video
@@ -88,15 +96,17 @@ function CoffeeRitualsPage() {
           <section className="mt-12 border-t border-rule pt-8">
             <p className="eyebrow">02 / STILL IMAGERY</p>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {["/assets/portfolio/coffee-2.webp", "/assets/portfolio/coffee-3.webp"].map((src, index) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={`Coffee visual asset ${index + 1}`}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full bg-card object-cover"
-                />
-              ))}
+              {["/assets/portfolio/coffee-2.webp", "/assets/portfolio/coffee-3.webp"].map(
+                (src, index) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`Coffee visual asset ${index + 1}`}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full bg-card object-cover"
+                  />
+                ),
+              )}
             </div>
           </section>
           <div className="mt-14 border-t border-rule pt-6">

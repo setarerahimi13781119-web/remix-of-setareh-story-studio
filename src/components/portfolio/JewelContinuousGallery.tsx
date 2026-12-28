@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
-import styles from './JewelContinuousGallery.module.css';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import styles from "./JewelContinuousGallery.module.css";
 
 export type JewelSlide = {
   src: string;
@@ -15,11 +15,11 @@ type JewelContinuousGalleryProps = {
   label?: string;
 };
 
-const pad = (value: number) => String(value).padStart(2, '0');
+const pad = (value: number) => String(value).padStart(2, "0");
 
 export default function JewelContinuousGallery({
   slides,
-  label = 'THE JEWEL EDIT',
+  label = "THE JEWEL EDIT",
 }: JewelContinuousGalleryProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<Array<HTMLLIElement | null>>([]);
@@ -39,9 +39,7 @@ export default function JewelContinuousGallery({
       slideRefs.current.forEach((slide, index) => {
         if (!slide) return;
 
-        const distance = Math.abs(
-          slide.getBoundingClientRect().left - viewportLeft
-        );
+        const distance = Math.abs(slide.getBoundingClientRect().left - viewportLeft);
 
         if (distance < nearestDistance) {
           nearestDistance = distance;
@@ -49,9 +47,7 @@ export default function JewelContinuousGallery({
         }
       });
 
-      setActiveIndex((current) =>
-        current === nearestIndex ? current : nearestIndex
-      );
+      setActiveIndex((current) => (current === nearestIndex ? current : nearestIndex));
     });
   }, []);
 
@@ -59,13 +55,13 @@ export default function JewelContinuousGallery({
     const viewport = viewportRef.current;
     if (!viewport) return;
 
-    viewport.addEventListener('scroll', updateActiveSlide, { passive: true });
-    window.addEventListener('resize', updateActiveSlide, { passive: true });
+    viewport.addEventListener("scroll", updateActiveSlide, { passive: true });
+    window.addEventListener("resize", updateActiveSlide, { passive: true });
     updateActiveSlide();
 
     return () => {
-      viewport.removeEventListener('scroll', updateActiveSlide);
-      window.removeEventListener('resize', updateActiveSlide);
+      viewport.removeEventListener("scroll", updateActiveSlide);
+      window.removeEventListener("resize", updateActiveSlide);
 
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
@@ -83,40 +79,38 @@ export default function JewelContinuousGallery({
       target.getBoundingClientRect().left -
       viewport.getBoundingClientRect().left;
 
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     viewport.scrollTo({
       left: Math.max(0, left),
-      behavior: reduceMotion ? 'auto' : 'smooth',
+      behavior: reduceMotion ? "auto" : "smooth",
     });
   }, []);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'ArrowRight') {
+      if (event.key === "ArrowRight") {
         event.preventDefault();
         goToSlide(Math.min(slides.length - 1, activeIndex + 1));
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         goToSlide(Math.max(0, activeIndex - 1));
-      } else if (event.key === 'Home') {
+      } else if (event.key === "Home") {
         event.preventDefault();
         goToSlide(0);
-      } else if (event.key === 'End') {
+      } else if (event.key === "End") {
         event.preventDefault();
         goToSlide(slides.length - 1);
       }
     },
-    [activeIndex, goToSlide, slides.length]
+    [activeIndex, goToSlide, slides.length],
   );
 
   if (slides.length === 0) return null;
 
   const safeActiveIndex = Math.min(Math.max(activeIndex, 0), slides.length - 1);
   const activeSlide = slides[safeActiveIndex];
-  const activeChapter = activeSlide?.chapter?.trim() || 'Editorial sequence';
+  const activeChapter = activeSlide?.chapter?.trim() || "Editorial sequence";
   const progress = ((safeActiveIndex + 1) / slides.length) * 100;
 
   return (
@@ -126,9 +120,7 @@ export default function JewelContinuousGallery({
       aria-label={`${label} image gallery`}
     >
       <div className={styles["topline"]}>
-        <span className={styles["chapter"]}>
-          {activeChapter}
-        </span>
+        <span className={styles["chapter"]}>{activeChapter}</span>
         <span className={styles["mode"]}>Continuous spread</span>
       </div>
 
@@ -159,7 +151,7 @@ export default function JewelContinuousGallery({
                 className={styles["image"]}
                 src={slide.src}
                 alt={slide.alt}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 draggable={false}
               />
@@ -180,49 +172,38 @@ export default function JewelContinuousGallery({
         </button>
 
         <span className={styles["counter"]} aria-live="polite" aria-atomic="true">
-          {pad(activeIndex + 1)} <span aria-hidden="true">/</span>{' '}
-          {pad(slides.length)}
+          {pad(activeIndex + 1)} <span aria-hidden="true">/</span> {pad(slides.length)}
         </span>
 
         <button
           className={styles["arrow"]}
           type="button"
           aria-label="Next frame"
-          onClick={() =>
-            goToSlide(Math.min(slides.length - 1, activeIndex + 1))
-          }
+          onClick={() => goToSlide(Math.min(slides.length - 1, activeIndex + 1))}
           disabled={activeIndex === slides.length - 1}
         >
           <span aria-hidden="true">→</span>
         </button>
 
         <div className={styles["progressTrack"]} aria-hidden="true">
-          <span
-            className={styles["progressFill"]}
-            style={{ width: `${progress}%` }}
-          />
+          <span className={styles["progressFill"]} style={{ width: `${progress}%` }} />
         </div>
       </div>
 
-      <div
-        className={styles["thumbnails"]}
-        role="group"
-        aria-label="پیش‌نمایش همهٔ اسلایدها"
-      >
+      <div className={styles["thumbnails"]} role="group" aria-label="پیش‌نمایش همهٔ اسلایدها">
         {slides.map((slide, index) => (
           <button
             className={styles["thumbnail"]}
             key={`thumbnail-${slide.src}-${index}`}
             type="button"
             aria-label={`رفتن به اسلاید ${index + 1}`}
-            aria-current={index === safeActiveIndex ? 'true' : undefined}
+            aria-current={index === safeActiveIndex ? "true" : undefined}
             onClick={() => goToSlide(index)}
           >
             <img src={slide.src} alt="" loading="lazy" />
           </button>
         ))}
       </div>
-
     </section>
   );
 }

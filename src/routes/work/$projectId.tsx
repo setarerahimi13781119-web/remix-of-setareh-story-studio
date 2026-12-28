@@ -112,13 +112,23 @@ function ProjectPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-5 py-10 md:px-10 md:py-16">
-        <a href="/#work" className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
+        <a
+          href="/#work"
+          className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+        >
           ← Back to selected work
         </a>
         <header className="mt-14 max-w-4xl">
-          <p className="eyebrow text-accent">{project.category} · {project.status === "verified-role" ? "Verified role" : "Independent exploration"}</p>
-          <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight md:text-7xl">{project.title}</h1>
-          <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">{project.summary}</p>
+          <p className="eyebrow text-accent">
+            {project.category} ·{" "}
+            {project.status === "verified-role" ? "Verified role" : "Independent exploration"}
+          </p>
+          <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight md:text-7xl">
+            {project.title}
+          </h1>
+          <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+            {project.summary}
+          </p>
         </header>
 
         {cover && (
@@ -134,7 +144,9 @@ function ProjectPage() {
           </div>
           <div>
             <p className="eyebrow">Project overview</p>
-            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{project.context}</p>
+            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+              {project.context}
+            </p>
           </div>
         </div>
 
@@ -143,17 +155,24 @@ function ProjectPage() {
           <ul className="space-y-3">
             {project.scope.map((item) => (
               <li key={item} className="flex gap-3 leading-relaxed">
-                <span aria-hidden="true" className="text-accent">—</span>
+                <span aria-hidden="true" className="text-accent">
+                  —
+                </span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">{project.note}</p>
+        <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">
+          {project.note}
+        </p>
 
         <div className="mt-14 border-t border-rule pt-8">
-          <a href={`/#project-${project.id}`} className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm transition-colors hover:bg-foreground hover:text-background">
+          <a
+            href={`/#project-${project.id}`}
+            className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
+          >
             Open full project preview <span aria-hidden="true">↗</span>
           </a>
         </div>

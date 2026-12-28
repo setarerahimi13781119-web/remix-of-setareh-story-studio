@@ -117,12 +117,14 @@ function Index() {
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     const observeRevealTargets = (scope: ParentNode) => {
-      scope.querySelectorAll(".portfolio-category-section, .portfolio-work-item").forEach((element) => {
-        if (!revealTargets.has(element)) {
-          revealTargets.add(element);
-          revealObserver.observe(element);
-        }
-      });
+      scope
+        .querySelectorAll(".portfolio-category-section, .portfolio-work-item")
+        .forEach((element) => {
+          if (!revealTargets.has(element)) {
+            revealTargets.add(element);
+            revealObserver.observe(element);
+          }
+        });
     };
     root.classList.add("has-scroll-observer");
     observeRevealTargets(document);
