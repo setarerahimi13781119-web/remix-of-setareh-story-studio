@@ -93,8 +93,10 @@ function Index() {
         const scaled = progress * (stops.length - 1);
         const index = Math.min(stops.length - 2, Math.floor(scaled));
         const mix = scaled - index;
-        const color = stops[index].map((value, channel) =>
-          Math.round(value + (stops[index + 1][channel] - value) * mix)
+        const currentStop = stops[index] ?? [244, 241, 234];
+        const nextStop = stops[index + 1] ?? currentStop;
+        const color = currentStop.map((value, channel) =>
+          Math.round(value + (nextStop[channel] - value) * mix)
         );
         root.style.setProperty("--scroll-background", `rgb(${color.join(" ")})`);
       });
