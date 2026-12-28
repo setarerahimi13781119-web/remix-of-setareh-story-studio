@@ -96,13 +96,27 @@ function EmblemArtwork({ kind, tone, accent }: { kind: EmblemKind; tone: string;
       </g>;
       break;
     case "fabric":
+      art = <g filter="url(#emblem-shadow)">
+        <path d="M132 100c54 34 71 91 48 152-20 54-7 103 43 149-92-28-135-90-111-167 15-48 21-91 20-134Z" fill="url(#emblem-glass)" stroke="#fff" strokeOpacity=".78" strokeWidth="3" />
+        <path d="M240 58c52 55 64 116 34 183-25 55-17 108 25 158-83-37-115-101-84-174 25-59 33-112 25-167Z" fill="url(#emblem-metal)" stroke="#fff" strokeOpacity=".78" strokeWidth="3" />
+        <path d="M344 108c35 53 33 107-7 163-36 49-41 92-10 132-77-47-87-108-35-175 36-46 53-86 52-120Z" fill="url(#emblem-glass)" stroke="#fff" strokeOpacity=".78" strokeWidth="3" />
+        <path d="M148 126c24 54 25 96 4 144M254 91c22 60 22 107-2 154M349 137c11 48 2 89-25 127" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".8" />
+      </g>;
+      break;
     case "coat":
+      art = <g filter="url(#emblem-shadow)">
+        <path d="m177 82 73 42 73-42 76 72-52 72-24-20v188H177V206l-24 20-52-72Z" fill="url(#emblem-glass)" stroke="#fff" strokeWidth="3" />
+        <path d="m177 82 73 42-45 89-53-59ZM323 82l-73 42 45 89 53-59Z" fill="url(#emblem-metal)" stroke="#fff" strokeOpacity=".78" strokeWidth="2" />
+        <path d="m250 124-45 89 45 159 45-159Z" fill={p.deep} fillOpacity=".32" />
+        <path d="M250 124v248M177 206h146" fill="none" stroke="#fff" strokeOpacity=".72" strokeWidth="3" />
+        <circle cx="266" cy="250" r="5" fill="#fff"/><circle cx="266" cy="288" r="5" fill="#fff"/>
+      </g>;
+      break;
     case "ribbon":
       art = <g filter="url(#emblem-shadow)">
-        <path d="M105 145c68-83 143-86 215-16 32 31 48 70 35 108-14 40-57 52-94 26-38-27-67-28-99 4-36 37-77 29-91-5-16-40 0-84 34-117Z" fill="url(#emblem-glass)" stroke="#fff" strokeOpacity=".7" strokeWidth="3" />
-        <path d="M100 260c65-72 131-79 197-21 45 40 77 40 105-4 18-28 39-22 43 7 6 46-39 99-92 103-45 3-76-24-111-53-44-36-85-34-131 8-32 29-62-4-11-40Z" fill="url(#emblem-metal)" stroke="#fff" strokeOpacity=".65" strokeWidth="3" />
-        <path d="M125 151c65-54 121-51 170-2 23 23 38 49 30 70-10 27-34 25-57 8-52-40-91-44-140-6" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".72" />
-        <path d="M158 330c50-33 94-27 133 5 35 29 65 28 91 5" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".6" />
+        <path d="M160 112c-16-38 15-71 55-58l133 44c44 15 50 68 10 92l-91 54c-32 19-28 55 7 67l64 22c46 16 42 73-7 83l-117 22c-45 8-70-44-35-74l81-69c25-21 17-52-16-62l-52-16c-35-11-48-67-32-105Z" fill="url(#emblem-glass)" stroke="#fff" strokeWidth="3"/>
+        <path d="M173 103c-3-24 15-37 38-30l133 44c20 7 22 28 4 39l-91 54c-55 33-46 106 18 128l64 22c24 8 21 34-4 39l-117 22c-24 5-38-20-19-37l81-69c47-40 31-105-29-124l-52-16c-18-6-28-39-26-72Z" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".78"/>
+        <path d="M185 70c26-9 49-2 69 14M329 358c18 4 35-1 48-15" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round"/>
       </g>;
       break;
     case "flower":
