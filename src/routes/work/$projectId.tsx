@@ -56,6 +56,7 @@ export const Route = createFileRoute("/work/$projectId")({
     return { project };
   },
   head: ({ loaderData }) => {
+    if (!loaderData) throw notFound();
     const project = loaderData.project;
     const canonical = `${siteUrl}/work/${project.id}`;
     const description = project.summary.slice(0, 300);
