@@ -5253,3 +5253,95 @@
     }
   }
 }
+
+
+/* Quiet playful signatures — discovered after the content, never competing with it. */
+@layer components {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .48;
+    background:
+      radial-gradient(ellipse at 8% 18%, rgb(142 173 131 / 10%), transparent 26rem),
+      radial-gradient(ellipse at 91% 42%, rgb(182 154 232 / 8%), transparent 28rem),
+      radial-gradient(ellipse at 76% 92%, rgb(244 184 203 / 9%), transparent 24rem);
+  }
+  .pm-hero-discoveries {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .pm-hero-discovery {
+    position: absolute;
+    display: block;
+    color: var(--green-emerald);
+    opacity: .12;
+    transition: opacity 500ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+    will-change: transform, opacity;
+  }
+  .pm-hero-discovery--orbit {
+    top: 13%;
+    left: 3.5%;
+    width: clamp(2.4rem, 5vw, 4.5rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in srgb,var(--green-jewel) 48%,transparent);
+    border-radius: 50%;
+    color: var(--pink-rose);
+    font-size: clamp(1.3rem,2.4vw,2rem);
+    animation: pm-orbit-breathe 8s ease-in-out infinite;
+  }
+  .pm-hero-discovery--index {
+    right: 3%;
+    top: 21%;
+    padding: .5rem .7rem;
+    border: 1px solid color-mix(in srgb,var(--purple-orchid) 28%,transparent);
+    border-radius: 999px;
+    color: var(--purple-deep);
+    font: 600 .55rem/1 var(--font-mono);
+    letter-spacing: .16em;
+    transform: rotate(7deg);
+  }
+  .pm-hero-discovery--spark {
+    right: 8%;
+    bottom: 13%;
+    color: var(--pink-rose);
+    font-size: clamp(1.1rem,2vw,1.8rem);
+    transform: rotate(-12deg);
+  }
+  .pm-hero:hover .pm-hero-discovery,
+  .pm-hero:focus-within .pm-hero-discovery {
+    opacity: .72;
+  }
+  .pm-hero:hover .pm-hero-discovery--orbit,
+  .pm-hero:focus-within .pm-hero-discovery--orbit {
+    transform: translate3d(5px,-5px,0) rotate(24deg);
+  }
+  .pm-hero:hover .pm-hero-discovery--index,
+  .pm-hero:focus-within .pm-hero-discovery--index {
+    transform: rotate(2deg) translateY(-4px);
+  }
+  .pm-hero:hover .pm-hero-discovery--spark,
+  .pm-hero:focus-within .pm-hero-discovery--spark {
+    transform: rotate(18deg) scale(1.18);
+  }
+  @keyframes pm-orbit-breathe {
+    0%,100% { transform: translate3d(0,0,0) rotate(-8deg); }
+    50% { transform: translate3d(0,-7px,0) rotate(8deg); }
+  }
+  @media (max-width: 767px) {
+    .pm-hero-discovery--orbit { top: 3%; left: 1%; }
+    .pm-hero-discovery--index { top: 9%; right: 1%; font-size: .45rem; }
+    .pm-hero-discovery--spark { right: 2%; bottom: 7%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-hero-discovery--orbit { animation: none; }
+    .pm-hero-discovery { transition: none; }
+  }
+}
