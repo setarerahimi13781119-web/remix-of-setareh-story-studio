@@ -1051,8 +1051,7 @@ const categoryGroups = [
     id: "campaign-motion",
     title: "Campaign & Motion",
     subtitle: "Campaign concepts, films & media content",
-    cover:
-      "https://www.dropbox.com/scl/fi/6uwq123o8dnxpey22g08s/portfolio_card_photography_v4.jpg?rlkey=fs5exohgxrkyy74n1oufh7tqp&raw=1",
+    cover: astreeReferenceBoard,
     projectIds: ["parla-perfume-ad", "setare-fashion-house-film", "nikmehr", "astree-emerald-hour"],
   },
   {
