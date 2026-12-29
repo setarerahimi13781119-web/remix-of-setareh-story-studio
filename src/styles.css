@@ -5608,3 +5608,55 @@
     .pm-capability-mark, .pm-contact a, .pm-contact button { transition: none; }
   }
 }
+
+
+/* Persian companion typography and editorial rhythm */
+@layer components {
+  .pm-section-head__titles { min-width: 0; }
+  .pm-section-head__persian {
+    margin: .65rem 0 0;
+    color: var(--pink-deep);
+    font-family: var(--font-sans);
+    font-size: clamp(.88rem, 1.35vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+  .pm-persian-note {
+    margin: .35rem 0 0;
+    color: var(--pink-deep);
+    font-size: .88rem;
+    line-height: 1.8;
+  }
+  .pm-capability-heading { min-width: 0; }
+  .pm-persian-title {
+    margin: .55rem 0 0;
+    color: var(--purple-deep);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+  .pm-persian-description, .pm-persian-about {
+    max-width: 52ch;
+    margin: .55rem 0 0;
+    color: var(--green-emerald);
+    font-size: .88rem;
+    line-height: 1.9;
+  }
+  .pm-persian-about {
+    max-width: 39ch;
+    margin-top: 1rem;
+    color: var(--pink-deep);
+    font-size: clamp(.9rem, 1.2vw, 1rem);
+  }
+  .pm-contact-persian {
+    margin: .85rem 0 0;
+    color: var(--pink-blush);
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    line-height: 1.8;
+  }
+  @media (max-width: 700px) {
+    .pm-section-head__persian { margin-top: .45rem; font-size: .86rem; }
+    .pm-persian-title, .pm-persian-description, .pm-persian-about { font-size: .85rem; }
+  }
+}
