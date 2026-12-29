@@ -35,13 +35,37 @@
 
 :root {
   --radius: 1rem;
-  --portfolio-cream: #f4f1ea;
-  --portfolio-dark-olive: #174b35;
-  --portfolio-sage: #79cf9c;
-  --portfolio-magenta: #e85f9a;
-  --portfolio-soft-pink: #f9dce9;
-  --portfolio-lilac: #aa8be8;
-  --portfolio-fresh-green: #55b978;
+  /* Core palette — grouped tonal families for consistent art direction. */
+  --green-forest: #123d35;
+  --green-emerald: #087653;
+  --green-jewel: #329875;
+  --green-sage: #8ead83;
+  --green-mist: #c3d7b5;
+  --pink-deep: #a83d69;
+  --pink-rose: #d94f91;
+  --pink-bubblegum: #f47eaa;
+  --pink-blush: #f4b8cb;
+  --purple-deep: #7553c7;
+  --purple-orchid: #9878d5;
+  --purple-lilac: #b69ae8;
+  --purple-lavender: #d8c9ec;
+  --blue-cobalt: #3157b7;
+  --blue-periwinkle: #547fea;
+  --blue-sky: #86a9f5;
+  --neutral-charcoal: #282a27;
+  --neutral-stone: #b9ae9d;
+  --neutral-oat: #e7dcc8;
+  --neutral-cream: #f4ebdd;
+  --accent-lime: #e5e75f;
+
+  /* Backwards-compatible semantic aliases used throughout existing components. */
+  --portfolio-cream: var(--neutral-cream);
+  --portfolio-dark-olive: var(--green-forest);
+  --portfolio-sage: var(--green-sage);
+  --portfolio-magenta: var(--pink-rose);
+  --portfolio-soft-pink: var(--pink-blush);
+  --portfolio-lilac: var(--purple-lilac);
+  --portfolio-fresh-green: var(--green-jewel);
   --page-gutter: clamp(1.25rem, 5vw, 5.5rem);
   --content-width: 1440px;
   --background: var(--portfolio-cream);
@@ -175,7 +199,7 @@
 @layer components {
   .pm-header {
     position: sticky;
-    background: rgb(244 241 234 / 88%);
+    background: color-mix(in srgb, var(--neutral-cream) 88%, transparent);
     border-color: rgb(36 62 36 / 10%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -189,11 +213,11 @@
     height: 3px;
     background: linear-gradient(
       90deg,
-      #239b67 0 18%,
-      #8bd66b 18% 36%,
-      #f07eaa 36% 58%,
-      #b18ce9 58% 80%,
-      #6bcf9b 80% 100%
+      var(--green-emerald) 0 18%,
+      var(--green-sage) 18% 36%,
+      var(--pink-bubblegum) 36% 58%,
+      var(--purple-orchid) 58% 80%,
+      var(--green-jewel) 80% 100%
     );
     pointer-events: none;
   }
