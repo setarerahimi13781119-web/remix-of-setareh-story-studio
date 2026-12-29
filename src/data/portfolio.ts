@@ -287,14 +287,14 @@ export const projects: PortfolioProject[] = [
 
   {
     id: "astree-emerald-hour",
-    title: "ASTRÉE — The Emerald Hour",
+    title: "ASTRÉE — THE EMERALD HOUR",
     coverLabel: "Emerald fashion & jewellery campaign",
-    category: "Fashion · Jewellery · AI-assisted Campaign Development",
+    category: "Jewellery Campaign · Fashion Film · AI-assisted Visual Development",
     role: "Creative concept, AI-assisted art direction & visual development",
     summary:
-      "An emerald-toned fashion and jewellery campaign concept expressed through two motion pieces and a curated set of product and editorial visuals.",
+      "A jewellery-led campaign concept expressed through two cinematic motion pieces and five coordinated product and editorial visuals.",
     context:
-      "The Emerald Hour builds a cinematic visual world around precious objects, deep green tones and controlled, atmospheric light. The project brings together two campaign videos and five supporting still visuals.",
+      "The Emerald Hour builds a cinematic world around fine jewellery, emerald tones and sculptural light. Two motion pieces are paired with five product and campaign stills.",
     scope: [
       "Campaign concept and visual direction",
       "AI-assisted fashion and jewellery imagery",
