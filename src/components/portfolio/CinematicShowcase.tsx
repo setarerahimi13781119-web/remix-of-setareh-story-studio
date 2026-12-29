@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/portfolio";
 
@@ -32,57 +32,112 @@ const visuals: Record<string, ProjectVisual> = {
 export function CinematicShowcase() {
   const slides = useMemo(() => projects.filter((project) => visuals[project.id]), []);
   const [active, setActive] = useState(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const wallRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef<{ id: number; x: number; y: number; last: number; velocity: number; axis: "x" | "y"; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const current = slides[active];
   const visual = current ? visuals[current.id] : undefined;
   if (!current || !visual) return null;
 
   const move = (direction: number) => setActive((index) => (index + direction + slides.length) % slides.length);
   const panelOffsets = [-2, -1, 0, 1, 2];
+  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointerRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      last: mobile ? event.clientY : event.clientX,
+      velocity: 0,
+      axis: mobile ? "y" : "x",
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const pointer = pointerRef.current;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const value = pointer.axis === "y" ? event.clientY - pointer.y : event.clientX - pointer.x;
+    const lastValue = pointer.axis === "y" ? event.clientY : event.clientX;
+    pointer.velocity = lastValue - pointer.last;
+    pointer.last = lastValue;
+    if (Math.abs(value) > 5) pointer.moved = true;
+    if (wallRef.current) {
+      wallRef.current.style.setProperty("--drag-x", pointer.axis === "x" ? `${value}px` : "0px");
+      wallRef.current.style.setProperty("--drag-y", pointer.axis === "y" ? `${value}px` : "0px");
+      wallRef.current.classList.toggle("is-dragging", pointer.moved);
+    }
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const pointer = pointerRef.current;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const delta = pointer.axis === "y" ? event.clientY - pointer.y : event.clientX - pointer.x;
+    const threshold = pointer.axis === "y" ? 42 : 54;
+    const flicked = Math.abs(pointer.velocity) > 7;
+    const shouldMove = pointer.moved && (Math.abs(delta) > threshold || flicked);
+    pointerRef.current = null;
+    if (wallRef.current) {
+      wallRef.current.style.setProperty("--drag-x", "0px");
+      wallRef.current.style.setProperty("--drag-y", "0px");
+      wallRef.current.classList.remove("is-dragging");
+    }
+    if (shouldMove) {
+      suppressClick.current = true;
+      move(delta < 0 || (Math.abs(delta) < threshold && pointer.velocity < 0) ? 1 : -1);
+      window.setTimeout(() => { suppressClick.current = false; }, 120);
+    }
+  };
+
+  const setRatio = (id: string, width: number, height: number) => {
+    if (!width || !height) return;
+    const ratio = Math.max(0.58, Math.min(1.8, width / height));
+    setRatios((previous) => previous[id] === ratio ? previous : { ...previous, [id]: ratio });
+  };
 
   return (
     <section className={`spatial-showcase spatial-showcase--${visual.treatment}`} aria-label="Selected creative projects" style={{ "--showcase-accent": visual.accent } as CSSProperties}>
       <div className="spatial-showcase__topline">
-        <span>SETAREH RAHIMI <i>✳</i> CREATIVE PORTFOLIO</span>
+        <span>SETAREH RAHIMI <i aria-hidden="true">✳</i> CREATIVE PORTFOLIO</span>
         <span>SELECTED WORLDS / {String(slides.length).padStart(2, "0")} PROJECTS</span>
       </div>
 
-      <div className="spatial-showcase__gallery" onTouchStart={(event) => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }} onTouchEnd={(event) => {
-        const start = touchStart.current;
-        const touch = event.changedTouches[0];
-        touchStart.current = null;
-        if (!start || !touch) return;
-        const dx = touch.clientX - start.x;
-        const dy = touch.clientY - start.y;
-        const delta = window.matchMedia("(max-width: 700px)").matches ? dy : dx;
-        if (Math.abs(delta) > 28) move(delta < 0 ? 1 : -1);
-      }}>
+      <div className="spatial-showcase__gallery" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <div className="spatial-showcase__ambient spatial-showcase__ambient--one" aria-hidden="true" />
         <div className="spatial-showcase__ambient spatial-showcase__ambient--two" aria-hidden="true" />
-        <div className="spatial-showcase__floor" aria-hidden="true" />
-        <div className="spatial-showcase__wall" aria-label="Project gallery">
+        <div className="spatial-showcase__wall" ref={wallRef}>
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
             const project = slides[index];
             const item = visuals[project.id];
             const selected = offset === 0;
+            const ratio = ratios[project.id] ?? (item.type === "video" ? 0.78 : 1);
             return (
               <button
                 className={`spatial-panel ${selected ? "spatial-panel--active" : ""} spatial-panel--offset-${offset}`}
                 key={`${project.id}-${offset}`}
                 type="button"
+                style={{ "--panel-ratio": ratio, "--panel-accent": item.accent } as CSSProperties}
                 aria-label={selected ? `Open ${project.title}` : `Show ${project.title}`}
                 aria-current={selected ? "true" : undefined}
-                onClick={() => selected ? (window.location.href = `/work/${project.id}`) : setActive(index)}
+                onClick={() => {
+                  if (suppressClick.current) return;
+                  if (selected) window.location.href = `/work/${project.id}`;
+                  else setActive(index);
+                }}
               >
                 <span className="spatial-panel__image">
                   {item.type === "video" ? (
-                    <video src={item.src} muted loop playsInline autoPlay={selected} preload="metadata" />
+                    <video src={item.src} muted loop playsInline autoPlay={selected} preload="metadata" onLoadedMetadata={(event) => setRatio(project.id, event.currentTarget.videoWidth, event.currentTarget.videoHeight)} />
                   ) : (
-                    <img src={item.src} alt={item.alt} loading={Math.abs(offset) < 2 ? "eager" : "lazy"} />
+                    <img src={item.src} alt={item.alt} loading={Math.abs(offset) < 2 ? "eager" : "lazy"} draggable={false} onLoad={(event) => setRatio(project.id, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)} />
                   )}
                 </span>
-                <span className="spatial-panel__shade" />
+                <span className="spatial-panel__glass" aria-hidden="true" />
                 <span className="spatial-panel__label">
                   <small>{item.kicker}</small>
                   <strong>{project.title}</strong>
@@ -92,7 +147,7 @@ export function CinematicShowcase() {
             );
           })}
         </div>
-        <div className="spatial-showcase__hint"><span>DRAG OR SWIPE TO EXPLORE</span><span>✳</span><span>SELECT A FRAME TO DISCOVER</span></div>
+        <div className="spatial-showcase__hint"><span>DRAG TO EXPLORE</span><i aria-hidden="true">✳</i><span>SELECT TO OPEN</span></div>
       </div>
 
       <div className="spatial-showcase__details" aria-live="polite" aria-atomic="true">
@@ -113,38 +168,41 @@ export function CinematicShowcase() {
       </div>
 
       <style>{`
-        .spatial-showcase{position:relative;width:min(100%,1800px);margin:clamp(1.5rem,3vw,3rem) auto;padding:clamp(.35rem,1vw,1rem) clamp(.35rem,1.5vw,1.5rem) 1.5rem;color:var(--foreground,#173f35);isolation:isolate}
-        .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1680px;color:color-mix(in srgb,var(--foreground,#173f35) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
+        .spatial-showcase{position:relative;width:min(100%,1840px);margin:clamp(1.5rem,3vw,3rem) auto;padding:clamp(.35rem,1vw,1rem) clamp(.35rem,1.5vw,1.5rem) 1.5rem;color:var(--foreground,#173f35);isolation:isolate}
+        .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1740px;color:color-mix(in srgb,var(--foreground,#173f35) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
         .spatial-showcase__topline i{color:var(--showcase-accent);font-style:normal;padding:0 .4rem}
-        .spatial-showcase__gallery{height:clamp(570px,62vw,900px);position:relative;overflow:hidden;isolation:isolate;perspective:1900px;background:transparent;touch-action:pan-y;user-select:none}
-        .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--showcase-accent) 9%,transparent),transparent 58%);z-index:0;pointer-events:none}
-        .spatial-showcase__ambient{position:absolute;width:30vw;height:30vw;max-width:500px;max-height:500px;border-radius:50%;filter:blur(100px);opacity:.11;pointer-events:none}
+        .spatial-showcase__gallery{height:clamp(570px,66vw,940px);position:relative;overflow:hidden;isolation:isolate;perspective:1900px;background:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+        .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--showcase-accent) 8%,transparent),transparent 62%);pointer-events:none}
+        .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
         .spatial-showcase__ambient--one{background:var(--showcase-accent);left:13%;top:10%}
-        .spatial-showcase__ambient--two{background:#b69ae8;right:9%;bottom:4%;opacity:.09}
-        .spatial-showcase__floor{display:none}
-        .spatial-showcase__wall{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
-        .spatial-panel{position:absolute;top:50%;left:50%;width:clamp(300px,43vw,680px);height:clamp(390px,48vw,740px);padding:0;border:1px solid rgba(255,255,255,.62);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.22);box-shadow:0 22px 65px rgba(31,53,43,.13),0 0 0 1px rgba(35,65,52,.07);cursor:pointer;transform-style:preserve-3d;transition:transform 620ms cubic-bezier(.22,.75,.22,1),opacity 480ms ease,filter 480ms ease,box-shadow 480ms ease;backface-visibility:hidden}
-        .spatial-panel--active{z-index:4;transform:translate(-50%,-50%) translateZ(100px) scale(1.035);opacity:1;filter:none;box-shadow:0 32px 85px rgba(31,53,43,.2),0 0 0 1px color-mix(in srgb,var(--showcase-accent) 22%,transparent);cursor:pointer}
-        .spatial-panel--offset-1{z-index:3;transform:translate(calc(-50% + 78%),-50%) rotateY(-25deg) translateZ(-70px) scale(.8);opacity:.88;filter:saturate(.85) brightness(.88)}
-        .spatial-panel--offset-2{z-index:2;transform:translate(calc(-50% + 148%),-50%) rotateY(-39deg) translateZ(-190px) scale(.65);opacity:.58;filter:saturate(.72) brightness(.78)}
-        .spatial-panel--offset--1{z-index:3;transform:translate(calc(-50% - 78%),-50%) rotateY(25deg) translateZ(-70px) scale(.8);opacity:.88;filter:saturate(.85) brightness(.88)}
-        .spatial-panel--offset--2{z-index:2;transform:translate(calc(-50% - 148%),-50%) rotateY(39deg) translateZ(-190px) scale(.65);opacity:.58;filter:saturate(.72) brightness(.78)}
+        .spatial-showcase__ambient--two{background:var(--purple-lilac,#b69ae8);right:9%;bottom:4%;opacity:.07}
+        .spatial-showcase__wall{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;--drag-x:0px;--drag-y:0px}
+        .spatial-showcase__wall.is-dragging .spatial-panel{transition:none}
+        .spatial-panel{position:absolute;top:50%;left:50%;width:min(42vw,calc(68vh * var(--panel-ratio)));height:auto;aspect-ratio:var(--panel-ratio);max-height:68vh;padding:0;border:1px solid color-mix(in srgb,var(--panel-accent) 40%,rgba(255,255,255,.82));border-radius:clamp(14px,1.4vw,24px);overflow:hidden;background:color-mix(in srgb,var(--panel-accent) 8%,rgba(255,255,255,.22));box-shadow:0 24px 75px rgba(31,53,43,.12),inset 0 0 0 1px rgba(255,255,255,.25);cursor:grab;transform-style:preserve-3d;transition:transform 760ms cubic-bezier(.16,1,.3,1),opacity 600ms ease,filter 600ms ease,box-shadow 600ms ease;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+        .spatial-panel:active{cursor:grabbing}
+        .spatial-panel--active{z-index:4;transform:translate(calc(-50% + var(--drag-x)),calc(-50% + var(--drag-y))) translateZ(100px) scale(1.025);opacity:1;filter:none;box-shadow:0 30px 90px rgba(31,53,43,.17),0 0 0 1px color-mix(in srgb,var(--panel-accent) 35%,transparent),inset 0 0 30px color-mix(in srgb,var(--panel-accent) 9%,transparent)}
+        .spatial-panel--offset-1{z-index:3;transform:translate(calc(-50% + 78% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(-25deg) translateZ(-70px) scale(.8);opacity:.88;filter:saturate(.88) brightness(.93)}
+        .spatial-panel--offset-2{z-index:2;transform:translate(calc(-50% + 148% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(-39deg) translateZ(-190px) scale(.65);opacity:.58;filter:saturate(.76) brightness(.88)}
+        .spatial-panel--offset--1{z-index:3;transform:translate(calc(-50% - 78% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(25deg) translateZ(-70px) scale(.8);opacity:.88;filter:saturate(.88) brightness(.93)}
+        .spatial-panel--offset--2{z-index:2;transform:translate(calc(-50% - 148% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(39deg) translateZ(-190px) scale(.65);opacity:.58;filter:saturate(.76) brightness(.88)}
         .spatial-panel__image,.spatial-panel__image img,.spatial-panel__image video{position:absolute;inset:0;width:100%;height:100%;display:block}
-        .spatial-panel__image img,.spatial-panel__image video{object-fit:contain;background:rgba(255,255,255,.12)}
-        .spatial-panel__shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,44,35,.76),transparent 36%,rgba(18,44,35,.02));pointer-events:none}
-        .spatial-panel__label{position:absolute;left:7%;right:7%;bottom:7%;display:grid;gap:.45rem;text-align:left;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4)}
-        .spatial-panel__label small{font:700 .56rem var(--font-mono);letter-spacing:.16em;color:color-mix(in srgb,var(--showcase-accent) 65%,white)}
-        .spatial-panel__label strong{font:500 clamp(1.1rem,2vw,1.75rem)/1.12 var(--font-display);letter-spacing:-.025em}
-        .spatial-panel__number{position:absolute;right:6%;top:5%;font:italic 1.1rem Georgia,serif;color:rgba(255,255,255,.85)}
+        .spatial-panel__image img,.spatial-panel__image video{object-fit:contain;background:transparent}
+        .spatial-panel__glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--panel-accent) 13%,transparent),transparent 35%,rgba(255,255,255,.08) 70%,color-mix(in srgb,var(--panel-accent) 8%,transparent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+        .spatial-panel__label{position:absolute;left:6%;right:6%;bottom:5%;display:grid;gap:.35rem;text-align:left;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:opacity 260ms ease,transform 260ms ease}
+        .spatial-panel--active .spatial-panel__label{opacity:1;transform:none}
+        .spatial-panel__label:before{content:"";position:absolute;inset:-1rem -1rem -.7rem;z-index:-1;background:linear-gradient(0deg,rgba(18,44,35,.68),transparent);border-radius:0 0 14px 14px}
+        .spatial-panel__label small{font:700 .56rem var(--font-mono);letter-spacing:.16em;color:color-mix(in srgb,var(--panel-accent) 65%,white)}
+        .spatial-panel__label strong{font:500 clamp(1.05rem,1.8vw,1.6rem)/1.12 var(--font-display);letter-spacing:-.025em}
+        .spatial-panel__number{position:absolute;right:5%;top:4%;font:italic 1rem Georgia,serif;color:color-mix(in srgb,var(--panel-accent) 55%,white);text-shadow:0 1px 10px rgba(0,0,0,.22)}
         .spatial-showcase__hint{position:absolute;z-index:6;left:0;right:0;bottom:2.5%;display:flex;justify-content:center;gap:1rem;align-items:center;color:color-mix(in srgb,var(--foreground,#173f35) 56%,transparent);font:600 .52rem var(--font-mono);letter-spacing:.14em;pointer-events:none}
-        .spatial-showcase__hint span:nth-child(2){color:var(--showcase-accent)}
-        .spatial-showcase__details{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin:.2rem auto 0;max-width:1680px}
+        .spatial-showcase__hint i{color:var(--showcase-accent);font-style:normal}
+        .spatial-showcase__details{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin:.2rem auto 0;max-width:1740px}
         .spatial-showcase__kicker{margin:0 0 .55rem;color:var(--showcase-accent);font:700 .62rem var(--font-mono);letter-spacing:.15em}
         .spatial-showcase__kicker span{color:color-mix(in srgb,var(--foreground,#173f35) 46%,transparent)}
         .spatial-showcase__details h2{margin:0;color:var(--foreground,#173f35);font:500 clamp(1.8rem,4vw,3.2rem)/1.05 var(--font-display);letter-spacing:-.045em}
         .spatial-showcase__details p:last-child{max-width:58ch;margin:.65rem 0 0;color:color-mix(in srgb,var(--foreground,#173f35) 68%,transparent);font-size:.9rem;line-height:1.6}
         .spatial-showcase__details a{display:inline-flex;align-items:center;gap:.65rem;flex:none;padding:.85rem 0;border-bottom:1px solid var(--showcase-accent);color:var(--foreground,#173f35);text-decoration:none;font:700 .62rem var(--font-mono);letter-spacing:.12em}
-        .spatial-showcase__controls{display:flex;align-items:center;justify-content:space-between;max-width:1680px;margin:.8rem auto 0}
+        .spatial-showcase__controls{display:flex;align-items:center;justify-content:space-between;max-width:1740px;margin:.8rem auto 0}
         .spatial-showcase__controls button{display:grid;place-items:center;width:42px;height:42px;border:1px solid color-mix(in srgb,var(--foreground,#173f35) 22%,transparent);border-radius:50%;background:rgba(255,255,255,.24);color:var(--foreground,#173f35);cursor:pointer;transition:background .22s,transform .22s}
         .spatial-showcase__controls button:hover{background:color-mix(in srgb,var(--showcase-accent) 20%,white);transform:translateY(-2px)}
         .spatial-showcase__controls svg{width:17px;height:17px}
@@ -153,13 +211,13 @@ export function CinematicShowcase() {
         @media(max-width:700px){
           .spatial-showcase{padding:.35rem 0 .8rem;margin:.8rem auto}
           .spatial-showcase__topline{font-size:.46rem;letter-spacing:.07em;margin:0 .6rem .25rem}
-          .spatial-showcase__gallery{height:clamp(590px,158vw,760px);perspective:1250px;touch-action:pan-x}
-          .spatial-panel{width:clamp(260px,78vw,390px);height:clamp(330px,94vw,465px);border-radius:15px}
-          .spatial-panel--active{transform:translate(-50%,-50%) translateZ(75px) scale(1.015)}
-          .spatial-panel--offset-1{transform:translate(-50%,calc(-50% + 55%)) rotateX(-20deg) translateZ(-65px) scale(.78)}
-          .spatial-panel--offset--1{transform:translate(-50%,calc(-50% - 55%)) rotateX(20deg) translateZ(-65px) scale(.78)}
-          .spatial-panel--offset-2{transform:translate(-50%,calc(-50% + 105%)) rotateX(-32deg) translateZ(-145px) scale(.62)}
-          .spatial-panel--offset--2{transform:translate(-50%,calc(-50% - 105%)) rotateX(32deg) translateZ(-145px) scale(.62)}
+          .spatial-showcase__gallery{height:clamp(650px,170vw,850px);perspective:1250px;touch-action:none}
+          .spatial-panel{width:min(78vw,calc(48vh * var(--panel-ratio)));max-height:48vh;border-radius:15px}
+          .spatial-panel--active{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + var(--drag-y))) translateZ(75px) scale(1.015)}
+          .spatial-panel--offset-1{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + 67% + var(--drag-y))) rotateX(-20deg) translateZ(-65px) scale(.78)}
+          .spatial-panel--offset--1{transform:translate(calc(-50% + var(--drag-x)),calc(-50% - 67% + var(--drag-y))) rotateX(20deg) translateZ(-65px) scale(.78)}
+          .spatial-panel--offset-2{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + 125% + var(--drag-y))) rotateX(-32deg) translateZ(-145px) scale(.62)}
+          .spatial-panel--offset--2{transform:translate(calc(-50% + var(--drag-x)),calc(-50% - 125% + var(--drag-y))) rotateX(32deg) translateZ(-145px) scale(.62)}
           .spatial-showcase__hint{font-size:.42rem;gap:.55rem;bottom:1.5%;flex-wrap:wrap}
           .spatial-showcase__details{display:block;margin:0 .65rem}
           .spatial-showcase__details h2{font-size:clamp(1.65rem,7vw,2.3rem)}
@@ -168,7 +226,8 @@ export function CinematicShowcase() {
           .spatial-showcase__controls{margin:.75rem .65rem 0}
           .spatial-showcase__controls button{width:36px;height:36px}
         }
-        @media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-showcase__controls button{transition:none!important}}
+        @media(hover:hover) and (pointer:fine){.spatial-panel:not(.spatial-panel--active):hover{opacity:1;filter:none}.spatial-panel--active:hover{box-shadow:0 34px 96px rgba(31,53,43,.2),0 0 0 1px color-mix(in srgb,var(--panel-accent) 48%,transparent)}}
+        @media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-panel__label,.spatial-showcase__controls button{transition:none!important}}
       `}</style>
     </section>
   );
