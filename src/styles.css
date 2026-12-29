@@ -5711,17 +5711,7 @@
     width: fit-content;
     max-width: 100%;
   }
-  .pm-section-head__titles::after {
-    content: "";
-    position: absolute;
-    left: .08em;
-    bottom: -.48rem;
-    width: 38%;
-    height: .23rem;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--pink-bubblegum), var(--purple-lilac), var(--green-sage));
-    transform: rotate(-1.5deg);
-  }
+  .pm-section-head__titles::after { content: none; }
   .pm-capabilities-intro h3,
   .pm-capability-row h3,
   .pm-experience-content h3 {
@@ -5763,17 +5753,40 @@
     letter-spacing: -.075em;
     text-shadow: .018em .025em 0 rgb(244 184 203 / 70%);
   }
-  .pm-section-head__titles--selected::after {
-    width: 42%;
-    height: .2rem;
-    background: repeating-linear-gradient(90deg,
-      var(--pink-rose) 0 13px,
-      var(--purple-orchid) 13px 25px,
-      var(--green-sage) 25px 38px);
-  }
+  .pm-section-head__titles--selected::after { content: none; }
   @media (max-width: 640px) {
     .pm-section-head__titles--selected .pm-section-head__title {
       font-size: clamp(2.35rem, 10.5vw, 3.8rem);
     }
+  }
+}
+
+
+/* The word PLAYFUL carries the playfulness; keep the rest of the hero restrained. */
+@layer components {
+  .pm-hero-playful {
+    display: inline-flex;
+    align-items: baseline;
+    gap: -.015em;
+    font-family: "Baloo 2", "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    letter-spacing: -.075em;
+  }
+  .pm-hero-playful > span {
+    display: inline-block;
+    color: var(--green-forest);
+    -webkit-text-fill-color: currentColor;
+    transition: transform 260ms cubic-bezier(.2,.8,.2,1), color 260ms ease;
+  }
+  .pm-hero-playful > span:nth-child(2),
+  .pm-hero-playful > span:nth-child(6) { color: var(--green-emerald); }
+  .pm-hero-playful > span:nth-child(3),
+  .pm-hero-playful > span:nth-child(7) { color: var(--pink-rose); }
+  .pm-hero-playful > span:nth-child(4) { color: var(--purple-orchid); }
+  .pm-hero-playful > span:nth-child(5) { color: var(--green-jewel); }
+  .pm-hero-playful:hover > span:nth-child(odd) { transform: translateY(-.07em) rotate(-3deg); }
+  .pm-hero-playful:hover > span:nth-child(even) { transform: translateY(.035em) rotate(2deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-hero-playful > span { transition: none; }
   }
 }
