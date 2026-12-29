@@ -14,27 +14,25 @@ export function Work() {
 
 export function Capabilities() {
   return (
-    <section aria-labelledby="capabilities" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
+    <section aria-labelledby="capabilities" className="pm-capabilities mx-auto max-w-7xl px-5 pb-28 md:px-10">
       <SectionHead index="02" title="Areas of focus" id="capabilities" />
-      <div className="grid grid-cols-12 gap-x-6 mb-8">
-        <div className="col-span-12 md:col-start-4 md:col-span-9 space-y-1">
-          <h3 className="font-display text-2xl md:text-3xl">{profile.headline}</h3>
-          <p className="text-sm md:text-base text-muted-foreground">{profile.intro}</p>
+      <div className="pm-capabilities-intro">
+        <p className="pm-section-kicker">WHAT I BRING TO THE PROCESS</p>
+        <div>
+          <h3>{profile.headline}</h3>
+          <p>{profile.intro}</p>
         </div>
       </div>
-      <ol className="grid grid-cols-12 gap-x-6">
+      <ol className="pm-capability-list">
         {capabilities.map((c, i) => (
-          <li key={c.name} className="col-span-12 md:col-start-4 md:col-span-9">
+          <li key={c.name}>
             <Reveal>
-              <div className="group grid grid-cols-12 gap-4 border-b border-border py-6">
-                <span className="eyebrow col-span-2 pt-2">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="col-span-10 md:col-span-5 font-display text-2xl md:text-3xl transition-colors group-hover:text-accent">
-                  {c.name}
-                </h3>
-                <p className="col-span-10 col-start-3 md:col-span-5 text-sm text-muted-foreground leading-relaxed md:pt-2">
-                  {c.note}
-                </p>
-              </div>
+              <article className="pm-capability-row">
+                <span className="pm-capability-number">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{c.name}</h3>
+                <p>{c.note}</p>
+                <span className="pm-capability-mark" aria-hidden="true">↗</span>
+              </article>
             </Reveal>
           </li>
         ))}
@@ -45,25 +43,24 @@ export function Capabilities() {
 
 export function Experience() {
   return (
-    <section aria-labelledby="experience" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
+    <section aria-labelledby="experience" className="pm-experience mx-auto max-w-7xl px-5 pb-28 md:px-10">
       <SectionHead index="03" title="Experience" id="experience" />
-      <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 md:col-start-4 md:col-span-9 space-y-12">
-          {experience.map((e) => (
-            <Reveal key={e.org}>
-              <article className="grid gap-4 md:grid-cols-3">
-                <p className="eyebrow md:pt-2">{e.period}</p>
-                <div className="md:col-span-2">
-                  <h3 className="font-display text-3xl">{e.role}</h3>
-                  <p className="mt-1 text-accent">{e.org}</p>
-                  <p className="mt-4 max-w-prose text-muted-foreground leading-relaxed">
-                    {e.description}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+      <div className="pm-experience-list">
+        {experience.map((e, i) => (
+          <Reveal key={e.org}>
+            <article className="pm-experience-item">
+              <div className="pm-experience-meta">
+                <span className="pm-experience-number">{String(i + 1).padStart(2, "0")}</span>
+                <p>{e.period}</p>
+              </div>
+              <div className="pm-experience-content">
+                <p className="pm-experience-org">{e.org}</p>
+                <h3>{e.role}</h3>
+                <p className="pm-experience-description">{e.description}</p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
@@ -71,35 +68,30 @@ export function Experience() {
 
 export function About() {
   return (
-    <section aria-labelledby="about" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
+    <section aria-labelledby="about" className="pm-about mx-auto max-w-7xl px-5 pb-28 md:px-10">
       <SectionHead index="04" title="About" id="about" />
       <Reveal>
-        <div className="grid grid-cols-12 gap-6">
-          <p className="col-span-12 md:col-start-4 md:col-span-6 font-display text-2xl md:text-3xl leading-snug">
-            {about.bio}
-          </p>
-          <dl className="col-span-12 md:col-start-4 md:col-span-9 mt-8 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
-            <div>
-              <dt className="eyebrow">Education</dt>
-              <dd className="mt-2">
-                {about.education.degree}
-                <br />
-                <span className="text-muted-foreground">{about.education.school}</span>
-                <br />
-                <span className="text-muted-foreground">
-                  {about.education.period} · {about.education.gpa}
-                </span>
-              </dd>
+        <div className="pm-about-layout">
+          <div className="pm-about-statement">
+            <p className="pm-section-kicker">A LITTLE ABOUT MY APPROACH</p>
+            <p>{about.bio}</p>
+          </div>
+          <div className="pm-about-details">
+            <div className="pm-about-detail">
+              <span className="pm-section-kicker">EDUCATION</span>
+              <p className="pm-about-detail-title">{about.education.degree}</p>
+              <p>{about.education.school}</p>
+              <p>{about.education.period} · {about.education.gpa}</p>
             </div>
-            <div>
-              <dt className="eyebrow">Languages</dt>
+            <div className="pm-about-detail">
+              <span className="pm-section-kicker">LANGUAGES</span>
               {about.languages.map((l) => (
-                <dd key={l.name} className="mt-2">
-                  {l.name} <span className="text-muted-foreground">— {l.level}</span>
-                </dd>
+                <p className="pm-language" key={l.name}>
+                  <span>{l.name}</span><span>{l.level}</span>
+                </p>
               ))}
             </div>
-          </dl>
+          </div>
         </div>
       </Reveal>
     </section>
@@ -121,7 +113,7 @@ export function Contact() {
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="bg-primary text-primary-foreground"
+      className="pm-contact bg-primary text-primary-foreground"
     >
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
         <p className="eyebrow text-primary-foreground/60">§ 05 — Contact</p>
@@ -149,12 +141,7 @@ export function Contact() {
           </span>
         </div>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline"
-          >
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline">
             LinkedIn ↗
           </a>
           <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="link-underline">
@@ -163,9 +150,7 @@ export function Contact() {
         </div>
         <div className="mt-20 flex flex-wrap justify-between gap-4 eyebrow text-primary-foreground/60">
           <span>© {new Date().getFullYear()} Setareh Rahimi</span>
-          <a href="#top" className="link-underline">
-            Back to top ↑
-          </a>
+          <a href="#top" className="link-underline">Back to top ↑</a>
         </div>
       </div>
     </footer>
