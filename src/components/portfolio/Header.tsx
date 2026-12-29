@@ -64,23 +64,27 @@ export function Header() {
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="md:hidden border-t border-border">
-          <ul className="px-5 py-4">
-            {nav.map((item) => (
-              <li key={item.href} className="border-b border-border last:border-0">
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 font-display text-2xl"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile"
+        aria-hidden={!open}
+        className={`${open ? "block" : "hidden"} md:hidden border-t border-border`}
+      >
+        <ul className="px-5 py-4">
+          {nav.map((item) => (
+            <li key={item.href} className="border-b border-border last:border-0">
+              <a
+                href={item.href}
+                tabIndex={open ? 0 : -1}
+                onClick={() => setOpen(false)}
+                className="block py-3 font-display text-2xl"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }
