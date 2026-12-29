@@ -277,8 +277,8 @@ function SayehGallery() {
   );
 }
 
-const astreeReferenceBoard =
-  "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1";
+const astreeCampaignFallback =
+  "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5qaxbpire3l1hh0rtn6apn0p&raw=1";
 
 const astreeMainVideo =
   "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
@@ -1051,7 +1051,7 @@ const categoryGroups = [
     id: "campaign-motion",
     title: "Campaign & Motion",
     subtitle: "Campaign concepts, films & media content",
-    cover: astreeReferenceBoard,
+    cover: astreeCampaignFallback,
     projectIds: ["parla-perfume-ad", "setare-fashion-house-film", "nikmehr", "astree-emerald-hour"],
   },
   {
@@ -1156,13 +1156,18 @@ export function SelectedWork() {
               </span>
             </span>
             <span className="relative block min-h-[240px] overflow-hidden bg-background md:min-h-[340px]">
-              <img
-                src={astreeReferenceBoard}
-                alt=""
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={astreeCampaignFallback}
                 aria-hidden="true"
-                loading="eager"
                 className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-              />
+              >
+                <source src={astreeMainVideo} type="video/mp4" />
+              </video>
             </span>
           </button>
         </section>
@@ -1269,13 +1274,18 @@ export function SelectedWork() {
                                   }}
                                 >
                                   {project.id === "astree-emerald-hour" ? (
-                                    <img
-                                      src={astreeReferenceBoard}
-                                      alt=""
+                                    <video
+                                      autoPlay
+                                      muted
+                                      loop
+                                      playsInline
+                                      preload="metadata"
+                                      poster={astreeCampaignFallback}
                                       aria-hidden="true"
-                                      loading="lazy"
                                       className="min-h-0 flex-1 w-full bg-card object-cover"
-                                    />
+                                    >
+                                      <source src={astreeMainVideo} type="video/mp4" />
+                                    </video>
                                   ) : project.id === "jewel-edit" ? (
                                     <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
                                       <img
