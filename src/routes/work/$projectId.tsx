@@ -169,6 +169,19 @@ function ProjectPage() {
           <ProjectMedia projectId={project.id} />
         </div>
 
+        {project.liveUrl && (
+          <p className="mt-8">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border-b border-accent pb-2 text-sm text-accent transition-opacity hover:opacity-70"
+            >
+              View related project reference <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        )}
+
         <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">
           {project.note}
         </p>
