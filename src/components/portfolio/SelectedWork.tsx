@@ -1505,3 +1505,58 @@ export function SelectedWork() {
     </>
   );
 }
+
+/**
+ * Reuse the verified project galleries on their dedicated, indexable case-study routes.
+ * The legacy modal gallery remains unmounted from the homepage showcase.
+ */
+export function ProjectMedia({ projectId }: { projectId: string }) {
+  switch (projectId) {
+    case "astree-emerald-hour":
+      return <AstreeCampaignGallery />;
+    case "parla-perfume-ad":
+      return <ParlaGallery />;
+    case "sayeh-character-design":
+      return <SayehGallery />;
+    case "setare-fashion-house-film":
+      return <SetareFashionFilmGallery />;
+    case "khaneh-shalvar":
+      return (
+        <>
+          <section className="border-t border-rule pt-5">
+            <p className="eyebrow">Autumn campaign line</p>
+            <p lang="fa" dir="rtl" className="font-persian mt-3 text-right text-lg text-foreground">
+              از صفر تا صد استایل پاییزت رو از خانه شلوار بخر
+            </p>
+          </section>
+          <KhanehShalvarGallery />
+        </>
+      );
+    case "khaneh-mod-setareh":
+      return <KhanehModGallery />;
+    case "moodbean":
+      return <CoffeeAssetsGallery />;
+    case "random-pieces":
+      return <RandomPiecesGallery />;
+    case "turquoise-jewelry-set":
+      return <TurquoiseJewelryGallery />;
+    case "stillness-wellness-spaces":
+      return <StillnessGallery />;
+    case "nikmehr":
+      return (
+        <>
+          <PageLinks />
+          <section className="mt-6 border-t border-rule pt-5">
+            <p className="eyebrow">Selected published content</p>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+              Published examples associated with the Nikmehr coordination and publishing role;
+              not attributed to either page individually.
+            </p>
+            <PublishedExamples compact />
+          </section>
+        </>
+      );
+    default:
+      return null;
+  }
+}
