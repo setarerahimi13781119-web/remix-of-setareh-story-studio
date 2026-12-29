@@ -113,7 +113,9 @@ export function CinematicShowcase() {
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
             const project = slides[index];
+            if (!project) return null;
             const item = visuals[project.id];
+            if (!item) return null;
             const selected = offset === 0;
             const ratio = ratios[project.id] ?? (item.type === "video" ? 0.78 : 1);
             return (
