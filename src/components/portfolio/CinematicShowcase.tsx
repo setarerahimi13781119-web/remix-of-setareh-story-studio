@@ -266,11 +266,15 @@ export function CinematicShowcase() {
     const y = (event.clientY - rect.top) / rect.height - 0.5;
     event.currentTarget.style.setProperty("--tilt-x", `${(-y * 9).toFixed(2)}deg`);
     event.currentTarget.style.setProperty("--tilt-y", `${(x * 11).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--pointer-x", `${(x * 34).toFixed(1)}px`);
+    event.currentTarget.style.setProperty("--pointer-y", `${(y * 28).toFixed(1)}px`);
   };
 
   const resetTilt = (event: React.PointerEvent<HTMLDivElement>) => {
     event.currentTarget.style.setProperty("--tilt-x", "0deg");
     event.currentTarget.style.setProperty("--tilt-y", "0deg");
+    event.currentTarget.style.setProperty("--pointer-x", "0px");
+    event.currentTarget.style.setProperty("--pointer-y", "0px");
   };
 
   if (!current || !world) return null;
@@ -282,7 +286,7 @@ export function CinematicShowcase() {
         .living-showcase::before{content:"";position:absolute;z-index:-1;inset:4% 12% 8%;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--living-accent) 22%,transparent),transparent 58%),radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--living-accent) 12%,transparent),transparent 54%);filter:blur(18px);pointer-events:none}
         .living-showcase__eyebrow{margin:0 0 .8rem;color:color-mix(in srgb,var(--living-ink) 66%,transparent);font:600 .65rem/1.2 var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
         .living-showcase__stage{position:relative;display:grid;place-items:center;min-height:clamp(390px,52vw,620px);touch-action:pan-y;--tilt-x:0deg;--tilt-y:0deg}
-        .living-showcase__halo{position:absolute;width:min(66vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--living-accent) 20%,transparent),transparent 68%);filter:blur(34px);opacity:.75;animation:living-halo 7s ease-in-out infinite alternate;pointer-events:none}
+        .living-showcase__halo{position:absolute;width:min(66vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--living-accent) 20%,transparent),transparent 68%);filter:blur(34px);opacity:.75;animation:living-halo 7s ease-in-out infinite alternate;pointer-events:none}\n        .living-showcase__orbs{position:absolute;inset:4% 5%;z-index:1;pointer-events:none;perspective:900px}\n        .living-showcase__orb{position:absolute;display:block;width:clamp(22px,4.2vw,58px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.78);background:radial-gradient(circle at 27% 20%,rgba(255,255,255,.98) 0 5%,rgba(255,255,255,.62) 12%,transparent 29%),radial-gradient(circle at 34% 30%,var(--orb-light),var(--orb-mid) 48%,var(--orb-deep) 82%,rgba(255,255,255,.7) 100%);box-shadow:inset -8px -10px 18px rgba(15,48,37,.16),inset 5px 5px 12px rgba(255,255,255,.66),0 12px 24px rgba(28,55,43,.12),0 0 24px color-mix(in srgb,var(--orb-mid) 30%,transparent);transform:translate3d(var(--pointer-x,0),var(--pointer-y,0),var(--orb-depth,0))}\n        .living-showcase__orb::after{content:"";position:absolute;top:15%;left:18%;width:28%;height:13%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px);transform:rotate(-32deg)}\n        .living-showcase__orb--one{--orb-light:#fff0f6;--orb-mid:#f4a8c7;--orb-deep:#c65c8c;--orb-depth:70px;top:14%;left:13%;width:clamp(28px,5vw,68px);animation:living-orb-one 8.5s ease-in-out infinite}\n        .living-showcase__orb--two{--orb-light:#e9fff2;--orb-mid:#78cda0;--orb-deep:#176b4d;--orb-depth:115px;top:8%;right:15%;width:clamp(24px,4.2vw,56px);animation:living-orb-two 10s ease-in-out infinite}\n        .living-showcase__orb--three{--orb-light:#fff8e9;--orb-mid:#e7d8bd;--orb-deep:#a88b67;--orb-depth:35px;bottom:20%;left:19%;width:clamp(18px,3vw,42px);animation:living-orb-three 7.4s ease-in-out infinite}\n        .living-showcase__orb--four{--orb-light:#f5edff;--orb-mid:#b9a0e8;--orb-deep:#70549e;--orb-depth:95px;bottom:16%;right:14%;width:clamp(25px,4.5vw,62px);animation:living-orb-four 9.2s ease-in-out infinite}\n        .living-showcase__orb--five{--orb-light:#fff0f5;--orb-mid:#e88eae;--orb-deep:#a94770;--orb-depth:55px;top:48%;right:7%;width:clamp(14px,2.4vw,32px);animation:living-orb-five 6.8s ease-in-out infinite}
         .living-emblem{position:relative;display:block;width:min(72vw,470px);aspect-ratio:1;transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.2,.8,.2,1),filter 700ms;filter:drop-shadow(0 28px 30px color-mix(in srgb,var(--living-accent) 22%,transparent));animation:living-arrive 900ms cubic-bezier(.18,.75,.2,1) both;outline:none}
         .living-emblem::before{content:"";position:absolute;inset:13% 17% 5%;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--living-accent) 28%,transparent),transparent 68%);filter:blur(26px);transform:translateZ(-50px);pointer-events:none}
         .living-emblem:hover{filter:drop-shadow(0 38px 42px color-mix(in srgb,var(--living-accent) 34%,transparent))}
@@ -305,12 +309,12 @@ export function CinematicShowcase() {
         .living-showcase__actions button:hover{transform:translateY(-2px);background:var(--living-ink);color:#fff}
         .living-showcase__actions svg{width:15px;height:15px}
         .living-showcase__hint{margin:.8rem 0 0;color:var(--muted-foreground);font-size:.7rem}
-        @keyframes living-bob{0%,100%{transform:translate3d(0,0,30px) rotate(-1deg)}50%{transform:translate3d(0,-13px,30px) rotate(1.2deg)}}
+        @keyframes living-orb-one{0%,100%{translate:0 0;scale:1}50%{translate:13px -24px;scale:1.08}}\n        @keyframes living-orb-two{0%,100%{translate:0 0;scale:1}50%{translate:-18px 22px;scale:.94}}\n        @keyframes living-orb-three{0%,100%{translate:0 0}50%{translate:-9px -18px}}\n        @keyframes living-orb-four{0%,100%{translate:0 0;scale:1}50%{translate:12px -20px;scale:1.06}}\n        @keyframes living-orb-five{0%,100%{translate:0 0}50%{translate:-10px 15px}}\n        @keyframes living-bob{0%,100%{transform:translate3d(0,0,30px) rotate(-1deg)}50%{transform:translate3d(0,-13px,30px) rotate(1.2deg)}}
         @keyframes living-halo{from{transform:scale(.88);opacity:.5}to{transform:scale(1.08);opacity:.9}}
         @keyframes living-glint{0%,18%{transform:translateX(-34%) rotate(-12deg);opacity:0}34%{opacity:.72}58%{transform:translateX(32%) rotate(-12deg);opacity:.38}78%,100%{transform:translateX(42%) rotate(-12deg);opacity:0}}
         @keyframes living-arrive{from{opacity:0;transform:perspective(1000px) translate3d(0,30px,-80px) rotateX(-9deg) scale(.86);filter:blur(8px)}to{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}}
         @media(hover:hover) and (pointer:fine){.living-showcase__stage:hover .living-emblem{transition-duration:180ms}.living-showcase__stage:hover .living-emblem__svg{animation-duration:3.8s}}
-        @media(max-width:640px){.living-showcase__stage{min-height:clamp(300px,88vw,430px)}.living-emblem{width:min(86vw,390px)}.living-showcase__note{font-size:.82rem}.living-showcase__controls{margin-top:1.1rem}}
+        @media(max-width:640px){.living-showcase__stage{min-height:clamp(300px,88vw,430px)}.living-emblem{width:min(86vw,390px)}.living-showcase__orbs{inset:2% 1%}.living-showcase__orb--one{left:4%;top:12%}.living-showcase__orb--two{right:5%;top:8%}.living-showcase__orb--three{left:7%;bottom:16%}.living-showcase__orb--four{right:4%;bottom:13%}.living-showcase__orb--five{right:1%;top:47%}.living-showcase__note{font-size:.82rem}.living-showcase__controls{margin-top:1.1rem}}
         @media(prefers-reduced-motion:reduce){.living-emblem,.living-emblem__svg,.living-showcase__halo{animation:none!important;transition:none!important}.living-emblem{transform:none!important}}
       `}</style>
       <p className="living-showcase__eyebrow">A living index of selected work · {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</p>
@@ -332,7 +336,7 @@ export function CinematicShowcase() {
           if (typeof endX === "number" && Math.abs(endX - startX) > 48) move(endX < startX ? 1 : -1);
         }}
       >
-        <div className="living-showcase__halo" aria-hidden="true" />
+        <div className="living-showcase__halo" aria-hidden="true" />\n        <div className="living-showcase__orbs" aria-hidden="true">\n          <span className="living-showcase__orb living-showcase__orb--one" />\n          <span className="living-showcase__orb living-showcase__orb--two" />\n          <span className="living-showcase__orb living-showcase__orb--three" />\n          <span className="living-showcase__orb living-showcase__orb--four" />\n          <span className="living-showcase__orb living-showcase__orb--five" />\n        </div>
         <a
           className="living-emblem"
           href={`/work/${current.id}`}
