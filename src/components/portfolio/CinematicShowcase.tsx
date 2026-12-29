@@ -16,8 +16,9 @@ type ProjectVisual = {
 
 const visuals: Record<string, ProjectVisual> = {
   "astree-emerald-hour": {
-    src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1",
-    alt: "ASTRÉE — The Emerald Hour campaign reference board",
+    src: "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1",
+    type: "video",
+    alt: "ASTRÉE — The Emerald Hour campaign film",
     treatment: "emerald",
     accent: "#087653",
     kicker: "THE EMERALD HOUR",
