@@ -185,8 +185,6 @@ function ProjectPage() {
         <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">
           {project.note}
         </p>
-
-
       </div>
     </main>
   );

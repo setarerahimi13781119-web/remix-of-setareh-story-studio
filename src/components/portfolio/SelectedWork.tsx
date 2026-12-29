@@ -1549,8 +1549,8 @@ export function ProjectMedia({ projectId }: { projectId: string }) {
           <section className="mt-6 border-t border-rule pt-5">
             <p className="eyebrow">Selected published content</p>
             <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-              Published examples associated with the Nikmehr coordination and publishing role;
-              not attributed to either page individually.
+              Published examples associated with the Nikmehr coordination and publishing role; not
+              attributed to either page individually.
             </p>
             <PublishedExamples compact />
           </section>
