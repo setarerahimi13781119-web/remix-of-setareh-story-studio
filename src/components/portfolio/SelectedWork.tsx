@@ -278,7 +278,7 @@ function SayehGallery() {
 }
 
 const astreeReferenceBoard =
-  "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1";
+  "https://www.dropbox.com/scl/fi/l3m22wx7kvv3w14mjexfn/hf_20261227_201055_2dcf4ed6ac0467f3306c9c786ce6299590cca7b90bdd97b2ba64d8ceb77db2a0_e04c605b-edfb-49d6-bd4c-a5049faf56bf.png?rlkey=gk89nrv9o8es7noixondacn1i&raw=1";
 
 const astreeMainVideo =
   "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
@@ -347,7 +347,7 @@ function AstreeCampaignGallery() {
               quiet drama of precious objects.
             </p>
             <p lang="fa" dir="rtl" className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85">
-              روایتی سینمایی از جواهرات؛ در فضایی زمردی، با نورپردازی مجسمه‌وار و جزئیات ظریف.
+              این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی کوتاه، در کنار پنج تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور، بافت و درخشش جزئیات. توسعه‌ی تصاویر و فضای بصری پروژه با کمک ابزارهای هوش مصنوعی انجام شده است.
             </p>
           </div>
           <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
@@ -1162,7 +1162,7 @@ export function SelectedWork() {
                 alt=""
                 aria-hidden="true"
                 loading="eager"
-                className="absolute inset-0 size-full object-contain p-4 transition-transform duration-500 hover:scale-[1.03] md:p-8"
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
             </span>
           </button>
@@ -1275,7 +1275,7 @@ export function SelectedWork() {
                                       alt=""
                                       aria-hidden="true"
                                       loading="lazy"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
+                                      className="min-h-0 flex-1 w-full bg-card object-cover"
                                     />
                                   ) : project.id === "jewel-edit" ? (
                                     <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
