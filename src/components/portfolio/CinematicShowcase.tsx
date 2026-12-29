@@ -15,18 +15,115 @@ type ProjectVisual = {
 };
 
 const visuals: Record<string, ProjectVisual> = {
-  "astree-emerald-hour": { src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1", alt: "ASTRÉE — The Emerald Hour campaign reference board", treatment: "emerald", accent: "#087653", kicker: "THE EMERALD HOUR", note: "A cinematic fashion story shaped by emerald light, movement and atmosphere.", fit: "contain" },
-  "sayeh-character-design": { src: "https://www.dropbox.com/scl/fi/xxgfqf8ji9jqbjazo79kp/file_00000000056081f4a18d01e5b1e0b733.png?rlkey=t8lyhkljeu0gtoiqcrypvm1n9&raw=1", alt: "SAYEH original character design", treatment: "lilac", accent: "#b69ae8", kicker: "CHARACTER STUDY", note: "An original character revealed through expression, proportion and detail.", fit: "contain" },
-  "setare-fashion-house-film": { src: "https://www.dropbox.com/scl/fi/ekhldz7uwyjlww1o6s5eq/VID_20261118_085945_038_bsl.mp4?rlkey=51mztc574pp8rb9faplrqyxq9&raw=1", type: "video", alt: "Setare Fashion House autumn collection film", treatment: "rose", accent: "#f47eaa", kicker: "FASHION IN MOTION", note: "A moving study of silhouette, fabric and seasonal atmosphere.", fit: "cover" },
-  "khaneh-shalvar": { src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1", alt: "Khaneh Shalvar autumn fashion campaign", treatment: "rose", accent: "#d94f91", kicker: "AUTUMN CAMPAIGN", note: "A fashion campaign direction built around texture, styling and warm seasonal tones.", fit: "contain" },
-  "khaneh-mod-setareh": { src: "/assets/portfolio/khaneh_mod_setareh_slide_01.png", alt: "Khaneh Mod Setareh fashion storefront visual", treatment: "sage", accent: "#8ead83", kicker: "FASHION / BRAND WORLD", note: "A visual identity explored across a digital fashion storefront.", fit: "contain" },
-  moodbean: { src: "/assets/portfolio/coffee-1.webp", alt: "Coffee Rituals visual", treatment: "olive", accent: "#e7dcc8", kicker: "COFFEE RITUALS", note: "A sensory visual story from the coffee bean to the final espresso.", fit: "cover" },
-  "random-pieces": { src: "/assets/portfolio/random-1.webp", alt: "Random Pieces graphic experiment", treatment: "lilac", accent: "#9878d5", kicker: "GRAPHIC EXPERIMENTS", note: "An independent archive of color, typography and visual composition.", fit: "cover" },
-  "turquoise-jewelry-set": { src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1", alt: "Turquoise jewelry set on model", treatment: "sage", accent: "#547fea", kicker: "OBJECT / IMAGE-MAKING", note: "An AI-led jewelry concept developed through product and model imagery.", fit: "contain" },
-  "turkish-coffee-packaging": { src: "https://www.dropbox.com/scl/fi/kvfuw5kdovtngybol6ia0/lv_0_20260919130442.jpg?rlkey=h11cbdjbe82q6ztuygi7zq91g&raw=1", alt: "Turkish coffee packaging concept", treatment: "olive", accent: "#b9ae9d", kicker: "PACKAGING SYSTEM", note: "A three-roast packaging family held together by one visual language.", fit: "contain" },
-  nikmehr: { src: "/assets/portfolio/nikmehr-v2.webp", alt: "Nikmehr social content publishing visual", treatment: "emerald", accent: "#329875", kicker: "CONTENT / PUBLISHING", note: "Content coordination and publishing across social channels.", fit: "contain" },
-  "stillness-wellness-spaces": { src: "/assets/portfolio/stillness-2.webp", alt: "Stillness wellness space visual", treatment: "sage", accent: "#c3d7b5", kicker: "SPACES / STILLNESS", note: "Quiet environments, natural materials and restorative atmosphere.", fit: "cover" },
-  "parla-perfume-ad": { src: "https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1", alt: "Parla perfume campaign visual", treatment: "plum", accent: "#7553c7", kicker: "FRAGRANCE FILM", note: "A fragrance story expressed through atmosphere, texture and motion.", fit: "cover" },
+  "astree-emerald-hour": {
+    src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1",
+    alt: "ASTRÉE — The Emerald Hour campaign reference board",
+    treatment: "emerald",
+    accent: "#087653",
+    kicker: "THE EMERALD HOUR",
+    note: "A cinematic fashion story shaped by emerald light, movement and atmosphere.",
+    fit: "contain",
+  },
+  "sayeh-character-design": {
+    src: "https://www.dropbox.com/scl/fi/xxgfqf8ji9jqbjazo79kp/file_00000000056081f4a18d01e5b1e0b733.png?rlkey=t8lyhkljeu0gtoiqcrypvm1n9&raw=1",
+    alt: "SAYEH original character design",
+    treatment: "lilac",
+    accent: "#b69ae8",
+    kicker: "CHARACTER STUDY",
+    note: "An original character revealed through expression, proportion and detail.",
+    fit: "contain",
+  },
+  "setare-fashion-house-film": {
+    src: "https://www.dropbox.com/scl/fi/ekhldz7uwyjlww1o6s5eq/VID_20261118_085945_038_bsl.mp4?rlkey=51mztc574pp8rb9faplrqyxq9&raw=1",
+    type: "video",
+    alt: "Setare Fashion House autumn collection film",
+    treatment: "rose",
+    accent: "#f47eaa",
+    kicker: "FASHION IN MOTION",
+    note: "A moving study of silhouette, fabric and seasonal atmosphere.",
+    fit: "cover",
+  },
+  "khaneh-shalvar": {
+    src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1",
+    alt: "Khaneh Shalvar autumn fashion campaign",
+    treatment: "rose",
+    accent: "#d94f91",
+    kicker: "AUTUMN CAMPAIGN",
+    note: "A fashion campaign direction built around texture, styling and warm seasonal tones.",
+    fit: "contain",
+  },
+  "khaneh-mod-setareh": {
+    src: "/assets/portfolio/khaneh_mod_setareh_slide_01.png",
+    alt: "Khaneh Mod Setareh fashion storefront visual",
+    treatment: "sage",
+    accent: "#8ead83",
+    kicker: "FASHION / BRAND WORLD",
+    note: "A visual identity explored across a digital fashion storefront.",
+    fit: "contain",
+  },
+  moodbean: {
+    src: "/assets/portfolio/coffee-1.webp",
+    alt: "Coffee Rituals visual",
+    treatment: "olive",
+    accent: "#e7dcc8",
+    kicker: "COFFEE RITUALS",
+    note: "A sensory visual story from the coffee bean to the final espresso.",
+    fit: "cover",
+  },
+  "random-pieces": {
+    src: "/assets/portfolio/random-1.webp",
+    alt: "Random Pieces graphic experiment",
+    treatment: "lilac",
+    accent: "#9878d5",
+    kicker: "GRAPHIC EXPERIMENTS",
+    note: "An independent archive of color, typography and visual composition.",
+    fit: "cover",
+  },
+  "turquoise-jewelry-set": {
+    src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
+    alt: "Turquoise jewelry set on model",
+    treatment: "sage",
+    accent: "#547fea",
+    kicker: "OBJECT / IMAGE-MAKING",
+    note: "An AI-led jewelry concept developed through product and model imagery.",
+    fit: "contain",
+  },
+  "turkish-coffee-packaging": {
+    src: "https://www.dropbox.com/scl/fi/kvfuw5kdovtngybol6ia0/lv_0_20260919130442.jpg?rlkey=h11cbdjbe82q6ztuygi7zq91g&raw=1",
+    alt: "Turkish coffee packaging concept",
+    treatment: "olive",
+    accent: "#b9ae9d",
+    kicker: "PACKAGING SYSTEM",
+    note: "A three-roast packaging family held together by one visual language.",
+    fit: "contain",
+  },
+  nikmehr: {
+    src: "/assets/portfolio/nikmehr-v2.webp",
+    alt: "Nikmehr social content publishing visual",
+    treatment: "emerald",
+    accent: "#329875",
+    kicker: "CONTENT / PUBLISHING",
+    note: "Content coordination and publishing across social channels.",
+    fit: "contain",
+  },
+  "stillness-wellness-spaces": {
+    src: "/assets/portfolio/stillness-2.webp",
+    alt: "Stillness wellness space visual",
+    treatment: "sage",
+    accent: "#c3d7b5",
+    kicker: "SPACES / STILLNESS",
+    note: "Quiet environments, natural materials and restorative atmosphere.",
+    fit: "cover",
+  },
+  "parla-perfume-ad": {
+    src: "https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1",
+    alt: "Parla perfume campaign visual",
+    treatment: "plum",
+    accent: "#7553c7",
+    kicker: "FRAGRANCE FILM",
+    note: "A fragrance story expressed through atmosphere, texture and motion.",
+    fit: "cover",
+  },
 };
 
 export function CinematicShowcase() {
@@ -34,13 +131,22 @@ export function CinematicShowcase() {
   const [active, setActive] = useState(0);
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const wallRef = useRef<HTMLDivElement>(null);
-  const pointerRef = useRef<{ id: number; x: number; y: number; last: number; velocity: number; axis: "x" | "y"; moved: boolean } | null>(null);
+  const pointerRef = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    last: number;
+    velocity: number;
+    axis: "x" | "y";
+    moved: boolean;
+  } | null>(null);
   const suppressClick = useRef(false);
   const current = slides[active];
   const visual = current ? visuals[current.id] : undefined;
   if (!current || !visual) return null;
 
-  const move = (direction: number) => setActive((index) => (index + direction + slides.length) % slides.length);
+  const move = (direction: number) =>
+    setActive((index) => (index + direction + slides.length) % slides.length);
   const panelOffsets = [-2, -1, 0, 1, 2];
   const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
 
@@ -89,26 +195,46 @@ export function CinematicShowcase() {
     if (shouldMove) {
       suppressClick.current = true;
       move(delta < 0 || (Math.abs(delta) < threshold && pointer.velocity < 0) ? 1 : -1);
-      window.setTimeout(() => { suppressClick.current = false; }, 120);
+      window.setTimeout(() => {
+        suppressClick.current = false;
+      }, 120);
     }
   };
 
   const setRatio = (id: string, width: number, height: number) => {
     if (!width || !height) return;
     const ratio = Math.max(0.58, Math.min(1.8, width / height));
-    setRatios((previous) => previous[id] === ratio ? previous : { ...previous, [id]: ratio });
+    setRatios((previous) => (previous[id] === ratio ? previous : { ...previous, [id]: ratio }));
   };
 
   return (
-    <section className={`spatial-showcase spatial-showcase--${visual.treatment}`} aria-label="Selected creative projects" style={{ "--showcase-accent": visual.accent } as CSSProperties}>
+    <section
+      className={`spatial-showcase spatial-showcase--${visual.treatment}`}
+      aria-label="Selected creative projects"
+      style={{ "--showcase-accent": visual.accent } as CSSProperties}
+    >
       <div className="spatial-showcase__topline">
-        <span>SETAREH RAHIMI <i aria-hidden="true">✳</i> CREATIVE PORTFOLIO</span>
+        <span>
+          SETAREH RAHIMI <i aria-hidden="true">✳</i> CREATIVE PORTFOLIO
+        </span>
         <span>SELECTED WORLDS / {String(slides.length).padStart(2, "0")} PROJECTS</span>
       </div>
 
-      <div className="spatial-showcase__gallery" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-        <div className="spatial-showcase__ambient spatial-showcase__ambient--one" aria-hidden="true" />
-        <div className="spatial-showcase__ambient spatial-showcase__ambient--two" aria-hidden="true" />
+      <div
+        className="spatial-showcase__gallery"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        <div
+          className="spatial-showcase__ambient spatial-showcase__ambient--one"
+          aria-hidden="true"
+        />
+        <div
+          className="spatial-showcase__ambient spatial-showcase__ambient--two"
+          aria-hidden="true"
+        />
         <div className="spatial-showcase__wall" ref={wallRef}>
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
@@ -134,9 +260,35 @@ export function CinematicShowcase() {
               >
                 <span className="spatial-panel__image">
                   {item.type === "video" ? (
-                    <video src={item.src} muted loop playsInline autoPlay={selected} preload="metadata" onLoadedMetadata={(event) => setRatio(project.id, event.currentTarget.videoWidth, event.currentTarget.videoHeight)} />
+                    <video
+                      src={item.src}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay={selected}
+                      preload="metadata"
+                      onLoadedMetadata={(event) =>
+                        setRatio(
+                          project.id,
+                          event.currentTarget.videoWidth,
+                          event.currentTarget.videoHeight,
+                        )
+                      }
+                    />
                   ) : (
-                    <img src={item.src} alt={item.alt} loading={Math.abs(offset) < 2 ? "eager" : "lazy"} draggable={false} onLoad={(event) => setRatio(project.id, event.currentTarget.naturalWidth, event.currentTarget.naturalHeight)} />
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading={Math.abs(offset) < 2 ? "eager" : "lazy"}
+                      draggable={false}
+                      onLoad={(event) =>
+                        setRatio(
+                          project.id,
+                          event.currentTarget.naturalWidth,
+                          event.currentTarget.naturalHeight,
+                        )
+                      }
+                    />
                   )}
                 </span>
                 <span className="spatial-panel__glass" aria-hidden="true" />
@@ -149,24 +301,41 @@ export function CinematicShowcase() {
             );
           })}
         </div>
-        <div className="spatial-showcase__hint"><span>DRAG TO EXPLORE</span><i aria-hidden="true">✳</i><span>SELECT TO OPEN</span></div>
+        <div className="spatial-showcase__hint">
+          <span>DRAG TO EXPLORE</span>
+          <i aria-hidden="true">✳</i>
+          <span>SELECT TO OPEN</span>
+        </div>
       </div>
 
       <div className="spatial-showcase__details" aria-live="polite" aria-atomic="true">
         <div>
-          <p className="spatial-showcase__kicker">{visual.kicker} <span>— {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</span></p>
+          <p className="spatial-showcase__kicker">
+            {visual.kicker}{" "}
+            <span>
+              — {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+            </span>
+          </p>
           <h2>{current.title}</h2>
           <p>{visual.note}</p>
         </div>
-        <a href={`/work/${current.id}`}>EXPLORE PROJECT <ArrowUpRight size={17} /></a>
+        <a href={`/work/${current.id}`}>
+          EXPLORE PROJECT <ArrowUpRight size={17} />
+        </a>
       </div>
 
       <div className="spatial-showcase__controls">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous project"><ArrowLeft /></button>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous project">
+          <ArrowLeft />
+        </button>
         <div className="spatial-showcase__progress" aria-label="Project position">
-          <span>{String(active + 1).padStart(2, "0")}</span><i /><span>{String(slides.length).padStart(2, "0")}</span>
+          <span>{String(active + 1).padStart(2, "0")}</span>
+          <i />
+          <span>{String(slides.length).padStart(2, "0")}</span>
         </div>
-        <button type="button" onClick={() => move(1)} aria-label="Next project"><ArrowRight /></button>
+        <button type="button" onClick={() => move(1)} aria-label="Next project">
+          <ArrowRight />
+        </button>
       </div>
 
       <style>{`

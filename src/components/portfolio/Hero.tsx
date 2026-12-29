@@ -34,7 +34,13 @@ export function Hero() {
 
         <h1 id="hero-title" className="pm-hero-title">
           <span className="pm-hero-playful" aria-label="PLAYFUL">
-            <span>P</span><span>L</span><span>A</span><span>Y</span><span>F</span><span>U</span><span>L</span>
+            <span>P</span>
+            <span>L</span>
+            <span>A</span>
+            <span>Y</span>
+            <span>F</span>
+            <span>U</span>
+            <span>L</span>
           </span>
           <span className="pm-hero-title-accent">MATTER</span>
         </h1>
