@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -5,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Plus Jakarta Sans", "Syne", "Manrope", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", "Manrope", sans-serif;
   --font-sans: "Plus Jakarta Sans", "Manrope", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 2px);
@@ -5658,5 +5659,92 @@
   @media (max-width: 700px) {
     .pm-section-head__persian { margin-top: .45rem; font-size: .86rem; }
     .pm-persian-title, .pm-persian-description, .pm-persian-about { font-size: .85rem; }
+  }
+}
+
+
+/* Playful type treatment — expressive English display, Persian typography stays untouched. */
+@layer components {
+  .pm-hero-title,
+  .pm-section-head__title,
+  .pm-capabilities-intro h3,
+  .pm-capability-row h3,
+  .pm-experience-content h3,
+  .pm-contact h2 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+
+  .pm-hero-title,
+  .pm-section-head__title {
+    background: linear-gradient(112deg,
+      var(--green-forest) 0%,
+      var(--green-emerald) 28%,
+      var(--pink-rose) 57%,
+      var(--purple-orchid) 82%,
+      var(--green-jewel) 100%);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 rgb(117 83 199 / 7%));
+  }
+  .pm-hero-title-accent {
+    background: linear-gradient(115deg, var(--pink-deep), var(--pink-rose) 48%, var(--purple-orchid));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pm-section-head__title {
+    position: relative;
+    display: inline-block;
+    padding: .04em .04em .1em 0;
+    background-image:
+      linear-gradient(110deg, var(--green-forest), var(--green-emerald) 25%, var(--pink-rose) 62%, var(--purple-orchid));
+  }
+  .pm-section-head__titles {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .pm-section-head__titles::after {
+    content: "";
+    position: absolute;
+    left: .08em;
+    bottom: -.48rem;
+    width: 38%;
+    height: .23rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink-bubblegum), var(--purple-lilac), var(--green-sage));
+    transform: rotate(-1.5deg);
+  }
+  .pm-capabilities-intro h3,
+  .pm-capability-row h3,
+  .pm-experience-content h3 {
+    color: var(--green-forest);
+    text-shadow: 1.5px 1.5px 0 rgb(244 184 203 / 45%);
+  }
+  .pm-contact h2 {
+    color: var(--neutral-cream);
+    text-shadow: 2px 3px 0 rgb(217 79 145 / 32%), 4px 5px 0 rgb(152 120 213 / 18%);
+  }
+  .pm-section-head__index i {
+    height: 5px;
+    box-shadow: 0 2px 8px rgb(217 79 145 / 16%);
+  }
+  .pm-section-head__persian {
+    margin-top: .65rem;
+    color: var(--pink-deep);
+  }
+  @media (max-width: 640px) {
+    .pm-section-head__titles::after { bottom: -.38rem; height: .18rem; }
+    .pm-hero-title { letter-spacing: -.055em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pm-hero-title { background-position: 100% 50%; }
   }
 }
