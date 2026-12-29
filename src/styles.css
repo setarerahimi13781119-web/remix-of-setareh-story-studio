@@ -5767,26 +5767,109 @@
   .pm-hero-playful {
     display: inline-flex;
     align-items: baseline;
-    gap: -.015em;
+    gap: 0;
     font-family: "Baloo 2", "Bricolage Grotesque", sans-serif;
+    font-size: 1.035em;
     font-weight: 800;
-    letter-spacing: -.075em;
+    letter-spacing: -.085em;
+    filter: drop-shadow(0 5px 0 rgb(18 61 53 / 8%));
+    isolation: isolate;
   }
   .pm-hero-playful > span {
+    position: relative;
     display: inline-block;
     color: var(--green-forest);
     -webkit-text-fill-color: currentColor;
-    transition: transform 260ms cubic-bezier(.2,.8,.2,1), color 260ms ease;
+    -webkit-text-stroke: .012em rgb(255 255 255 / 28%);
+    text-shadow: 0 .035em 0 rgb(18 61 53 / 14%), 0 .075em .11em rgb(18 61 53 / 10%);
+    transform-origin: 50% 85%;
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1), color 260ms ease, filter 260ms ease;
   }
+  .pm-hero-playful > span:nth-child(2) { transform: rotate(3deg) translateY(.025em); }
+  .pm-hero-playful > span:nth-child(3) { transform: rotate(-4deg) translateY(-.025em); }
+  .pm-hero-playful > span:nth-child(4) { transform: rotate(2deg) translateY(.015em); }
+  .pm-hero-playful > span:nth-child(5) { transform: rotate(-3deg) translateY(-.015em); }
+  .pm-hero-playful > span:nth-child(6) { transform: rotate(3deg) translateY(.02em); }
   .pm-hero-playful > span:nth-child(2),
   .pm-hero-playful > span:nth-child(6) { color: var(--green-emerald); }
   .pm-hero-playful > span:nth-child(3),
   .pm-hero-playful > span:nth-child(7) { color: var(--pink-rose); }
   .pm-hero-playful > span:nth-child(4) { color: var(--purple-orchid); }
   .pm-hero-playful > span:nth-child(5) { color: var(--green-jewel); }
-  .pm-hero-playful:hover > span:nth-child(odd) { transform: translateY(-.07em) rotate(-3deg); }
-  .pm-hero-playful:hover > span:nth-child(even) { transform: translateY(.035em) rotate(2deg); }
+   .pm-hero-playful:hover > span { filter: saturate(1.22) drop-shadow(0 5px 5px rgb(18 61 53 / 13%)); }
+  .pm-hero-playful:hover > span:nth-child(odd) { transform: translateY(-.12em) rotate(-7deg); }
+  .pm-hero-playful:hover > span:nth-child(even) { transform: translateY(.055em) rotate(6deg); }
   @media (prefers-reduced-motion: reduce) {
     .pm-hero-playful > span { transition: none; }
+  }
+}
+
+/* Hero CTA — tactile, glossy capsule with a playful orbiting arrow. */
+@layer components {
+  .pm-hero-actions .pm-cta-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    min-height: 3.65rem;
+    padding: .55rem .65rem .55rem 1.55rem;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgb(255 255 255 / 42%);
+    border-radius: 999px;
+    background: linear-gradient(118deg, #123d35 0%, #087653 52%, #329875 100%);
+    color: #fff8ec;
+    font: 700 .78rem/1 "Bricolage Grotesque", sans-serif;
+    letter-spacing: .015em;
+    box-shadow: 0 5px 0 #0c302a, 0 13px 25px rgb(18 61 53 / 20%), inset 0 1px 0 rgb(255 255 255 / 28%);
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease, background 320ms ease;
+  }
+  .pm-hero-actions .pm-cta-primary::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -65%;
+    left: -28%;
+    width: 48%;
+    height: 230%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 23%), transparent);
+    transform: rotate(24deg);
+    transition: left 550ms cubic-bezier(.2,.8,.2,1);
+  }
+  .pm-hero-actions .pm-cta-primary span {
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f47eaa, #d94f91);
+    color: white;
+    font-size: 1.25rem;
+    line-height: 1;
+    box-shadow: 0 3px 9px rgb(0 0 0 / 16%), inset 0 1px 0 rgb(255 255 255 / 38%);
+    transition: transform 360ms cubic-bezier(.2,.8,.2,1), background 260ms ease;
+  }
+  .pm-hero-actions .pm-cta-primary:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(118deg, #174b40, #0b8960 55%, #3ba982);
+    box-shadow: 0 8px 0 #0c302a, 0 19px 30px rgb(18 61 53 / 23%), inset 0 1px 0 rgb(255 255 255 / 35%);
+  }
+  .pm-hero-actions .pm-cta-primary:hover::before { left: 115%; }
+  .pm-hero-actions .pm-cta-primary:hover span {
+    transform: translateY(3px) rotate(8deg) scale(1.06);
+    background: linear-gradient(145deg, #f99abb, #c93c80);
+  }
+  .pm-hero-actions .pm-cta-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0c302a, 0 7px 14px rgb(18 61 53 / 16%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-hero-actions .pm-cta-primary,
+    .pm-hero-actions .pm-cta-primary::before,
+    .pm-hero-actions .pm-cta-primary span { transition: none; }
   }
 }
