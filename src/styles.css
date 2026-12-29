@@ -164,6 +164,12 @@
   }
 }
 
+@utility font-persian {
+  font-family: "Vazirmatn", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: normal;
+  line-height: 1.9;
+}
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
