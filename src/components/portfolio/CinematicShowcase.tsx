@@ -246,7 +246,9 @@ export function CinematicShowcase() {
             const item = visuals[project.id];
             if (!item) return null;
             const selected = offset === 0;
-            const ratio = ratios[project.id] ?? (item.type === "video" ? 0.78 : 1);
+            const ratio =
+              ratios[project.id] ??
+              (project.id === "astree-emerald-hour" ? 9 / 16 : item.type === "video" ? 0.78 : 1);
             return (
               <button
                 className={`spatial-panel ${selected ? "spatial-panel--active" : ""} spatial-panel--offset-${offset}`}
@@ -387,7 +389,7 @@ export function CinematicShowcase() {
           .spatial-showcase{padding:.35rem 0 .8rem;margin:.8rem auto}
           .spatial-showcase__topline{font-size:.46rem;letter-spacing:.07em;margin:0 .6rem .25rem}
           .spatial-showcase__gallery{height:clamp(650px,170vw,850px);perspective:1250px;touch-action:none}
-          .spatial-panel{width:min(78vw,calc(48vh * var(--panel-ratio)));max-height:48vh;border-radius:15px}
+          .spatial-panel{width:min(78vw,calc(48vh * var(--panel-ratio)));height:auto;aspect-ratio:var(--panel-ratio);max-height:48vh;border-radius:15px}
           .spatial-panel--active{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + var(--drag-y))) translateZ(75px) scale(1.015)}
           .spatial-panel--offset-1{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + 67% + var(--drag-y))) rotateX(-20deg) translateZ(-65px) scale(.78)}
           .spatial-panel--offset--1{transform:translate(calc(-50% + var(--drag-x)),calc(-50% - 67% + var(--drag-y))) rotateX(20deg) translateZ(-65px) scale(.78)}
