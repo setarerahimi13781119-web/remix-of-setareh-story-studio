@@ -3,8 +3,8 @@ import { profile, nikmehrWork, projects, work, capabilities, experience } from "
 
 describe("Profile contact links", () => {
   it("keeps the confirmed LinkedIn and JobVision CV destinations", () => {
-    expect(profile.linkedin).toBe("https://linkedin.com/in/setare-rahimi-968a0a274");
-    expect(profile.cv).toBe("https://jobvision.ir/cv/setare-rahimi-174320");
+    expect(profile.linkedin).toBe("https://linkedin.com/in/setareh-rahimi-968a0a274");
+    expect(profile.cv).toBe("https://jobvision.ir/cv/setareh-rahimi-174320");
   });
 
   it("uses valid secure external destinations", () => {
