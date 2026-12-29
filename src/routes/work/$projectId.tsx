@@ -168,14 +168,7 @@ function ProjectPage() {
           {project.note}
         </p>
 
-        <div className="mt-14 border-t border-rule pt-8">
-          <a
-            href={`/#project-${project.id}`}
-            className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
-          >
-            Open full project preview <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+
       </div>
     </main>
   );
