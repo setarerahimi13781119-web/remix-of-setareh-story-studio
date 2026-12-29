@@ -18,58 +18,58 @@ const visuals: Record<string, ProjectVisual> = {
   "astree-emerald-hour": {
     src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1",
     alt: "ASTRÉE — The Emerald Hour campaign reference board",
-    treatment: "emerald", accent: "#79d5a5", kicker: "THE EMERALD HOUR",
+    treatment: "emerald", accent: "#087653", kicker: "THE EMERALD HOUR",
     note: "A cinematic fashion story shaped by emerald light, movement and atmosphere.", fit: "contain",
   },
   "sayeh-character-design": {
     src: "https://www.dropbox.com/scl/fi/xxgfqf8ji9jqbjazo79kp/file_00000000056081f4a18d01e5b1e0b733.png?rlkey=t8lyhkljeu0gtoiqcrypvm1n9&raw=1",
-    alt: "SAYEH original character design", treatment: "lilac", accent: "#b99be8",
+    alt: "SAYEH original character design", treatment: "lilac", accent: "#b69ae8",
     kicker: "CHARACTER STUDY", note: "An original character revealed through expression, proportion and detail.", fit: "contain",
   },
   "setare-fashion-house-film": {
     src: "https://www.dropbox.com/scl/fi/ekhldz7uwyjlww1o6s5eq/VID_20261118_085945_038_bsl.mp4?rlkey=51mztc574pp8rb9faplrqyxq9&raw=1",
-    type: "video", alt: "Setare Fashion House autumn collection film", treatment: "rose", accent: "#e98bb3",
+    type: "video", alt: "Setare Fashion House autumn collection film", treatment: "rose", accent: "#f47eaa",
     kicker: "FASHION IN MOTION", note: "A moving study of silhouette, fabric and seasonal atmosphere.", fit: "cover",
   },
   "khaneh-shalvar": {
     src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1",
-    alt: "Khaneh Shalvar autumn fashion campaign", treatment: "rose", accent: "#ed9ab7",
+    alt: "Khaneh Shalvar autumn fashion campaign", treatment: "rose", accent: "#d94f91",
     kicker: "AUTUMN CAMPAIGN", note: "A fashion campaign direction built around texture, styling and warm seasonal tones.", fit: "contain",
   },
   "khaneh-mod-setareh": {
     src: "/assets/portfolio/khaneh_mod_setareh_slide_01.png", alt: "Khaneh Mod Setareh fashion storefront visual",
-    treatment: "sage", accent: "#8fc9a9", kicker: "FASHION / BRAND WORLD",
+    treatment: "sage", accent: "#8ead83", kicker: "FASHION / BRAND WORLD",
     note: "A visual identity explored across a digital fashion storefront.", fit: "contain",
   },
   moodbean: {
-    src: "/assets/portfolio/coffee-1.webp", alt: "Coffee Rituals visual", treatment: "olive", accent: "#d5b77c",
+    src: "/assets/portfolio/coffee-1.webp", alt: "Coffee Rituals visual", treatment: "olive", accent: "#e7dcc8",
     kicker: "COFFEE RITUALS", note: "A sensory visual story from the coffee bean to the final espresso.", fit: "cover",
   },
   "random-pieces": {
-    src: "/assets/portfolio/random-1.webp", alt: "Random Pieces graphic experiment", treatment: "lilac", accent: "#c5a0df",
+    src: "/assets/portfolio/random-1.webp", alt: "Random Pieces graphic experiment", treatment: "lilac", accent: "#9878d5",
     kicker: "GRAPHIC EXPERIMENTS", note: "An independent archive of color, typography and visual composition.", fit: "cover",
   },
   "turquoise-jewelry-set": {
     src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
-    alt: "Turquoise jewelry set on model", treatment: "sage", accent: "#70cfc5",
+    alt: "Turquoise jewelry set on model", treatment: "sage", accent: "#547fea",
     kicker: "OBJECT / IMAGE-MAKING", note: "An AI-led jewelry concept developed through product and model imagery.", fit: "contain",
   },
   "turkish-coffee-packaging": {
     src: "https://www.dropbox.com/scl/fi/kvfuw5kdovtngybol6ia0/lv_0_20260919130442.jpg?rlkey=h11cbdjbe82q6ztuygi7zq91g&raw=1",
-    alt: "Turkish coffee packaging concept", treatment: "olive", accent: "#d9bd86",
+    alt: "Turkish coffee packaging concept", treatment: "olive", accent: "#b9ae9d",
     kicker: "PACKAGING SYSTEM", note: "A three-roast packaging family held together by one visual language.", fit: "contain",
   },
   nikmehr: {
-    src: "/assets/portfolio/nikmehr-v2.webp", alt: "Nikmehr social content publishing visual", treatment: "emerald", accent: "#8bcda9",
+    src: "/assets/portfolio/nikmehr-v2.webp", alt: "Nikmehr social content publishing visual", treatment: "emerald", accent: "#329875",
     kicker: "CONTENT / PUBLISHING", note: "Content coordination and publishing across social channels.", fit: "contain",
   },
   "stillness-wellness-spaces": {
-    src: "/assets/portfolio/stillness-2.webp", alt: "Stillness wellness space visual", treatment: "sage", accent: "#a8cfb4",
+    src: "/assets/portfolio/stillness-2.webp", alt: "Stillness wellness space visual", treatment: "sage", accent: "#c3d7b5",
     kicker: "SPACES / STILLNESS", note: "Quiet environments, natural materials and restorative atmosphere.", fit: "cover",
   },
   "parla-perfume-ad": {
     src: "https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1",
-    alt: "Parla perfume campaign visual", treatment: "plum", accent: "#c6a0d8",
+    alt: "Parla perfume campaign visual", treatment: "plum", accent: "#7553c7",
     kicker: "FRAGRANCE FILM", note: "A fragrance story expressed through atmosphere, texture and motion.", fit: "cover",
   },
 };
@@ -79,15 +79,24 @@ export function CinematicShowcase() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const touchStart = useRef<number | null>(null);
   const current = slides[active];
   const visual = current ? visuals[current.id] : undefined;
 
   useEffect(() => {
-    if (paused || hovered || slides.length < 2) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setReducedMotion(preference.matches);
+    syncPreference();
+    preference.addEventListener("change", syncPreference);
+    return () => preference.removeEventListener("change", syncPreference);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || paused || hovered || slides.length < 2) return;
     const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), 7000);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, slides.length]);
+  }, [reducedMotion, paused, hovered, slides.length]);
 
   const move = (direction: number) => setActive((index) => (index + direction + slides.length) % slides.length);
 
@@ -138,14 +147,12 @@ export function CinematicShowcase() {
         <div className="editorial-showcase__colorfield" aria-hidden="true" />
         <div className="editorial-showcase__giant-index" aria-hidden="true">{number}</div>
         <div className="editorial-showcase__ribbon editorial-showcase__ribbon--one" aria-hidden="true" />
-        <div className="editorial-showcase__ribbon editorial-showcase__ribbon--two" aria-hidden="true" />
         <div className="editorial-showcase__orb editorial-showcase__orb--one" aria-hidden="true" />
         <div className="editorial-showcase__orb editorial-showcase__orb--two" aria-hidden="true" />
-        <div className="editorial-showcase__orb editorial-showcase__orb--three" aria-hidden="true" />
 
         <div className="editorial-showcase__media" key={current.id}>
           {visual.type === "video" ? (
-            <video src={visual.src} autoPlay muted loop playsInline preload="metadata" aria-label={visual.alt} />
+            <video src={visual.src} autoPlay={!reducedMotion} controls={reducedMotion} muted loop playsInline preload="metadata" aria-label={visual.alt} />
           ) : (
             <img src={visual.src} alt={visual.alt} loading={active === 0 ? "eager" : "lazy"} />
           )}
@@ -159,7 +166,7 @@ export function CinematicShowcase() {
         </div>
       </div>
 
-      <div className="editorial-showcase__caption" key={`caption-${current.id}`}>
+      <div className="editorial-showcase__caption" key={`caption-${current.id}`} aria-live="polite" aria-atomic="true">
         <div className="editorial-showcase__copy">
           <p className="editorial-showcase__kicker">{visual.kicker}</p>
           <h3>{current.title}</h3>
@@ -203,11 +210,9 @@ export function CinematicShowcase() {
         .editorial-showcase__media img{object-fit:${visual.fit ?? "contain"}}
         .editorial-showcase__ribbon{position:absolute;z-index:1;pointer-events:none;border:clamp(8px,1.2vw,17px) solid color-mix(in srgb,var(--showcase-accent) 58%,white);border-radius:50%;filter:drop-shadow(0 18px 22px rgba(40,54,45,.12));opacity:.8}
         .editorial-showcase__ribbon--one{width:clamp(180px,30vw,420px);height:clamp(110px,17vw,235px);right:-5%;top:9%;transform:rotate(-28deg);border-left-color:transparent;border-bottom-color:color-mix(in srgb,var(--showcase-accent) 28%,white)}
-        .editorial-showcase__ribbon--two{width:clamp(150px,22vw,310px);height:clamp(95px,14vw,195px);left:-5%;bottom:8%;transform:rotate(24deg);border-right-color:transparent;border-top-color:color-mix(in srgb,var(--showcase-accent) 30%,white);opacity:.62}
         .editorial-showcase__orb{position:absolute;z-index:3;aspect-ratio:1;border:1px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none;background:radial-gradient(circle at 27% 19%,#fff 0 4%,rgba(255,255,255,.8) 9%,transparent 26%),radial-gradient(circle at 36% 34%,#fff,var(--showcase-accent) 43%,color-mix(in srgb,var(--showcase-accent) 55%,#263d32) 88%);box-shadow:inset -12px -15px 24px rgba(16,43,33,.16),inset 7px 7px 15px rgba(255,255,255,.8),0 18px 32px rgba(28,55,43,.16)}
         .editorial-showcase__orb--one{width:clamp(42px,6.5vw,88px);top:13%;left:13%;animation:showcase-float-a 9s ease-in-out infinite}
         .editorial-showcase__orb--two{width:clamp(26px,4vw,55px);right:13%;top:27%;animation:showcase-float-b 11s ease-in-out infinite}
-        .editorial-showcase__orb--three{width:clamp(20px,3vw,42px);left:23%;bottom:15%;animation:showcase-float-c 8s ease-in-out infinite}
         .editorial-showcase__vertical{position:absolute;z-index:4;color:color-mix(in srgb,var(--ink) 65%,transparent);font:600 .55rem/1.5 var(--font-mono);letter-spacing:.18em;writing-mode:vertical-rl}
         .editorial-showcase__vertical--left{left:2.2%;bottom:10%;transform:rotate(180deg)}
         .editorial-showcase__vertical--right{right:2.2%;top:9%}
@@ -239,10 +244,8 @@ export function CinematicShowcase() {
           .editorial-showcase__media{width:94%;height:clamp(320px,94vw,440px)}
           .editorial-showcase__giant-index{font-size:clamp(7rem,32vw,12rem);left:2%;top:5%}
           .editorial-showcase__ribbon--one{right:-22%;top:9%}
-          .editorial-showcase__ribbon--two{left:-20%;bottom:10%}
           .editorial-showcase__orb--one{left:7%;top:12%;width:43px}
           .editorial-showcase__orb--two{right:6%;top:25%;width:28px}
-          .editorial-showcase__orb--three{left:15%;bottom:14%;width:21px}
           .editorial-showcase__vertical{font-size:.43rem}
           .editorial-showcase__vertical--left{left:1.4%}
           .editorial-showcase__vertical--right{right:1.4%}
