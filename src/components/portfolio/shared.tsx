@@ -31,7 +31,7 @@ export function SectionHead({ index, title, id }: { index: string; title: string
         <span>{index}</span>
         <i />
       </div>
-      <div className="pm-section-head__titles"><h2 id={id} className="pm-section-head__title">{title}</h2><p className="pm-section-head__persian" lang="fa" dir="rtl">{({"Selected Work":"نمونه‌کارهای منتخب","Areas of focus":"حوزه‌های تمرکز","Experience":"تجربهٔ کاری","About":"دربارهٔ من"} as Record<string, string>)[title] ?? ""}</p></div>
+      <div className={`pm-section-head__titles${title === "Selected Work" ? " pm-section-head__titles--selected" : ""}`}><h2 id={id} className="pm-section-head__title">{title}</h2><p className="pm-section-head__persian" lang="fa" dir="rtl">{({"Selected Work":"نمونه‌کارهای منتخب","Areas of focus":"حوزه‌های تمرکز","Experience":"تجربهٔ کاری","About":"دربارهٔ من"} as Record<string, string>)[title] ?? ""}</p></div>
       <span className="pm-section-head__rule" aria-hidden="true" />
     </div>
   );
