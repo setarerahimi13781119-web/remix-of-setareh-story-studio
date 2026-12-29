@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - portfolio-release-candidate
+      - feature/cinematic-panorama-showcase
   pull_request:
     branches:
       - main
