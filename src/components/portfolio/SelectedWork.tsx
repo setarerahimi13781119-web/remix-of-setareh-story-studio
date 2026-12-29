@@ -277,60 +277,163 @@ function SayehGallery() {
   );
 }
 
-const astreeReferenceBoard =
-  "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1";
 const astreeMainVideo =
-  "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
+  "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
 const astreeModelVideo =
-  "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
-const astreeStoryboardPdf =
-  "https://www.dropbox.com/scl/fi/p133khptrmkm4pkl6wn3w/ASTREE_The_Emerald_Hour_Storyboard_and_Notes-1.pdf?rlkey=e1indu6s15pihu78pgqswg0nr&dl=0";
+  "https://www.dropbox.com/scl/fi/71mgtziwr07h3k819tjer/325406513_1798466623841785.mp4?rlkey=lhtg33xu6dhhqweepnoeg30en&raw=1";
+const astreeStills = [
+  {
+    src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5qaxbpire3l1hh0rtn6apn0p&raw=1",
+    alt: "ASTRÉE campaign — earrings displayed on a sculptural stand",
+    label: "The Earring Study",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/9kmvzbn1hb207qeuph46v/astree_necklace_spotlight.jpg?rlkey=0irpfmuf02gyncklhyscj1zv3&raw=1",
+    alt: "ASTRÉE campaign — necklace spotlight visual",
+    label: "The Necklace",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/l3m22wx7kvv3w14mjexfn/hf_20261227_201055_2dcf4ed6ac0467f3306c9c786ce6299590cca7b90bdd97b2ba64d8ceb77db2a0_e04c605b-edfb-49d6-bd4c-a5049faf56bf.png?rlkey=gk89nrv9o8es7noixondacn1i&raw=1",
+    alt: "ASTRÉE campaign — emerald-toned fashion campaign visual",
+    label: "The Emerald Frame",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1",
+    alt: "ASTRÉE campaign — fashion and jewelry visual",
+    label: "The Campaign Portrait",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/8ujmsz48henrbpm6b8b1x/astree_ring_box_v2.jpg?rlkey=n0ocl865jhl4iartkd76vxvhb&raw=1",
+    alt: "ASTRÉE campaign — ring presentation in a jewelry box",
+    label: "The Ring",
+  },
+];
 
 function AstreeCampaignGallery() {
   return (
-    <figure className="border-t border-rule pt-5">
-      <img
-        src={astreeReferenceBoard}
-        alt="ASTRÉE The Emerald Hour campaign reference board"
-        loading="lazy"
-        className="mb-5 max-h-[900px] w-full bg-card object-contain"
+    <figure className="relative isolate overflow-hidden bg-[#071b16] text-[#f4f0df]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-90"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 82% 4%, rgba(166,190,92,.22), transparent 34%), radial-gradient(ellipse at 8% 52%, rgba(35,91,67,.48), transparent 42%), linear-gradient(145deg, #071b16 0%, #102b21 48%, #07140f 100%)",
+        }}
       />
-      <div className="grid gap-5">
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster={astreeReferenceBoard}
-          className="max-h-[850px] w-full bg-card object-contain"
-        >
-          <source src={astreeMainVideo} type="video/mp4" />
-        </video>
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster={astreeReferenceBoard}
-          className="max-h-[850px] w-full bg-card object-contain"
-        >
-          <source src={astreeModelVideo} type="video/mp4" />
-        </video>
+      <div className="relative px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
+        <div className="flex items-center justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
+          <span className="text-[10px] tracking-[.34em] text-[#c8d59a] sm:text-xs">
+            ASTRÉE / VISUAL CAMPAIGN
+          </span>
+          <span className="text-[10px] tracking-[.24em] text-[#c8b985] sm:text-xs">
+            STUDY Nº 01
+          </span>
+        </div>
+
+        <div className="grid gap-7 py-9 sm:py-12 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-[10px] tracking-[.4em] text-[#b8c878] sm:text-xs">
+              THE WORLD IN EMERALD
+            </p>
+            <h2 className="font-serif text-4xl leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-7xl">
+              The Emerald
+              <span className="block pl-[.8em] italic text-[#c7d39b]">Hour.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-[#e2e4d4]/75 sm:text-base">
+              A cinematic fashion and jewellery concept shaped around deep green tones,
+              sculptural light and the quiet drama of precious objects.
+            </p>
+          </div>
+          <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
+            <span className="block">FASHION</span>
+            <span className="block">JEWELLERY</span>
+            <span className="block">MOTION</span>
+          </div>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[1.25fr_.75fr] lg:items-start">
+          <div className="group relative overflow-hidden border border-[#d6d2b2]/20 bg-black/30 p-2 shadow-[0_24px_70px_rgba(0,0,0,.32)]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="max-h-[780px] w-full bg-black/30 object-contain"
+              aria-label="ASTRÉE — The Emerald Hour campaign film"
+            >
+              <source src={astreeMainVideo} type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+              <span>CAMPAIGN FILM</span>
+              <span>01 / 02</span>
+            </div>
+          </div>
+          <div className="border border-[#d6d2b2]/20 bg-[#dfe5c9]/[.04] p-2">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="max-h-[620px] w-full bg-black/30 object-contain"
+              aria-label="ASTRÉE — The Emerald Hour model film"
+            >
+              <source src={astreeModelVideo} type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+              <span>MODEL STUDY</span>
+              <span>02 / 02</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 flex items-end justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
+          <div>
+            <p className="text-[9px] tracking-[.34em] text-[#b8c878]">OBJECTS & DETAILS</p>
+            <h3 className="mt-2 font-serif text-2xl italic tracking-wide sm:text-3xl">
+              Fragments of emerald
+            </h3>
+          </div>
+          <span className="hidden text-[9px] tracking-[.2em] text-[#c8b985]/70 sm:block">
+            FIVE CAMPAIGN VISUALS
+          </span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+          {astreeStills.map((still, index) => (
+            <a
+              key={still.src}
+              href={still.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group relative block overflow-hidden border border-[#d6d2b2]/15 bg-[#10251d] p-2 transition duration-500 hover:-translate-y-1 hover:border-[#c8d59a]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,.28)] ${index === 2 ? "col-span-2 lg:col-span-2" : "lg:col-span-1"}`}
+              aria-label={`Open full-size image: ${still.label}`}
+            >
+              <div className="flex min-h-[190px] items-center justify-center bg-black/15 sm:min-h-[240px]">
+                <img
+                  src={still.src}
+                  alt={still.alt}
+                  loading="lazy"
+                  className="max-h-[360px] w-full object-contain transition duration-700 group-hover:scale-[1.025]"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
+                <span className="text-[9px] tracking-[.12em] text-[#e5e6d9]/80">
+                  {still.label}
+                </span>
+                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-[#c8b985]" />
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#d6d2b2]/20 pt-5 text-[10px] leading-6 tracking-[.12em] text-[#e2e4d4]/60 sm:flex-row sm:items-center sm:justify-between">
+          <span>SELF-DIRECTED AI-ASSISTED CAMPAIGN CONCEPT</span>
+          <span className="text-[#c8b985]">ART DIRECTION · VISUAL DEVELOPMENT · MOTION</span>
+        </div>
       </div>
-      <a
-        href={astreeStoryboardPdf}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
-      >
-        Open storyboard & creative notes <ArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        A self-directed AI-assisted fashion campaign concept · Reference board, two video pieces and
-        storyboard documentation.
-      </figcaption>
     </figure>
   );
 }
-
 function SetareFashionFilmGallery() {
   return (
     <figure className="border-t border-rule pt-5">
