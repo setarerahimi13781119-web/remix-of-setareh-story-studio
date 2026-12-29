@@ -5750,54 +5750,20 @@
 }
 
 
-/* Signature typography system — expressive display paired with quiet editorial text. */
+/* Selected Work keeps its expressive display face; other headings retain the previous typography. */
 @layer components {
-  /* Hero wordmark: two contrasting voices, not one generic gradient treatment. */
-  .pm-hero-title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .025em;
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-size: clamp(4.2rem, 10.4vw, 9.4rem);
-    font-weight: 800;
-    letter-spacing: -.085em;
-    line-height: .78;
-    filter: none;
-  }
-  .pm-hero-title > span:first-child {
-    color: var(--green-forest);
-    -webkit-text-fill-color: currentColor;
-    background: none;
-    text-shadow: .035em .035em 0 var(--pink-blush), .065em .065em 0 rgb(117 83 199 / 16%);
-  }
-  .pm-hero-title > .pm-hero-title-accent {
-    align-self: flex-start;
-    margin-left: .12em;
-    padding: .02em .08em .12em .02em;
-    color: var(--pink-deep);
-    -webkit-text-fill-color: currentColor;
-    background: none;
-    font-family: "DM Serif Display", Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -.055em;
-    line-height: .94;
-    text-shadow: .025em .035em 0 var(--purple-lilac);
-  }
-
-  /* Section headings: bold but cleaner than the wordmark; a small printed accent supplies texture. */
-  .pm-section-head__title {
+  .pm-section-head__titles--selected .pm-section-head__title {
     max-width: 17ch;
     color: var(--green-forest);
     -webkit-text-fill-color: currentColor;
     background: none;
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
     font-size: clamp(2.5rem, 6vw, 5.4rem);
     font-weight: 800;
     letter-spacing: -.075em;
     text-shadow: .018em .025em 0 rgb(244 184 203 / 70%);
   }
-  .pm-section-head__titles::after {
+  .pm-section-head__titles--selected::after {
     width: 42%;
     height: .2rem;
     background: repeating-linear-gradient(90deg,
@@ -5805,50 +5771,8 @@
       var(--purple-orchid) 13px 25px,
       var(--green-sage) 25px 38px);
   }
-
-  /* Project and content titles stay compact and crisp. */
-  .pm-capabilities-intro h3,
-  .pm-capability-row h3,
-  .pm-experience-content h3,
-  .pm-about-detail-title {
-    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-    font-weight: 700;
-    letter-spacing: -.045em;
-    text-shadow: none;
-  }
-  .pm-capability-row h3,
-  .pm-experience-content h3 { color: var(--green-forest); }
-  .pm-experience-org,
-  .pm-section-head__index,
-  .pm-art-index,
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: .68rem;
-    letter-spacing: .12em;
-  }
-
-  /* Long-form copy deliberately retreats: smaller, lighter, more breathable. */
-  .pm-capability-row p,
-  .pm-experience-description,
-  .pm-about-detail > p:not(.pm-about-detail-title),
-  .pm-persian-description,
-  .pm-persian-about {
-    font-size: .86rem;
-    font-weight: 400;
-    line-height: 1.85;
-    letter-spacing: 0;
-  }
-  .pm-hero-tagline {
-    font-family: "DM Serif Display", Georgia, serif;
-    font-style: italic;
-    letter-spacing: -.025em;
-  }
   @media (max-width: 640px) {
-    .pm-hero-title {
-      font-size: clamp(3.65rem, 17vw, 6.2rem);
-      line-height: .82;
-    }
-    .pm-section-head__title {
+    .pm-section-head__titles--selected .pm-section-head__title {
       font-size: clamp(2.35rem, 10.5vw, 3.8rem);
     }
   }
