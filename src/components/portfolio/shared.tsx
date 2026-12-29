@@ -28,7 +28,7 @@ export function SectionHead({ index, title, id }: { index: string; title: string
   return (
     <div className="pm-section-head">
       <div className="pm-section-head__index" aria-hidden="true">
-        <span>0{index}</span>
+        <span>{index}</span>
         <i />
       </div>
       <h2 id={id} className="pm-section-head__title">{title}</h2>
