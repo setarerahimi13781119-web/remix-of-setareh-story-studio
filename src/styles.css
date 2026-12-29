@@ -3966,8 +3966,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .pm-hero--fullbleed .pm-sculpture-stage,
   .pm-hero--fullbleed .pm-cloud-field .pm-form {
     animation: none !important;
+  }
+  .pm-hero--fullbleed .pm-form {
+    filter: drop-shadow(0 18px 17px rgb(49 55 39 / 13%)) !important;
   }
 }
 
