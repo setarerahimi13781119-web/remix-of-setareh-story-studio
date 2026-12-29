@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "./shared";
 
@@ -9,6 +9,15 @@ const portraitVideo =
 
 export function Hero() {
   const [portraitUnavailable, setPortraitUnavailable] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setReducedMotion(preference.matches);
+    syncPreference();
+    preference.addEventListener("change", syncPreference);
+    return () => preference.removeEventListener("change", syncPreference);
+  }, []);
 
   return (
     <section id="top" aria-labelledby="hero-title" className="pm-hero pm-hero--fullbleed">
@@ -155,11 +164,12 @@ export function Hero() {
             {!portraitUnavailable && (
               <video
                 className="pm-portrait-video"
-                autoPlay
+                autoPlay={!reducedMotion}
+                controls={reducedMotion}
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload={reducedMotion ? "metadata" : "auto"}
                 poster={identityArtwork}
                 aria-label="Animated portrait"
                 onError={() => setPortraitUnavailable(true)}
