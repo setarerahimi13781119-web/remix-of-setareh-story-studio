@@ -19,8 +19,8 @@ export const profile = {
   headline: "AI Creative Lead",
   intro: "AI-Driven Creative Development",
   email: "setarerahimi1119@gmail.com",
-  linkedin: "https://linkedin.com/in/setare-rahimi-968a0a274",
-  cv: "https://jobvision.ir/cv/setare-rahimi-174320",
+  linkedin: "https://linkedin.com/in/setareh-rahimi-968a0a274",
+  cv: "https://jobvision.ir/cv/setareh-rahimi-174320",
   // Availability preference, not a credential — keep phrasing as a preference.
   availability: "Seeking a full-time, on-site role.",
 };
