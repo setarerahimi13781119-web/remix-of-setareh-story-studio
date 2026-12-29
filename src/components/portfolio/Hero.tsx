@@ -21,6 +21,11 @@ export function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="pm-hero pm-hero--fullbleed">
+      <div className="pm-hero-discoveries" aria-hidden="true">
+        <span className="pm-hero-discovery pm-hero-discovery--orbit">✳</span>
+        <span className="pm-hero-discovery pm-hero-discovery--index">FORM / 001</span>
+        <span className="pm-hero-discovery pm-hero-discovery--spark">✦</span>
+      </div>
       <Reveal className="pm-hero-copy col-span-1 md:col-span-7">
         <p className="pm-hero-eyebrow eyebrow mb-7 flex items-center gap-3">
           <span className="pm-eyebrow-dot" aria-hidden="true" />
