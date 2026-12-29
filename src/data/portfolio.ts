@@ -101,7 +101,6 @@ export const portfolioProjectOrder = [
   "khaneh-shalvar",
   "khaneh-mod-setareh",
   "moodbean",
-  "random-pieces",
   "turquoise-jewelry-set",
   "turkish-coffee-packaging",
   "nikmehr",
@@ -214,24 +213,6 @@ export const projects: PortfolioProject[] = [
     note: "Coffee imagery and process-led visual storytelling.",
   },
   {
-    id: "random-pieces",
-    title: "Random Pieces — Graphic Experiments",
-    coverLabel: "Independent graphic archive",
-    category: "Graphic Design · Visual Exploration",
-    role: "Independent visual exploration",
-    summary:
-      "A collection of independent graphic experiments, compositions and poster-led visual studies.",
-    context:
-      "Random Pieces brings together exploratory graphic work as a flexible visual archive, focused on composition, color, typography and form.",
-    scope: [
-      "Graphic compositions and poster explorations",
-      "Typography, color and layout studies",
-      "Independent visual experiments",
-    ],
-    status: "exploration",
-    note: "An independent visual archive rather than a commissioned client project.",
-  },
-  {
     id: "turquoise-jewelry-set",
     title: "Turquoise Jewelry Set",
     coverLabel: "AI-generated product concept",
@@ -307,18 +288,18 @@ export const projects: PortfolioProject[] = [
   {
     id: "astree-emerald-hour",
     title: "ASTRÉE — The Emerald Hour",
-    coverLabel: "Fashion campaign · The Emerald Hour",
-    category: "Fashion Campaign · AI-assisted Visual Development",
-    role: "AI-assisted art direction & campaign visual development",
+    coverLabel: "Emerald fashion & jewellery campaign",
+    category: "Fashion · Jewellery · AI-assisted Campaign Development",
+    role: "Creative concept, AI-assisted art direction & visual development",
     summary:
-      "A self-directed fashion campaign concept shaped through cinematic model imagery, motion pieces and a storyboard-led visual narrative.",
+      "An emerald-toned fashion and jewellery campaign concept expressed through two motion pieces and a curated set of product and editorial visuals.",
     context:
-      "The Emerald Hour explores an emerald-toned fashion world through two campaign videos and a supporting storyboard and creative notes document.",
+      "The Emerald Hour builds a cinematic visual world around precious objects, deep green tones and controlled, atmospheric light. The project brings together two campaign videos and five supporting still visuals.",
     scope: [
       "Campaign concept and visual direction",
-      "AI-assisted model and fashion imagery",
+      "AI-assisted fashion and jewellery imagery",
       "Two campaign video pieces",
-      "Storyboard and creative notes",
+      "Five supporting product and editorial visuals",
     ],
     status: "exploration",
     note: "A self-directed AI-assisted campaign concept. Visuals are presented as creative development, not as a commissioned brand campaign or physical production.",
