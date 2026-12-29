@@ -277,6 +277,9 @@ function SayehGallery() {
   );
 }
 
+const astreeReferenceBoard =
+  "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1";
+
 const astreeMainVideo =
   "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
 const astreeModelVideo =
@@ -340,8 +343,11 @@ function AstreeCampaignGallery() {
               <span className="block pl-[.8em] italic text-[#c7d39b]">Hour.</span>
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-[#e2e4d4]/75 sm:text-base">
-              A cinematic fashion and jewellery concept shaped around deep green tones,
-              sculptural light and the quiet drama of precious objects.
+              A cinematic jewellery campaign shaped by emerald tones, sculptural light and the
+              quiet drama of precious objects.
+            </p>
+            <p lang="fa" dir="rtl" className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85">
+              روایتی سینمایی از جواهرات؛ در فضایی زمردی، با نورپردازی مجسمه‌وار و جزئیات ظریف.
             </p>
           </div>
           <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
