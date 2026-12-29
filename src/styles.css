@@ -98,6 +98,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  :lang(fa) {
+    font-family: "Vazirmatn", "Plus Jakarta Sans", sans-serif;
+    letter-spacing: normal;
+    line-height: 1.9;
+  }
   body {
     background-color: var(--scroll-background, var(--portfolio-cream));
     background-image: radial-gradient(
