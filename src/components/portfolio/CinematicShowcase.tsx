@@ -203,7 +203,7 @@ export function CinematicShowcase() {
         .editorial-showcase--lilac .editorial-showcase__stage,.editorial-showcase--plum .editorial-showcase__stage{background:radial-gradient(ellipse at 52% 50%,#e4d9ef 0,#f0eaf2 48%,#f4eee8 100%)}
         .editorial-showcase--sage .editorial-showcase__stage{background:radial-gradient(ellipse at 52% 50%,#d9e8df 0,#eaf0e9 48%,#f4eee8 100%)}
         .editorial-showcase--olive .editorial-showcase__stage{background:radial-gradient(ellipse at 52% 50%,#e8dfc7 0,#f0ecdf 48%,#f5eee7 100%)}
-        .editorial-showcase__colorfield{position:absolute;inset:10% 18%;z-index:-1;border-radius:48% 52% 58% 42%;background:radial-gradient(ellipse,color-mix(in srgb,var(--showcase-accent) 32%,transparent),transparent 68%);filter:blur(35px);animation:showcase-pulse 9s ease-in-out infinite alternate}
+        .editorial-showcase__colorfield{position:absolute;inset:10% 18%;z-index:-1;border-radius:48% 52% 58% 42%;background:radial-gradient(ellipse,color-mix(in srgb,var(--showcase-accent) 32%,transparent),transparent 68%);filter:blur(35px);opacity:.85}
         .editorial-showcase__giant-index{position:absolute;z-index:0;left:4%;top:3%;font:italic 500 clamp(8rem,25vw,24rem)/.8 Georgia,serif;letter-spacing:-.12em;color:color-mix(in srgb,var(--showcase-accent) 18%,transparent);user-select:none;pointer-events:none}
         .editorial-showcase__media{position:relative;z-index:2;display:grid;place-items:center;width:min(86%,1160px);height:clamp(390px,58vw,700px);transform:translate3d(var(--pointer-x),var(--pointer-y),0);transition:transform 700ms cubic-bezier(.2,.8,.2,1);animation:showcase-arrive 900ms cubic-bezier(.18,.75,.2,1) both}
         .editorial-showcase__media img,.editorial-showcase__media video{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 34px rgba(35,47,38,.18))}
@@ -231,7 +231,6 @@ export function CinematicShowcase() {
         .editorial-showcase__actions button{display:grid;place-items:center;width:39px;height:39px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:50%;background:rgba(255,255,255,.5);color:var(--ink);cursor:pointer;transition:transform .25s,background .25s}
         .editorial-showcase__actions button:hover{transform:translateY(-2px);background:var(--ink);color:#fff}
         .editorial-showcase__actions svg{width:15px;height:15px}
-        @keyframes showcase-pulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.1);opacity:.95}}
         @keyframes showcase-float-a{0%,100%{translate:0 0;scale:1}50%{translate:16px -22px;scale:1.08}}
         @keyframes showcase-float-b{0%,100%{translate:0 0}50%{translate:-18px 20px}}
         @keyframes showcase-float-c{0%,100%{translate:0 0;scale:1}50%{translate:-10px -17px;scale:.94}}
