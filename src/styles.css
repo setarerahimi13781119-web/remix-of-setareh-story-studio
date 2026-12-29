@@ -5345,3 +5345,82 @@
     .pm-hero-discovery { transition: none; }
   }
 }
+
+
+/* Editorial content hierarchy — content leads, playful details stay secondary. */
+@layer components {
+  .pm-section-head {
+    display: grid;
+    grid-template-columns: minmax(3.5rem, 0.18fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(1rem, 3vw, 2.75rem);
+    row-gap: 1.15rem;
+    padding: clamp(1.25rem, 2.8vw, 2rem) 0 clamp(2rem, 4vw, 3.25rem);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid color-mix(in srgb, var(--green-forest) 25%, transparent);
+  }
+  .pm-section-head__index {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    padding-bottom: .28rem;
+    color: var(--green-emerald);
+    font: 700 clamp(.72rem, 1vw, .88rem)/1 var(--font-mono);
+    letter-spacing: .12em;
+  }
+  .pm-section-head__index i {
+    display: block;
+    width: clamp(1.7rem, 3vw, 2.6rem);
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green-emerald), var(--pink-rose), var(--purple-orchid));
+  }
+  .pm-section-head__title {
+    max-width: 16ch;
+    margin: 0;
+    color: var(--green-forest);
+    font: 750 clamp(2.45rem, 6.4vw, 5.8rem)/.94 var(--font-display);
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .pm-section-head__rule { display: none; }
+
+  .pm-section-head + .grid .font-display,
+  .pm-section-head + div .font-display {
+    text-wrap: pretty;
+  }
+  .pm-section-head ~ ol > li .group {
+    position: relative;
+    transition: padding-left 260ms ease, border-color 260ms ease;
+  }
+  .pm-section-head ~ ol > li .group::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green-jewel), var(--pink-rose), var(--purple-orchid));
+    transition: width 360ms cubic-bezier(.2,.8,.2,1);
+  }
+  .pm-section-head ~ ol > li .group:hover::before,
+  .pm-section-head ~ ol > li .group:focus-within::before { width: 100%; }
+  .pm-section-head ~ ol > li .group:hover { padding-left: .5rem; }
+
+  @media (max-width: 640px) {
+    .pm-section-head {
+      grid-template-columns: 2.5rem minmax(0,1fr);
+      column-gap: .85rem;
+      padding-bottom: 1.65rem;
+    }
+    .pm-section-head__title {
+      font-size: clamp(2.35rem, 11vw, 3.7rem);
+      line-height: .98;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pm-section-head ~ ol > li .group,
+    .pm-section-head ~ ol > li .group::before { transition: none; }
+  }
+}
