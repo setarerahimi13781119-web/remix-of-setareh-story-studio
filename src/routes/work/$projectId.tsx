@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { projects } from "@/data/portfolio";
+import { ProjectMedia } from "@/components/portfolio/SelectedWork";
 
 const siteUrl = "https://setareh-portfolio.vercel.app";
 const coverImages: Record<string, { src: string; alt: string }> = {
@@ -131,12 +132,6 @@ function ProjectPage() {
           </p>
         </header>
 
-        {cover && (
-          <figure className="mt-12 overflow-hidden border border-rule bg-card">
-            <img src={cover.src} alt={cover.alt} className="max-h-[780px] w-full object-contain" />
-          </figure>
-        )}
-
         <div className="mt-14 grid gap-12 border-t border-rule pt-10 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="eyebrow">Role</p>
@@ -163,6 +158,16 @@ function ProjectPage() {
             ))}
           </ul>
         </section>
+
+        {cover && (
+          <figure className="mt-12 overflow-hidden border border-rule bg-card">
+            <img src={cover.src} alt={cover.alt} className="max-h-[780px] w-full object-contain" />
+          </figure>
+        )}
+
+        <div className="mt-12">
+          <ProjectMedia projectId={project.id} />
+        </div>
 
         <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">
           {project.note}
