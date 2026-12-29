@@ -278,7 +278,7 @@ function SayehGallery() {
 }
 
 const astreeReferenceBoard =
-  "https://www.dropbox.com/scl/fi/l3m22wx7kvv3w14mjexfn/hf_20261227_201055_2dcf4ed6ac0467f3306c9c786ce6299590cca7b90bdd97b2ba64d8ceb77db2a0_e04c605b-edfb-49d6-bd4c-a5049faf56bf.png?rlkey=gk89nrv9o8es7noixondacn1i&raw=1";
+  "https://www.dropbox.com/scl/fi/9kmvzbn1hb207qeuph46v/astree_necklace_spotlight.jpg?rlkey=0irpfmuf02gyncklhyscj1zv3&raw=1";
 
 const astreeMainVideo =
   "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
