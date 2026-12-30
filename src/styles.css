@@ -5564,10 +5564,21 @@
     line-height: 1.9;
   }
   .pm-persian-about {
-    max-width: 39ch;
-    margin-top: 1rem;
+    grid-column: 2;
+    max-width: 44ch;
+    margin: 0.8rem 0 0;
     color: var(--pink-deep);
-    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    font-family: var(--font-sans);
+    font-size: clamp(0.9rem, 1vw, 0.98rem);
+    font-weight: 500;
+    line-height: 2;
+    letter-spacing: normal;
+    text-wrap: pretty;
+  }
+  .pm-about-statement > .pm-persian-about {
+    font-size: clamp(0.9rem, 1vw, 0.98rem);
+    line-height: 2;
+    letter-spacing: normal;
   }
   .pm-contact-persian {
     margin: 0.85rem 0 0;
