@@ -5960,6 +5960,29 @@
   }
 }
 
+
+/* Refined hero lettering: remove the stray P ornament and harmonize with the cream, botanical-green and blush palette. */
+@layer components {
+  .pm-hero-playful > span:first-child::before,
+  .pm-hero-playful > span:first-child::after {
+    content: none !important;
+    display: none !important;
+  }
+  .pm-hero-playful > span:nth-child(1) { color: #164b3c; }
+  .pm-hero-playful > span:nth-child(2) { color: #27866d; }
+  .pm-hero-playful > span:nth-child(3) { color: #d47799; }
+  .pm-hero-playful > span:nth-child(4) { color: #a987b5; }
+  .pm-hero-playful > span:nth-child(5) { color: #438d70; }
+  .pm-hero-playful > span:nth-child(6) { color: #17664f; }
+  .pm-hero-playful > span:nth-child(7) { color: #d47799; }
+  .pm-hero-title-accent {
+    background: linear-gradient(112deg, #c45c87 0%, #d47799 48%, #a987b5 78%, #668b77 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
 /* Hero CTA — tactile, glossy capsule with a playful orbiting arrow. */
 @layer components {
   .pm-hero-actions .pm-cta-primary {
