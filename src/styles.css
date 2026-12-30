@@ -5947,7 +5947,6 @@
   border-color: color-mix(in srgb, var(--frame-tint) 76%, white) !important;
 }
 
-
 /* ASTRÉE — emerald project tint for the translucent Selected Work frame. */
 .portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {
   --cover-accent: #087653;
