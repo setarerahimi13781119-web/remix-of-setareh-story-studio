@@ -5575,8 +5575,12 @@
     letter-spacing: normal;
     text-wrap: pretty;
   }
-  .pm-about-statement > .pm-persian-about {
+  .pm-about-statement > p.pm-persian-about {
+    max-width: 44ch;
+    margin: 0.8rem 0 0;
+    font-family: var(--font-sans);
     font-size: clamp(0.9rem, 1vw, 0.98rem);
+    font-weight: 500;
     line-height: 2;
     letter-spacing: normal;
   }
@@ -5592,9 +5596,12 @@
       font-size: 0.86rem;
     }
     .pm-persian-title,
-    .pm-persian-description,
-    .pm-persian-about {
+    .pm-persian-description {
       font-size: 0.85rem;
+    }
+    .pm-about-statement > p.pm-persian-about {
+      grid-column: 1;
+      font-size: 0.9rem;
     }
   }
 }
