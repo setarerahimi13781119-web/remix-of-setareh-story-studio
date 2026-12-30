@@ -217,8 +217,8 @@ const astreeModelVideo =
 const astreeStills = [
   {
     src: "https://ucc3bc0f22773bcdd9fbc208caa6.previews.dropboxusercontent.com/p/thumb/ADSHUA6isztznOZli57USQiHcR9pELKEKXBDeCtXqbPvxIei1H4ZKbNhVqryBu3m5qJFyoXTpSdLYw3-BytYpAuug9dZA5J6W5fJxGAJZhOAY-IH9uFYs-XPYyAsD_wEBiIGZKQXDqLHEX8sBW-Ia1ztPNt0mq5z1sRg6hxGLe7Af59oz5WrlCU3hG00UvbQHzIEGYcvyGz_zh5830fG136EBnT4mI_UvHQLX1DV_TN0MCOd77MiNtWnTMe18qRi9HyRNI-GKaf2WTsfcUbIlPhe4-9u4qzZ6YPDjU2JAouG5Q/p.png",
-    alt: "ASTRÉE campaign — additional visual from the ASTRÉE project folder",
-    label: "The Campaign Study",
+    alt: "ASTRÉE campaign — sixth visual from the ASTRÉE project folder",
+    label: "The Campaign Detail",
   },
   {
     src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5s6saoi5hppyawh84n3&raw=1",
@@ -287,7 +287,7 @@ function AstreeCampaignGallery() {
               className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85"
             >
               این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی
-              کوتاه، در کنار پنج تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور،
+              کوتاه، در کنار شش تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور،
               بافت و درخشش جزئیات. توسعه‌ی تصاویر و فضای بصری پروژه با کمک ابزارهای هوش مصنوعی انجام
               شده است.
             </p>
