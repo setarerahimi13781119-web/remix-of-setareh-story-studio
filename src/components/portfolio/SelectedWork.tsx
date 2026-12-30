@@ -1054,10 +1054,11 @@ export function SelectedWork() {
                                     />
                                   ) : project.id === "khaneh-mod-setareh" ? (
                                     <img
-                                      src="/images/khaneh-mod-setareh-hero.svg"
+                                      src="/assets/portfolio/khaneh_mod_setareh_slide_01.png"
                                       alt=""
                                       aria-hidden="true"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
+                                      loading="lazy"
+                                      className="min-h-0 flex-1 w-full bg-card object-cover"
                                     />
                                   ) : project.id === "visual-identity-case-study" ? (
                                     <span className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden border-y border-rule py-5">
