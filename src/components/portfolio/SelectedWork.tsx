@@ -835,7 +835,17 @@ const latestPostId = "astree-emerald-hour";
 export function SelectedWork() {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [deepLinkedProject, setDeepLinkedProject] = useState<string | null>(null);
+  // Start with motion disabled until the browser preference is known (including SSR).
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const latestPost = projects.find((project) => project.id === latestPostId);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
   const latestPostGroup = categoryGroups.find((group) => group.projectIds.includes(latestPostId));
 
   useEffect(() => {
@@ -1007,11 +1017,11 @@ export function SelectedWork() {
                                 >
                                   {project.id === "astree-emerald-hour" ? (
                                     <video
-                                      autoPlay
+                                      autoPlay={!prefersReducedMotion}
                                       muted
                                       loop
                                       playsInline
-                                      preload="metadata"
+                                      preload={prefersReducedMotion ? "none" : "metadata"}
                                       poster={astreeCampaignFallback}
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-cover"
