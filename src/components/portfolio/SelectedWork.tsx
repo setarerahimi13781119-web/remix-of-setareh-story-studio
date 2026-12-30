@@ -216,6 +216,11 @@ const astreeModelVideo =
   "https://www.dropbox.com/scl/fi/71mgtziwr07h3k819tjer/325406513_1798466623841785.mp4?rlkey=lhtg33xu6dhhqweepnoeg30en&raw=1";
 const astreeStills = [
   {
+    src: "https://ucc3bc0f22773bcdd9fbc208caa6.previews.dropboxusercontent.com/p/thumb/ADSHUA6isztznOZli57USQiHcR9pELKEKXBDeCtXqbPvxIei1H4ZKbNhVqryBu3m5qJFyoXTpSdLYw3-BytYpAuug9dZA5J6W5fJxGAJZhOAY-IH9uFYs-XPYyAsD_wEBiIGZKQXDqLHEX8sBW-Ia1ztPNt0mq5z1sRg6hxGLe7Af59oz5WrlCU3hG00UvbQHzIEGYcvyGz_zh5830fG136EBnT4mI_UvHQLX1DV_TN0MCOd77MiNtWnTMe18qRi9HyRNI-GKaf2WTsfcUbIlPhe4-9u4qzZ6YPDjU2JAouG5Q/p.png",
+    alt: "ASTRÉE campaign — additional visual from the ASTRÉE project folder",
+    label: "The Campaign Study",
+  },
+  {
     src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5s6saoi5hppyawh84n3&raw=1",
     alt: "ASTRÉE campaign — earrings displayed on a sculptural stand",
     label: "The Earring Study",
@@ -337,7 +342,7 @@ function AstreeCampaignGallery() {
             </h3>
           </div>
           <span className="hidden text-[9px] tracking-[.2em] text-[#c8b985]/70 sm:block">
-            FIVE CAMPAIGN VISUALS
+            SIX CAMPAIGN VISUALS
           </span>
         </div>
 
