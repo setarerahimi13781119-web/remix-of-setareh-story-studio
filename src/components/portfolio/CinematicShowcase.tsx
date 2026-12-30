@@ -56,7 +56,7 @@ const visuals: Record<string, ProjectVisual> = {
     fit: "contain",
   },
   "khaneh-mod-setareh": {
-    src: "/assets/portfolio/khaneh_mod_setareh_slide_01.png",
+    src: "/images/khaneh-mod-setareh-hero.svg",
     alt: "Khaneh Mod Setareh fashion storefront visual",
     treatment: "sage",
     accent: "#8ead83",
