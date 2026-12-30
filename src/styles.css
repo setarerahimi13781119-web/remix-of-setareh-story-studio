@@ -5928,7 +5928,6 @@
   }
 }
 
-
 /* Selected Work — translucent project-tinted frames, without changing artwork or layout. */
 .portfolio-work-card .portfolio-art-frame {
   background: color-mix(in srgb, var(--cover-accent, #7b9b86) 19%, transparent) !important;
@@ -5940,11 +5939,19 @@
   backdrop-filter: blur(8px);
 }
 .portfolio-work-card .portfolio-art-frame::after {
-  border-color: color-mix(in srgb, var(--cover-accent, #7b9b86) 42%, rgb(255 255 255 / 30%)) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--cover-accent, #7b9b86) 42%,
+    rgb(255 255 255 / 30%)
+  ) !important;
 }
 .portfolio-work-card .portfolio-art-frame::before {
   color: color-mix(in srgb, var(--cover-accent, #7b9b86) 78%, #202522) !important;
-  background: color-mix(in srgb, var(--cover-accent, #7b9b86) 24%, rgb(255 255 255 / 88%)) !important;
+  background: color-mix(
+    in srgb,
+    var(--cover-accent, #7b9b86) 24%,
+    rgb(255 255 255 / 88%)
+  ) !important;
   border: 1px solid color-mix(in srgb, var(--cover-accent, #7b9b86) 36%, transparent);
 }
 .portfolio-work-card .portfolio-cover-trigger:hover .portfolio-art-frame {
