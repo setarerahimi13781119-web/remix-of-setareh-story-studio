@@ -967,14 +967,14 @@ export function SelectedWork() {
                 <div className="portfolio-work-collection">
                   <ol
                     id={`projects-${group.id}`}
-                    className="portfolio-work-grid !grid !grid-cols-1 sm:!grid-cols-2 lg:!grid-cols-3 !gap-6 !overflow-visible !snap-none !p-0"
+                    className="portfolio-work-grid"
                     tabIndex={0}
                     aria-label={`${group.title} projects`}
                   >
                     {groupedProjects.map((project, projectIndex) => (
                       <li
                         key={project.id}
-                        className={`portfolio-work-item portfolio-work-item--${(projectIndex % 6) + 1} !w-full !flex-none !transform-none !snap-none`}
+                        className={`portfolio-work-item portfolio-work-item--${(projectIndex % 6) + 1}`}
                       >
                         <Dialog
                           open={deepLinkedProject === project.id}
