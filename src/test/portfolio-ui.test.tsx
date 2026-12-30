@@ -44,7 +44,7 @@ describe("Selected work interactions", () => {
     }
 
     expect(
-      screen.getByRole("button", { name: "Open latest project: ASTRÉE — The Emerald Hour" }),
+      screen.getByRole("button", { name: "Open latest project: ASTRÉE — THE EMERALD HOUR" }),
     ).toBeInTheDocument();
   });
 
