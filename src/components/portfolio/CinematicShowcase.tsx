@@ -73,15 +73,6 @@ const visuals: Record<string, ProjectVisual> = {
     note: "A sensory visual story from the coffee bean to the final espresso.",
     fit: "cover",
   },
-  "random-pieces": {
-    src: "/assets/portfolio/random-1.webp",
-    alt: "Random Pieces graphic experiment",
-    treatment: "lilac",
-    accent: "#9878d5",
-    kicker: "GRAPHIC EXPERIMENTS",
-    note: "An independent archive of color, typography and visual composition.",
-    fit: "cover",
-  },
   "turquoise-jewelry-set": {
     src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
     alt: "Turquoise jewelry set on model",
@@ -323,7 +314,6 @@ export function CinematicShowcase() {
             </span>
           </p>
           <h2>{current.title}</h2>
-          <p>{visual.note}</p>
         </div>
         <a href={`/work/${current.id}`}>
           EXPLORE PROJECT <ArrowUpRight size={17} />
