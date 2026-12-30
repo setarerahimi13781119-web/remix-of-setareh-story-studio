@@ -1054,8 +1054,8 @@ export function SelectedWork() {
                                     />
                                   ) : project.id === "khaneh-mod-setareh" ? (
                                     <img
-                                      src="/assets/portfolio/khaneh_mod_setareh_slide_01.png"
-                                      alt=""
+                                      src="https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1"
+                                      alt="Khaneh Mod Setareh — approved campaign cover"
                                       aria-hidden="true"
                                       loading="lazy"
                                       className="min-h-0 flex-1 w-full bg-card object-cover"
