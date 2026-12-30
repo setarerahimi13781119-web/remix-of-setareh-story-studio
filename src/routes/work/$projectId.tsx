@@ -24,10 +24,6 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     src: "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1",
     alt: "Coffee rituals visual study",
   },
-  "random-pieces": {
-    src: `${siteUrl}/assets/portfolio/random-1.webp`,
-    alt: "Random Pieces independent graphic experiment",
-  },
   "turquoise-jewelry-set": {
     src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
     alt: "Turquoise jewelry set AI-generated product concept",
