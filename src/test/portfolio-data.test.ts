@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { profile, nikmehrWork, projects, portfolioProjectOrder, work, capabilities, experience } from "@/data/portfolio";
+import {
+  profile,
+  nikmehrWork,
+  projects,
+  portfolioProjectOrder,
+  work,
+  capabilities,
+  experience,
+} from "@/data/portfolio";
 
 describe("Profile contact links", () => {
   it("keeps the confirmed LinkedIn and JobVision CV destinations", () => {
@@ -31,7 +39,9 @@ describe("Portfolio project integrity", () => {
     ]);
     expect(new Set(projects.map((project) => project.id)).size).toBe(11);
     expect(projects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
-    expect(projects.some((project) => ["junoon", "random-pieces", "touch-ups"].includes(project.id))).toBe(false);
+    expect(
+      projects.some((project) => ["junoon", "random-pieces", "touch-ups"].includes(project.id)),
+    ).toBe(false);
   });
 
   it("distinguishes verified work, explorations and team collaboration", () => {
