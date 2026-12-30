@@ -17,8 +17,8 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "Khaneh Shalvar autumn fashion campaign",
   },
   "khaneh-mod-setareh": {
-    src: "https://www.dropbox.com/scl/fi/cv8n8v95qob28spz7hw9s/file_000000001e08820aba357c22c6315627.png?rlkey=yaf88ili4km1o2vpxi6usg52h&raw=1",
-    alt: "Khaneh Mod Setareh fashion storefront visual",
+    src: `https://setareh-portfolio.vercel.app/images/khaneh-mod-setareh-hero.svg`,
+    alt: "Khaneh Mod Setareh fashion storefront hero visual",
   },
   moodbean: {
     src: "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1",
@@ -45,8 +45,8 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "STILLNESS wellness space visual concept",
   },
   "astree-emerald-hour": {
-    src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1",
-    alt: "ASTRÉE The Emerald Hour campaign reference board",
+    src: "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1",
+    alt: "ASTRÉE The Emerald Hour fashion and jewellery campaign visual",
   },
 };
 
