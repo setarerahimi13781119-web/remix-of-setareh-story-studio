@@ -21,7 +21,7 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "Khaneh Shalvar autumn fashion campaign",
   },
   "khaneh-mod-setareh": {
-    src: `https://setareh-portfolio.vercel.app/images/khaneh-mod-setareh-hero.svg`,
+    src: "https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1",
     alt: "Khaneh Mod Setareh fashion storefront hero visual",
   },
   moodbean: {
