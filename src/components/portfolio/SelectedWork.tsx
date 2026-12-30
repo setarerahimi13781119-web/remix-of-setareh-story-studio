@@ -999,6 +999,7 @@ export function SelectedWork() {
                                   className="portfolio-art-frame"
                                   data-project={project.id}
                                   data-index={String(projectIndex + 1).padStart(2, "0")}
+                                  data-total={String(groupedProjects.length).padStart(2, "0")}
                                   onPointerDown={(event) => {
                                     if (project.id !== "stillness-wellness-spaces") return;
                                     const frame = event.currentTarget;
