@@ -5951,3 +5951,39 @@
 .portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {
   --cover-accent: #087653;
 }
+
+
+/* Selected-work categories use a responsive grid, not a horizontal carousel. */
+@layer components {
+  .portfolio-work-collection {
+    position: relative;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-inline: 0;
+  }
+  .portfolio-work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    align-items: stretch;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    overflow: visible;
+    padding: 1rem 0 2rem;
+    margin: 0;
+    scroll-snap-type: none;
+    scroll-padding-inline: 0;
+    overscroll-behavior-inline: auto;
+  }
+  .portfolio-work-item {
+    flex: initial;
+    min-width: 0;
+    width: auto;
+    scroll-snap-align: unset;
+    transform: none;
+  }
+  .portfolio-work-item:first-child {
+    margin-left: 0;
+  }
+  .portfolio-work-item:hover,
+  .portfolio-work-item:focus-within {
+    transform: translateY(-4px);
+  }
+}
