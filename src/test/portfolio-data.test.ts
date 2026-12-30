@@ -40,7 +40,11 @@ describe("Portfolio project integrity", () => {
     expect(new Set(projects.map((project) => project.id)).size).toBe(11);
     expect(projects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
     expect(
-      projects.some((project) => ["junoon", "junoon-podcast", "random-pieces", "touch-ups", "jewel-edit"].includes(project.id)),
+      projects.some((project) =>
+        ["junoon", "junoon-podcast", "random-pieces", "touch-ups", "jewel-edit"].includes(
+          project.id,
+        ),
+      ),
     ).toBe(false);
   });
 

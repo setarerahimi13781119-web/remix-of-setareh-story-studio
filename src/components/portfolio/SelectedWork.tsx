@@ -1167,9 +1167,7 @@ export function SelectedWork() {
                               </Button>
                             </DialogTrigger>
                           </article>
-                          <DialogContent
-                            className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10"
-                          >
+                          <DialogContent className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10">
                             <p className="eyebrow pr-8">
                               {project.category} ·{" "}
                               {project.status === "exploration"
