@@ -343,11 +343,18 @@ function AstreeCampaignGallery() {
               <span className="block pl-[.8em] italic text-[#c7d39b]">Hour.</span>
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-[#e2e4d4]/75 sm:text-base">
-              A cinematic jewellery campaign shaped by emerald tones, sculptural light and the
-              quiet drama of precious objects.
+              A cinematic jewellery campaign shaped by emerald tones, sculptural light and the quiet
+              drama of precious objects.
             </p>
-            <p lang="fa" dir="rtl" className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85">
-              این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی کوتاه، در کنار پنج تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور، بافت و درخشش جزئیات. توسعه‌ی تصاویر و فضای بصری پروژه با کمک ابزارهای هوش مصنوعی انجام شده است.
+            <p
+              lang="fa"
+              dir="rtl"
+              className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85"
+            >
+              این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی
+              کوتاه، در کنار پنج تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور،
+              بافت و درخشش جزئیات. توسعه‌ی تصاویر و فضای بصری پروژه با کمک ابزارهای هوش مصنوعی انجام
+              شده است.
             </p>
           </div>
           <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
@@ -423,9 +430,7 @@ function AstreeCampaignGallery() {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
-                <span className="text-[9px] tracking-[.12em] text-[#e5e6d9]/80">
-                  {still.label}
-                </span>
+                <span className="text-[9px] tracking-[.12em] text-[#e5e6d9]/80">{still.label}</span>
                 <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-[#c8b985]" />
               </div>
             </a>
