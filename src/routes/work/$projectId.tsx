@@ -12,6 +12,10 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     src: "https://www.dropbox.com/scl/fi/xxgfqf8ji9jqbjazo79kp/file_00000000056081f4a18d01e5b1e0b733.png?rlkey=t8lyhkljeu0gtoiqcrypvm1n9&raw=1",
     alt: "SAYEH original character design",
   },
+  "setare-fashion-house-film": {
+    src: `${siteUrl}/images/setare-fashion-house-cover.svg`,
+    alt: "Setare Fashion House autumn collection self-directed fashion film",
+  },
   "khaneh-shalvar": {
     src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1",
     alt: "Khaneh Shalvar autumn fashion campaign",
