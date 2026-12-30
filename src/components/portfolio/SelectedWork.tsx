@@ -278,7 +278,7 @@ function SayehGallery() {
 }
 
 const astreeCampaignFallback =
-  "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5qaxbpire3l1hh0rtn6apn0p&raw=1";
+  "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1";
 
 const astreeMainVideo =
   "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
@@ -286,12 +286,12 @@ const astreeModelVideo =
   "https://www.dropbox.com/scl/fi/71mgtziwr07h3k819tjer/325406513_1798466623841785.mp4?rlkey=lhtg33xu6dhhqweepnoeg30en&raw=1";
 const astreeStills = [
   {
-    src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5qaxbpire3l1hh0rtn6apn0p&raw=1",
+    src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5s6saoi5hppyawh84n3&raw=1",
     alt: "ASTRÉE campaign — earrings displayed on a sculptural stand",
     label: "The Earring Study",
   },
   {
-    src: "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1",
+    src: "https://www.dropbox.com/scl/fi/9kmvzbn1hb207qeuph46v/astree_necklace_spotlight.jpg?rlkey=0irpfmuf02gyncklhyscj1zv3&raw=1",
     alt: "ASTRÉE campaign — necklace spotlight visual",
     label: "The Necklace",
   },
