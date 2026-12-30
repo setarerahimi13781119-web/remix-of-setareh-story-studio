@@ -954,19 +954,7 @@ export function SelectedWork() {
                 </span>
               </button>
               {openCategory === group.id && (
-                <div className="portfolio-carousel-shell">
-                  <button
-                    type="button"
-                    className="portfolio-carousel-arrow portfolio-carousel-arrow--prev"
-                    aria-label={`Previous projects in ${group.title}`}
-                    onClick={() =>
-                      document
-                        .getElementById(`projects-${group.id}`)
-                        ?.scrollBy({ left: -420, behavior: "smooth" })
-                    }
-                  >
-                    ←
-                  </button>
+                <div className="portfolio-work-collection">
                   <ol
                     id={`projects-${group.id}`}
                     className="portfolio-work-grid"
@@ -1295,18 +1283,6 @@ export function SelectedWork() {
                       </li>
                     ))}
                   </ol>
-                  <button
-                    type="button"
-                    className="portfolio-carousel-arrow portfolio-carousel-arrow--next"
-                    aria-label={`Next projects in ${group.title}`}
-                    onClick={() =>
-                      document
-                        .getElementById(`projects-${group.id}`)
-                        ?.scrollBy({ left: 420, behavior: "smooth" })
-                    }
-                  >
-                    →
-                  </button>
                 </div>
               )}
             </section>
