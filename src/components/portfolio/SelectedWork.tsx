@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
+import { ArrowUpRight, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,15 +9,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { nikmehrWork, projects, work } from "@/data/portfolio";
-import JewelContinuousGallery from "./JewelContinuousGallery";
-const touchUpsCover =
-  "https://www.dropbox.com/scl/fi/520jlx8lb3onl7is5qyag/Duck-ai-image-2026-11-20-11-49.jpeg?rlkey=8xu096c7hfkhfzucp5upclhrq&raw=1";
-
-const junoonPoster = { url: "/assets/portfolio/junoon_case_file_poster.jpg" };
-const junoonGhostship = { url: "/assets/portfolio/junoon_case_ghostship.jpg" };
-const junoonMcnally = { url: "/assets/portfolio/junoon_case_mcnally.jpg" };
-const junoonRogers = { url: "/assets/portfolio/junoon_case_rogers.jpg" };
-const junoonUnterweger = { url: "/assets/portfolio/junoon_case_unterweger.jpg" };
 const kms1 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_01.png" };
 const kms2 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_02.png" };
 const kms3 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_03.png" };
@@ -69,67 +60,6 @@ const khanehShalvarImages = [
   },
 ];
 
-const jewelEditCover =
-  "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg";
-
-const gallerySlides = [
-  { src: jewelEditCover, alt: "THE JEWEL EDIT — editorial slide 01 of 12", chapter: "Rose" },
-  {
-    src: "https://uc66dca4689a41032b2182ad5bad.previews.dropboxusercontent.com/p/thumb/ADQwy28kRGb8HFU9bSpTJiMI7OPAvEIA-BNrnxEcmIDnHB4snpINSrJc9fExrGmlZ7ik3wunRl2Sasjsk3ddg5niDOD52rYpU4RcWF-Ndkaf25yaETlNjIynSl43U6kFYiQMqChSyi7_GdgD-NBa4eUXZ4Wi2F9e8SpwlxE5QTNZSF3kYW2kuROBqvqamMt0hWMzit4MJMg9nNZ5JGmUPQAACQvnFAj5-8XlOFF8DvGiYQtsG2naQMgUOE2znYJNvdUCL9vah8-ogJvXbTvS9Wur8Z50zgHip0hNpCVt89xO1Q/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 02 of 12",
-    chapter: "Rose",
-  },
-  {
-    src: "https://uc964bd2fff3cf9f6ff2041aafec.previews.dropboxusercontent.com/p/thumb/ADRXR8feiGLW6XY44UF4owZUryFpp3qb7dk34cLV1gaLw3nkrByjXWghp-zP-EJzSzwIVOzR-goiGfHW5PV7AzChkTGi6Aoyde1gBW0T5xOWRSKBz6unSGiMn_CUoBbWmc4zkkyuHt8qPLGVuHXo8h-jZR8HciYxxnNOTM23Ouv6oXIzLk3FVZw-vyfJyQGCRkkM5zQoXiZkSAXKZSfF_nYWuI4D_dcNItXqBuxmHjNKlTJCZtvJm4qlBLAi5B_F7iKan87nm_OFq-xkkB6IbFe4pHNluWKAnVq2ruTzrV2-iQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 03 of 12",
-    chapter: "Rose",
-  },
-  {
-    src: "https://ucc7acb05ced1039e765b816d5c3.previews.dropboxusercontent.com/p/thumb/ADRUL8svwUF_1GiDHb4g88P3hC5SIDlMXLX8E3ciqbKqkN9oUxd2kIKsvxpzXKCfbrqD4x_bjQf257ZOtqbig_hXJQlksqqsd4eVndM2hTFrDgRXiCgWmTj7xwVwdR1qSF-lkPyARciHt5XQxRnJ5Cti2069RWpcEKlm2M6T_1RMbI2pRUhg_Q0nLyNJ5dK98ek2V-01SMwH6tl24C16nieOP-TqQ_7HhnsgkUmzdU9icGbJ0HtTFuv82kyQm2WFR5UTfy1SM4cKNe7C9LgWhETBiBIUMbM2_lbrBKJPxHP4LQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 04 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uccac8551c818940da5ebcccc02f.previews.dropboxusercontent.com/p/thumb/ADTH04ZH-uTP2ZjXFNPNK5vYAYwZMaBWvxgMNjZDujI60DrZUjnxYHEGYXJiTCWURu8adxmoqMxGa7M1L-LAysOA26JcV5tGH3mQQGjyFy4hQRlF14vMtC3x-n-dpSzTzyHOu8qD6v_nYqqxQlkVztv5K5nX8Tv_KGNdHTQMiax_eVyYwjHk-nACw2sxEN5yQ3bS-Z0A5rlv6JxJHevwWHd8vo89wW9hrKnaSYSFFcK7CBGwIUXUPqqdI9vgB64eA98EN5-Iv6e5cIl_tqhJtleB2a01HNxeSbGFBvpJoox3eg/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 05 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uc3f84f4469355bacc65ec9cd417.previews.dropboxusercontent.com/p/thumb/ADRqcrwneHsU_skXPBMgPoQ4nktWzHTxOotHvnqbYTm70ywgHSQlE0duhafKDVBAY0UZx2D7Bsg4HzPsnUfQUm090-dfo6LHmJWwmy7sWbkA14CIEprRDynbTue1giiZGdja0zPEATZhfDZsmFr55C0Cl1aT-0f22udwXPbeqtIjyJ8W8aFO5fWh7s3n9HAo_cTT0nVnlUiR6hmU78eNKEmocjt2m855bcbycmz_RHyJ473zFeGnZY6dNcN22K9ffxbPW_qApH5U7QwBiUFKl6ejws-111NwcmwUaPyGo0kyaA/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 06 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uc458f771b6b4bf96057cf891183.previews.dropboxusercontent.com/p/thumb/ADSv9DPFRRPs60NMIaygDDwi3kOI8ziUzjPGPXpkQYJnzQsvEOCcYGGlV45E3RJbBOmVfJaeeqIxQBEGqWW9oy5gNhhQCfgfvc2S5n0mWIxMuxLtwRr90ZOMcwoSN0vIJSe8KjfNUS3ZGY667CwAUGq6-ozUi3-1ksZvpxvr7TYdOXQpUJL72jDMqSb25KcdzT5z6ATHwNnAV-I1plCvcDfpL055gN9UDbtEtnWU0bXLrBzxY_UY5pBlkMcZKsObV-pQmRosamQC4WiHyN9DuLr41h_-u7x2YvaTHS369nzt2A/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 07 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc8d24ea77c7bc92e677cbace031.previews.dropboxusercontent.com/p/thumb/ADSZ8CFeQlppmrDt6Zr7FLIE6AgvFOoapeAtP9_ENzklpclH9meXbuvzwHnZu_Pz9iLEENIWSFm4u_ESDSmtBLGgWOox0pWO-i2vqEup9ex5cW26hvfRXBKKWDWrGyLoTpo6nzrkJ723sfokf8Y1wCqJslNz1W7Zo1kVwrOnpYWp4PPngqVMQ6icuIOd-_ElwebPUrD2pqbp6p9t69BJtKpWbH2JHV8ye9asL4Pfs9fXnZNeJM-voms2MadU4kD4_wRg30kaxPstpZYKCapUTHGc6XYzP9hPSfOsgttqkTQQ7g/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 08 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc856cbb9d30e5fb5ec296e40210.previews.dropboxusercontent.com/p/thumb/ADTMZTZrQNw-hlYvFG2lgLDTZQ7lewsWB03p1WSeCdZREZDr9pDCv6Z8kjuLe1oYAo-CzKbU9zhuH6OmyU-b5Svfng6qybLfprrcxBE2JnElZQoXsBufsb4QISe1YUD2VKRMAgSnrzyOSLQJy9lFe1UokVhzUEzzRNVfSEjpcNzCi3tMFpBepWu7Evi15O5CvwU9PyOJxo6ODCQkwfvMD1fo3uCqePd8odOjoy_ino0w2BHgBtosbkVVgFUeGutJHip0wvla_VOzW96NFXSWdL1XB8fztvWW6vRPJabqDklihw/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 09 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc10fea3df6da77ae5f631919b60.previews.dropboxusercontent.com/p/thumb/ADTkI8jr4aiityB8ap2LJLNPts0yMeDYPzzllWYjh3-OetM8dbeR20cbuz-aJNwiIB7OXM7r-cznjux8LctF8ScGij0caRDW698s_15_hVayb9bHUhe05epohnbTJus3YVDAsIMjsjTM3nhwIDV__uSyv7ukTbUq__VWdL6zeDS6zguOL-t2WqSSkOjUyBgd51RylzaSHyOkpMjxEXwPptcdKapVRskYTfvjwvesfucx0fmdZbdg9l0cJ38j6zLiIX0ICwCSLE1sJEl04x_MJp4a_toCGgELW0qlK0RXN0jh_Q/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 10 of 12",
-    chapter: "Emerald",
-  },
-  {
-    src: "https://uc59983602e959420a5a9886371c.previews.dropboxusercontent.com/p/thumb/ADQUUKTfSmETUc0zcMmDToxwV-UbAe9i1c9Zg2GmSInD8aXav0P35iR4X_3O0d0xdcf0Bk7gBcyYC-LmXlmbK3y_CaH1-CAcvpgHvzWZul97vdPqJWBMZqafJ-vTnIdlumIkGKgme0Jupi1zTHlAH7srE6IQ_od0GSYnvIH_kSeI-oNWIstMgNLZZoSCBI-V91UTYaqhDL48q1uo6jtzeliWcuNLacHP3iD2VILPSv1eu3_LYaEZCH0xgSPqOEW9D8_E--R4JjbcMGVJ_Hv6gKDisKGkpdCsuqSqCrdVLD5FUg/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 11 of 12",
-    chapter: "Emerald",
-  },
-  {
-    src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 12 of 12",
-    chapter: "Emerald",
-  },
-];
 function TurquoiseJewelryGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -464,25 +394,6 @@ function SetareFashionFilmGallery() {
   );
 }
 
-const junoonSquares = [
-  {
-    src: assetUrl(junoonGhostship.url),
-    alt: "Documentary crime-podcast cover exploration: Ghostship case",
-  },
-  {
-    src: assetUrl(junoonMcnally.url),
-    alt: "Documentary crime-podcast cover exploration: McNally case",
-  },
-  {
-    src: assetUrl(junoonRogers.url),
-    alt: "Documentary crime-podcast cover exploration: Rogers case",
-  },
-  {
-    src: assetUrl(junoonUnterweger.url),
-    alt: "Documentary crime-podcast cover exploration: Unterweger case",
-  },
-];
-
 const kmsSlides = [
   {
     src: assetUrl(kms1.url),
@@ -681,113 +592,6 @@ function ChocolateMakingGallery() {
   );
 }
 
-const touchUpsPairs = [
-  {
-    title: "Food retouch 01",
-    before: "/assets/portfolio/touch-food1-before.webp",
-    after: "/assets/portfolio/touch-food1-after.webp",
-  },
-  {
-    title: "Food retouch 02",
-    before: "/assets/portfolio/touch-food2-before.webp",
-    after: "/assets/portfolio/touch-food2-after.webp",
-  },
-  {
-    title: "Food retouch 03",
-    before: "/assets/portfolio/touch-food3-before.webp",
-    after: "/assets/portfolio/touch-food3-after.webp",
-  },
-  {
-    title: "Food retouch 04",
-    before: "/assets/portfolio/touch-food4-before.webp",
-    after: "/assets/portfolio/touch-food4-after.webp",
-  },
-  {
-    title: "Coffee retouch 01",
-    before: "/assets/portfolio/touch-coffee-before.webp",
-    after: "/assets/portfolio/touch-coffee-after.webp",
-  },
-];
-
-const chenjehLogoMotion = "/assets/portfolio/chenjeh-logo-motion.mp4";
-
-function TouchUpsGallery() {
-  return (
-    <figure className="space-y-8 border-t border-rule pt-6">
-      <section className="space-y-4">
-        <div>
-          <h3 className="font-display text-2xl">Food Photo Retouching</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Original and retouched restaurant food photography · Before / After
-          </p>
-        </div>
-        <ol className="space-y-6">
-          {touchUpsPairs.map((pair, index) => (
-            <li key={pair.title} className="space-y-3">
-              <h4 className="eyebrow">
-                {String(index + 1).padStart(2, "0")} / {pair.title}
-              </h4>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <img
-                    src={pair.before}
-                    alt={`${pair.title} — original food photograph before retouching`}
-                    loading="lazy"
-                    className="w-full bg-card object-contain"
-                  />
-                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">BEFORE</p>
-                </div>
-                <div className="min-w-0">
-                  <img
-                    src={pair.after}
-                    alt={`${pair.title} — retouched food photograph after editing`}
-                    loading="lazy"
-                    className="w-full bg-card object-contain"
-                  />
-                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">AFTER</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="space-y-4 border-t border-rule pt-6">
-        <div>
-          <h3 className="font-display text-2xl">AI-assisted Visual Reconstruction</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Tea photograph · Original scene and AI-assisted reconstruction · Before / After
-          </p>
-        </div>
-        <img
-          src={touchUpsCover}
-          alt="Tea photograph before and AI-assisted visual reconstruction after"
-          loading="lazy"
-          className="w-full bg-card object-contain"
-        />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          The AFTER is an AI-assisted reconstruction based on the original photograph, not a
-          pixel-level retouch of the original file.
-        </p>
-      </section>
-      <section className="space-y-3 border-t border-rule pt-6">
-        <div>
-          <h3 className="font-display text-2xl">Chenjeh — Logo Motion</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Motion treatment of the restaurant's static logo
-          </p>
-        </div>
-        <video controls playsInline preload="metadata" className="max-h-[560px] w-full bg-card">
-          <source src={chenjehLogoMotion} type="video/mp4" />
-          Your browser does not support the video element.
-        </video>
-      </section>
-      <figcaption className="text-xs leading-relaxed text-muted-foreground">
-        Restaurant food photo retouching and logo motion · Chenjeh
-      </figcaption>
-    </figure>
-  );
-}
-
 function StillnessGallery() {
   const stills = [
     "/assets/portfolio/stillness-1.webp",
@@ -874,42 +678,6 @@ const coffeeAssetsCover =
   "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1";
 
 const coffeeAssetImages = ["/assets/portfolio/coffee-2.webp", "/assets/portfolio/coffee-3.webp"];
-const randomPiecesImages = [
-  "/assets/portfolio/random-1.webp",
-  "/assets/portfolio/random-2.webp",
-  "/assets/portfolio/random-3.webp",
-  "/assets/portfolio/random-4.webp",
-  "/assets/portfolio/random-5.webp",
-  "/assets/portfolio/random-6.webp",
-  "/assets/portfolio/random-7.webp",
-  "/assets/portfolio/random-8.webp",
-  "/assets/portfolio/random-9.webp",
-  "/assets/portfolio/random-10.webp",
-  "/assets/portfolio/random-11.webp",
-  "/assets/portfolio/random-12.webp",
-];
-
-function RandomPiecesGallery() {
-  return (
-    <figure className="border-t border-rule pt-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {randomPiecesImages.map((src, index) => (
-          <img
-            key={src}
-            src={src}
-            alt={`Random Pieces poster artwork ${index + 1}`}
-            loading="lazy"
-            className="aspect-[3/4] w-full bg-card object-contain"
-          />
-        ))}
-      </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Random Pieces · Selected poster works and graphic experiments
-      </figcaption>
-    </figure>
-  );
-}
-
 function CoffeeAssetsGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -950,36 +718,6 @@ function CoffeeAssetsGallery() {
       </section>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
         Coffee Rituals · Selected visual explorations and espresso process film
-      </figcaption>
-    </figure>
-  );
-}
-
-function JunoonGallery() {
-  return (
-    <figure className="border-t border-rule pt-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <img
-          src={assetUrl(junoonPoster.url)}
-          alt="Vertical evidence-file style poster exploration with Junoon stamp"
-          loading="lazy"
-          className="h-full w-full bg-card object-contain"
-        />
-        <div className="grid grid-cols-2 content-start gap-3">
-          {junoonSquares.map((img) => (
-            <img
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className="aspect-square w-full bg-card object-contain"
-            />
-          ))}
-        </div>
-      </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Visual design explorations by Setareh Rahimi · created during a recent team collaboration ·
-        not the podcast's original identity.
       </figcaption>
     </figure>
   );
@@ -1072,7 +810,7 @@ const categoryGroups = [
     title: "Character & Visual Exploration",
     subtitle: "Original characters, graphic studies & experiments",
     cover: sayehArtwork,
-    projectIds: ["sayeh-character-design", "random-pieces"],
+    projectIds: ["sayeh-character-design"],
   },
   {
     id: "products-image-making",
@@ -1291,29 +1029,12 @@ export function SelectedWork() {
                                     >
                                       <source src={astreeMainVideo} type="video/mp4" />
                                     </video>
-                                  ) : project.id === "jewel-edit" ? (
-                                    <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
-                                      <img
-                                        src={jewelEditCover}
-                                        alt=""
-                                        aria-hidden="true"
-                                        loading="lazy"
-                                        className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.015]"
-                                      />
-                                    </span>
                                   ) : project.id === "chocolate-making" ? (
                                     <img
                                       src={chocolateImages[0]?.src ?? ""}
                                       alt=""
                                       aria-hidden="true"
                                       loading="lazy"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
-                                    />
-                                  ) : project.id === "touch-ups" ? (
-                                    <img
-                                      src={touchUpsCover}
-                                      alt=""
-                                      aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
                                   ) : project.id === "stillness-wellness-spaces" ? (
@@ -1330,13 +1051,6 @@ export function SelectedWork() {
                                       alt=""
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
-                                    />
-                                  ) : project.id === "junoon-podcast" ? (
-                                    <img
-                                      src={assetUrl(junoonPoster.url)}
-                                      alt=""
-                                      aria-hidden="true"
-                                      className="min-h-0 flex-1 w-full object-contain"
                                     />
                                   ) : project.id === "khaneh-mod-setareh" ? (
                                     <img
@@ -1364,21 +1078,6 @@ export function SelectedWork() {
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
-                                  ) : project.id === "random-pieces" ? (
-                                    <span className="random-pieces-cover" aria-hidden="true">
-                                      <span className="random-pieces-cover__top">
-                                        INDEPENDENT GRAPHIC ARCHIVE <b>RP—08</b>
-                                      </span>
-                                      <span className="random-pieces-cover__letters">
-                                        R<span>/</span>P
-                                      </span>
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--one" />
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--two" />
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--three" />
-                                      <span className="random-pieces-cover__bottom">
-                                        POSTERS / COMPOSITIONS / EXPERIMENTS
-                                      </span>
-                                    </span>
                                   ) : project.id === "moodbean" ? (
                                     <img
                                       src={coffeeAssetsCover}
@@ -1451,11 +1150,6 @@ export function SelectedWork() {
                                       <Coffee />
                                     </span>
                                   )}
-                                  {project.id === "random-pieces" && (
-                                    <span className="portfolio-art-frame__motif">
-                                      <BookOpen />
-                                    </span>
-                                  )}
                                   {project.id === "turquoise-jewelry-set" && (
                                     <span className="portfolio-art-frame__motif">
                                       <Gem />
@@ -1474,7 +1168,7 @@ export function SelectedWork() {
                             </DialogTrigger>
                           </article>
                           <DialogContent
-                            className={`z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${project.id === "jewel-edit" ? "max-w-[min(96vw,900px)]" : "max-w-3xl"} gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10`}
+                            className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10"
                           >
                             <p className="eyebrow pr-8">
                               {project.category} ·{" "}
@@ -1519,19 +1213,13 @@ export function SelectedWork() {
                                 </p>
                               </section>
                             )}
-                            {project.id === "jewel-edit" && (
-                              <JewelContinuousGallery slides={gallerySlides} />
-                            )}
                             {project.id === "chocolate-making" && <ChocolateMakingGallery />}
-                            {project.id === "touch-ups" && <TouchUpsGallery />}
                             {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
                             {project.id === "astree-emerald-hour" && <AstreeCampaignGallery />}
                             {project.id === "parla-perfume-ad" && <ParlaGallery />}
                             {project.id === "sayeh-character-design" && <SayehGallery />}
                             {project.id === "khaneh-shalvar" && <KhanehShalvarGallery />}
-                            {project.id === "random-pieces" && <RandomPiecesGallery />}
                             {project.id === "moodbean" && <CoffeeAssetsGallery />}
-                            {project.id === "junoon-podcast" && <JunoonGallery />}
                             {project.tracks?.map((track) => (
                               <section key={track.title} className="border-t border-rule pt-5">
                                 <h3 className="font-display text-2xl">{track.title}</h3>
@@ -1659,8 +1347,6 @@ export function ProjectMedia({ projectId }: { projectId: string }) {
       return <KhanehModGallery />;
     case "moodbean":
       return <CoffeeAssetsGallery />;
-    case "random-pieces":
-      return <RandomPiecesGallery />;
     case "turquoise-jewelry-set":
       return <TurquoiseJewelryGallery />;
     case "stillness-wellness-spaces":
