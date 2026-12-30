@@ -39,6 +39,16 @@ jobs:
       - name: Run tests
         run: bun run test
 
+      - name: Format CSS for diagnosis
+        run: bunx prettier --write src/styles.css
+
+      - name: Upload formatted CSS
+        uses: actions/upload-artifact@v4
+        with:
+          name: formatted-styles-css
+          path: src/styles.css
+          if-no-files-found: error
+
       - name: Check Prettier formatting
         run: bunx prettier --check src
 
