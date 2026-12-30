@@ -1335,7 +1335,7 @@ export function SelectedWork() {
                                     />
                                   ) : project.id === "khaneh-mod-setareh" ? (
                                     <img
-                                      src="https://www.dropbox.com/scl/fi/cv8n8v95qob28spz7hw9s/file_000000001e08820aba357c22c6315627.png?rlkey=yaf88ili4km1o2vpxi6usg52h&raw=1"
+                                      src="/images/khaneh-mod-setareh-hero.webp"
                                       alt=""
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
