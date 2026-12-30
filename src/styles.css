@@ -752,34 +752,34 @@
     transform: scale(1.012);
   }
   .portfolio-art-frame[data-project="parla-perfume-ad"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="sayeh-character-design"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="setare-fashion-house-film"] {
-aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 10;
   }
   .portfolio-art-frame[data-project="khaneh-shalvar"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="khaneh-mod-setareh"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="moodbean"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="turquoise-jewelry-set"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="turkish-coffee-packaging"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame[data-project="nikmehr"] {
-aspect-ratio: 3 / 2;
+    aspect-ratio: 3 / 2;
   }
   .portfolio-art-frame[data-project="stillness-wellness-spaces"] {
-aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 5;
   }
   .portfolio-art-frame__motif {
     position: absolute;
