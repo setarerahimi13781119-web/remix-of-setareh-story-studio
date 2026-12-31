@@ -5884,3 +5884,82 @@
 .portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {
   --cover-accent: #087653;
 }
+
+
+/* Hero title correction: suppress the legacy PLAYFUL MATTER lettering embedded in the portrait video. */
+.pm-hero--fullbleed .pm-hero-art::after {
+  background: linear-gradient(
+    90deg,
+    var(--portfolio-cream) 0%,
+    rgb(244 235 221 / 0.98) 27%,
+    rgb(244 235 221 / 0.86) 43%,
+    rgb(244 235 221 / 0.28) 58%,
+    transparent 72%
+  ) !important;
+  opacity: 1 !important;
+}
+
+.pm-hero--fullbleed .pm-hero-copy {
+  z-index: 6;
+}
+
+.pm-hero--fullbleed .pm-hero-title {
+  display: block;
+  width: min(100%, 8.5ch);
+  max-width: 8.5ch;
+  font-size: clamp(3.25rem, 7.2vw, 6.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  color: var(--green-forest);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  filter: none;
+  text-wrap: balance;
+}
+
+.pm-hero--fullbleed .pm-hero-title-accent {
+  display: inline;
+  margin: 0;
+  color: var(--pink-deep);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+
+.pm-hero--fullbleed .pm-hero-tagline {
+  max-width: 28ch;
+  margin-top: 1.15rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--green-forest);
+}
+
+@media (max-width: 767px) {
+  .pm-hero--fullbleed .pm-hero-art::after {
+    background: linear-gradient(
+      180deg,
+      var(--portfolio-cream) 0%,
+      rgb(244 235 221 / 0.98) 24%,
+      rgb(244 235 221 / 0.82) 38%,
+      transparent 57%,
+      transparent 100%
+    ) !important;
+  }
+
+  .pm-hero--fullbleed .pm-hero-title {
+    width: min(100%, 9ch);
+    max-width: 9ch;
+    font-size: clamp(2.65rem, 11vw, 4.25rem);
+    line-height: 0.96;
+  }
+
+  .pm-hero--fullbleed .pm-hero-tagline {
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-hero--fullbleed .pm-hero-art::after {
+    transition: none !important;
+  }
+}
