@@ -96,16 +96,15 @@ export type PortfolioProject = {
 
 export const portfolioProjectOrder = [
   "parla-perfume-ad",
+  "astree-emerald-hour",
   "sayeh-character-design",
   "setare-fashion-house-film",
   "khaneh-shalvar",
   "khaneh-mod-setareh",
-  "moodbean",
   "turquoise-jewelry-set",
   "turkish-coffee-packaging",
-  "nikmehr",
+  "moodbean",
   "stillness-wellness-spaces",
-  "astree-emerald-hour",
 ] as const;
 
 export const projects: PortfolioProject[] = [
