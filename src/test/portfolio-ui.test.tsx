@@ -1,10 +1,33 @@
+import { readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { Hero } from "@/components/portfolio/Hero";
 import { Header } from "@/components/portfolio/Portfolio";
 import { SelectedWork } from "@/components/portfolio/SelectedWork";
 
 afterEach(cleanup);
+
+describe("Portfolio identity and visual tokens", () => {
+  it("shows the approved AI Creative Lead title and subtitle in the hero", () => {
+    render(<Hero />);
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("AI Creative Lead");
+    expect(screen.getByText("AI-Driven Creative Development")).toBeInTheDocument();
+  });
+
+  it("lets each project card provide its own translucent frame accent", () => {
+    const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+    const triggerRules = css.match(/\\.portfolio-cover-trigger\\s*\\{[^}]*\\}/g) ?? [];
+
+    expect(triggerRules.length).toBeGreaterThan(0);
+    expect(triggerRules.every((rule) => !rule.includes("--cover-accent"))).toBe(true);
+    expect(css).toContain(
+      '.portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {',
+    );
+    expect(css).toContain("--cover-accent: #087653;");
+  });
+});
 
 describe("Responsive navigation", () => {
   it("opens the mobile navigation and closes it after selecting a section", () => {
