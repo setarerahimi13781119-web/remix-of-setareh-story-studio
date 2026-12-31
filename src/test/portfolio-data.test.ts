@@ -69,6 +69,14 @@ describe("Portfolio project integrity", () => {
     expect(projects.every((project) => project.status !== "team-collaboration")).toBe(true);
   });
 
+  it("keeps ASTRÉE campaign copy aligned with its six still visuals and two motion pieces", () => {
+    const astree = projects.find((project) => project.id === "astree-emerald-hour");
+    expect(astree).toBeDefined();
+    expect(astree?.summary).toContain("six coordinated");
+    expect(astree?.context).toContain("six product and campaign stills");
+    expect(astree?.scope).toContain("Six supporting product and editorial visuals");
+  });
+
   it("requires every project to have a unique id and complete case-study content", () => {
     for (const project of projects) {
       expect(project.id.trim()).not.toBe("");
