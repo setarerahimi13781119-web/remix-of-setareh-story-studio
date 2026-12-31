@@ -5963,3 +5963,45 @@
     transition: none !important;
   }
 }
+
+
+/* Mobile review pass: preserve portrait detail while keeping a quiet text-safe edge. */
+@layer components {
+  .pm-hero--fullbleed .pm-hero-art::after {
+    background: linear-gradient(
+      90deg,
+      rgb(244 235 221 / 88%) 0%,
+      rgb(244 235 221 / 54%) 19%,
+      rgb(244 235 221 / 16%) 35%,
+      transparent 52%
+    ) !important;
+    opacity: 1 !important;
+  }
+
+  .portfolio-work-stage {
+    padding-top: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .portfolio-work-stage > .portfolio-category-section:first-child {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .pm-hero--fullbleed .pm-hero-art::after {
+      background: linear-gradient(
+        90deg,
+        rgb(244 235 221 / 64%) 0%,
+        rgb(244 235 221 / 28%) 18%,
+        transparent 42%
+      ) !important;
+    }
+
+    .portfolio-work-stage {
+      padding-top: 0.5rem;
+    }
+
+    .portfolio-work-stage > .portfolio-category-section:first-child {
+      margin-top: 0.5rem;
+    }
+  }
+}
