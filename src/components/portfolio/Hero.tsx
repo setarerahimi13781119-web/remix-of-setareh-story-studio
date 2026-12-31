@@ -33,29 +33,16 @@ export function Hero() {
         </p>
 
         <h1 id="hero-title" className="pm-hero-title">
-          <span className="pm-hero-playful" aria-label="PLAYFUL">
-            <span>P</span>
-            <span>L</span>
-            <span>A</span>
-            <span>Y</span>
-            <span>F</span>
-            <span>U</span>
-            <span>L</span>
-          </span>
-          <span className="pm-hero-title-accent">MATTER</span>
+          <span>AI Creative</span>{" "}
+          <span className="pm-hero-title-accent">Lead</span>
         </h1>
 
-        <p className="pm-hero-tagline">Ideas in motion.</p>
+        <p className="pm-hero-tagline">AI-Driven Creative Development</p>
 
         <div className="pm-hero-actions">
           <a href="#work" className="pm-cta-primary">
             Explore selected work <span aria-hidden="true">↓</span>
           </a>
-        </div>
-
-        <div className="mt-8 space-y-1">
-          <h2 className="font-display text-2xl md:text-3xl">{profile.headline}</h2>
-          <p className="text-sm md:text-base text-muted-foreground">{profile.intro}</p>
         </div>
 
         <p className="pm-hero-availability">{profile.availability}</p>
