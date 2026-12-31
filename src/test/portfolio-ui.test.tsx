@@ -17,7 +17,7 @@ describe("Portfolio identity and visual tokens", () => {
   });
 
   it("lets each project card provide its own translucent frame accent", () => {
-    const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+    const css = readFileSync("src/styles.css", "utf8");
     const triggerRules = css.match(/\.portfolio-cover-trigger\s*\{[^}]*\}/g) ?? [];
 
     expect(triggerRules.length).toBeGreaterThan(0);
