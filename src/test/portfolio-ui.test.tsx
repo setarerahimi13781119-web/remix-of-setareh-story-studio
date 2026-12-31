@@ -33,16 +33,13 @@ describe("Portfolio identity and visual tokens", () => {
     ];
 
     for (const projectId of projectIds) {
-      const projectMarker = `data-project="${projectId}"`;
-      const markerIndex = css.lastIndexOf(projectMarker);
-      expect(markerIndex).toBeGreaterThanOrEqual(0);
-
-      const selectorStart = css.lastIndexOf(".portfolio-work-card:has(", markerIndex);
-      expect(selectorStart).toBeGreaterThanOrEqual(0);
-
-      const ruleEnd = css.indexOf("}", markerIndex);
-      const rule = css.slice(selectorStart, ruleEnd);
-      expect(rule).toMatch(/--cover-accent:\s*#[0-9a-f]{6}/i);
+      const accentRule = css.match(
+        new RegExp(
+          String.raw`\.portfolio-work-card:has\([^)]*${projectId}[^)]*\)\s*\{[^}]*--cover-accent:\s*#[0-9a-f]{6}[^}]*\}`,
+          "i",
+        ),
+      );
+      expect(accentRule, `Missing project accent for ${projectId}`).not.toBeNull();
     }
   });
 
