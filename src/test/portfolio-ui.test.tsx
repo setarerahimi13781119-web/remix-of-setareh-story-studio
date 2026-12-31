@@ -71,6 +71,17 @@ describe("Selected work interactions", () => {
     ).toBeInTheDocument();
   });
 
+  it("uses a static poster for the Setare Fashion House card instead of autoplaying its film", () => {
+    const source = readFileSync("src/components/portfolio/SelectedWork.tsx", "utf8");
+    const cardMedia = source.match(
+      /project\.id === "setare-fashion-house-film" \? \(([\s\S]*?)\) : project\.id === "nikmehr"/,
+    )?.[1];
+
+    expect(cardMedia).toContain('/images/setare-fashion-house-cover.svg');
+    expect(cardMedia).not.toContain("autoPlay");
+    expect(cardMedia).not.toContain("setareFashionFilmVideo");
+  });
+
   it("opens a labelled project dialog from its expanded category and closes it with Escape", async () => {
     render(<SelectedWork />);
 
