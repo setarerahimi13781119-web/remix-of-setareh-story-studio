@@ -166,7 +166,8 @@ export function CinematicShowcase() {
   const move = (direction: number) =>
     setActive((index) => (index + direction + slides.length) % slides.length);
   const panelOffsets = [-2, -1, 0, 1, 2];
-  const mobile = typeof window !== "undefined" && (window.matchMedia?.("(max-width: 700px)").matches ?? false);
+  const mobile =
+    typeof window !== "undefined" && (window.matchMedia?.("(max-width: 700px)").matches ?? false);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -349,7 +350,14 @@ export function CinematicShowcase() {
       </div>
 
       <div className="spatial-showcase__controls">
-        <button type="button" onClick={() => { setPaused(true); move(-1); }} aria-label="Previous project">
+        <button
+          type="button"
+          onClick={() => {
+            setPaused(true);
+            move(-1);
+          }}
+          aria-label="Previous project"
+        >
           <ArrowLeft />
         </button>
         <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Resume automatic gallery" : "Pause automatic gallery"} disabled={reducedMotion}>
@@ -360,7 +368,14 @@ export function CinematicShowcase() {
           <i />
           <span>{String(slides.length).padStart(2, "0")}</span>
         </div>
-        <button type="button" onClick={() => { setPaused(true); move(1); }} aria-label="Next project">
+        <button
+          type="button"
+          onClick={() => {
+            setPaused(true);
+            move(1);
+          }}
+          aria-label="Next project"
+        >
           <ArrowRight />
         </button>
       </div>
