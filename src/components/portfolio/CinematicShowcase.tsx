@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { projects } from "@/data/portfolio";
 
 type ProjectVisual = {
@@ -125,6 +125,9 @@ export function CinematicShowcase() {
   const slides = useMemo(() => projects.filter((project) => visuals[project.id]), []);
   const [active, setActive] = useState(0);
   const [ratios, setRatios] = useState<Record<string, number>>({});
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const wallRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef<{
     id: number;
@@ -136,6 +139,22 @@ export function CinematicShowcase() {
     moved: boolean;
   } | null>(null);
   const suppressClick = useRef(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || paused || hovered || slides.length < 2) return;
+    const interval = window.setInterval(() => {
+      setActive((index) => (index + 1) % slides.length);
+    }, 6500);
+    return () => window.clearInterval(interval);
+  }, [hovered, paused, reducedMotion, slides.length]);
+
   const current = slides[active];
   const visual = current ? visuals[current.id] : undefined;
   if (!current || !visual) return null;
@@ -143,10 +162,11 @@ export function CinematicShowcase() {
   const move = (direction: number) =>
     setActive((index) => (index + direction + slides.length) % slides.length);
   const panelOffsets = [-2, -1, 0, 1, 2];
-  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
+  const mobile = typeof window !== "undefined" && (window.matchMedia?.("(max-width: 700px)").matches ?? false);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    setPaused(true);
     pointerRef.current = {
       id: event.pointerId,
       x: event.clientX,
@@ -219,6 +239,8 @@ export function CinematicShowcase() {
         className="spatial-showcase__gallery"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
@@ -251,6 +273,7 @@ export function CinematicShowcase() {
                 aria-current={selected ? "true" : undefined}
                 onClick={() => {
                   if (suppressClick.current) return;
+                  setPaused(true);
                   if (selected) window.location.href = `/work/${project.id}`;
                   else setActive(index);
                 }}
@@ -263,7 +286,7 @@ export function CinematicShowcase() {
                       muted
                       loop
                       playsInline
-                      autoPlay={selected}
+                      autoPlay={selected && !reducedMotion}
                       preload="metadata"
                       onLoadedMetadata={(event) =>
                         setRatio(
@@ -322,15 +345,18 @@ export function CinematicShowcase() {
       </div>
 
       <div className="spatial-showcase__controls">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous project">
+        <button type="button" onClick={() => { setPaused(true); move(-1); }} aria-label="Previous project">
           <ArrowLeft />
+        </button>
+        <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Resume automatic gallery" : "Pause automatic gallery"} disabled={reducedMotion}>
+          {paused ? <Play /> : <Pause />}
         </button>
         <div className="spatial-showcase__progress" aria-label="Project position">
           <span>{String(active + 1).padStart(2, "0")}</span>
           <i />
           <span>{String(slides.length).padStart(2, "0")}</span>
         </div>
-        <button type="button" onClick={() => move(1)} aria-label="Next project">
+        <button type="button" onClick={() => { setPaused(true); move(1); }} aria-label="Next project">
           <ArrowRight />
         </button>
       </div>
@@ -370,10 +396,11 @@ export function CinematicShowcase() {
         .spatial-showcase__details h2{margin:0;color:var(--foreground,#173f35);font:500 clamp(1.8rem,4vw,3.2rem)/1.05 var(--font-display);letter-spacing:-.045em}
         .spatial-showcase__details p:last-child{max-width:58ch;margin:.65rem 0 0;color:color-mix(in srgb,var(--foreground,#173f35) 68%,transparent);font-size:.9rem;line-height:1.6}
         .spatial-showcase__details a{display:inline-flex;align-items:center;gap:.65rem;flex:none;padding:.85rem 0;border-bottom:1px solid var(--showcase-accent);color:var(--foreground,#173f35);text-decoration:none;font:700 .62rem var(--font-mono);letter-spacing:.12em}
-        .spatial-showcase__controls{display:flex;align-items:center;justify-content:space-between;max-width:1740px;margin:.8rem auto 0}
+        .spatial-showcase__controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;max-width:1740px;margin:.8rem auto 0}
         .spatial-showcase__controls button{display:grid;place-items:center;width:42px;height:42px;border:1px solid color-mix(in srgb,var(--foreground,#173f35) 22%,transparent);border-radius:50%;background:rgba(255,255,255,.24);color:var(--foreground,#173f35);cursor:pointer;transition:background .22s,transform .22s}
         .spatial-showcase__controls button:hover{background:color-mix(in srgb,var(--showcase-accent) 20%,white);transform:translateY(-2px)}
         .spatial-showcase__controls svg{width:17px;height:17px}
+        .spatial-showcase__controls button:disabled{opacity:.35;cursor:not-allowed}
         .spatial-showcase__progress{display:flex;align-items:center;gap:.8rem;color:color-mix(in srgb,var(--foreground,#173f35) 58%,transparent);font:600 .65rem var(--font-mono);letter-spacing:.1em}
         .spatial-showcase__progress i{display:block;width:clamp(90px,18vw,220px);height:1px;background:linear-gradient(90deg,var(--showcase-accent),color-mix(in srgb,var(--foreground,#173f35) 20%,transparent))}
         @media(max-width:700px){
