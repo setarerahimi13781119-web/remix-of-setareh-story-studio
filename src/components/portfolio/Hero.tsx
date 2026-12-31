@@ -33,8 +33,7 @@ export function Hero() {
         </p>
 
         <h1 id="hero-title" className="pm-hero-title">
-          <span>AI Creative</span>{" "}
-          <span className="pm-hero-title-accent">Lead</span>
+          AI Creative <span className="pm-hero-title-accent">Lead</span>
         </h1>
 
         <p className="pm-hero-tagline">AI-Driven Creative Development</p>
