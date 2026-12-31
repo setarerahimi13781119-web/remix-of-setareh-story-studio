@@ -914,18 +914,13 @@ export function SelectedWork() {
               </span>
             </span>
             <span className="relative block min-h-[240px] overflow-hidden bg-background md:min-h-[340px]">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster={astreeCampaignFallback}
+              <img
+                src={astreeCampaignFallback}
+                alt=""
                 aria-hidden="true"
+                loading="lazy"
                 className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-              >
-                <source src={astreeMainVideo} type="video/mp4" />
-              </video>
+              />
             </span>
           </button>
         </section>
@@ -1022,11 +1017,10 @@ export function SelectedWork() {
                                 >
                                   {project.id === "astree-emerald-hour" ? (
                                     <video
-                                      autoPlay={!prefersReducedMotion}
                                       muted
                                       loop
                                       playsInline
-                                      preload={prefersReducedMotion ? "none" : "metadata"}
+                                      preload="none"
                                       poster={astreeCampaignFallback}
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-cover"
@@ -1114,11 +1108,11 @@ export function SelectedWork() {
                                     />
                                   ) : project.id === "setare-fashion-house-film" ? (
                                     <video
-                                      autoPlay
+                                      autoPlay={!prefersReducedMotion}
                                       muted
                                       loop
                                       playsInline
-                                      preload="metadata"
+                                      preload={prefersReducedMotion ? "none" : "metadata"}
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     >
