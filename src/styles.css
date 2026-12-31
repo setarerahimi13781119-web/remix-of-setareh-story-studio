@@ -5885,7 +5885,6 @@
   --cover-accent: #087653;
 }
 
-
 /* Hero title correction: suppress the legacy PLAYFUL MATTER lettering embedded in the portrait video. */
 .pm-hero--fullbleed .pm-hero-art::after {
   background: linear-gradient(
