@@ -545,7 +545,6 @@
 /* Hybrid visual archive — a shared cover frame for every selected-work project. */
 @layer components {
   .portfolio-cover-trigger {
-    --cover-accent: var(--portfolio-magenta);
   }
   .portfolio-art-frame {
     position: relative;
@@ -676,7 +675,6 @@
     min-width: 0;
   }
   .portfolio-cover-trigger {
-    --cover-accent: #65c64a;
     overflow: visible;
     color: var(--foreground);
     transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
