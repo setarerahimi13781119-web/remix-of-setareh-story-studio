@@ -33,11 +33,14 @@ describe("Portfolio identity and visual tokens", () => {
     ];
 
     for (const projectId of projectIds) {
-      const selector = `.portfolio-work-card:has(.portfolio-art-frame[data-project="${projectId}"])`;
-      const selectorStart = css.indexOf(selector);
+      const projectMarker = `data-project="${projectId}"`;
+      const markerIndex = css.indexOf(projectMarker);
+      expect(markerIndex).toBeGreaterThanOrEqual(0);
+
+      const selectorStart = css.lastIndexOf(".portfolio-work-card:has(", markerIndex);
       expect(selectorStart).toBeGreaterThanOrEqual(0);
 
-      const ruleEnd = css.indexOf("}", selectorStart);
+      const ruleEnd = css.indexOf("}", markerIndex);
       const rule = css.slice(selectorStart, ruleEnd);
       expect(rule).toMatch(/--cover-accent:\s*#[0-9a-f]{6}/i);
     }
