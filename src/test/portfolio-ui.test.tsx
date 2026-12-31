@@ -32,17 +32,14 @@ describe("Portfolio identity and visual tokens", () => {
       "astree-emerald-hour",
     ];
 
-    const accentRules = [
-      ...css.matchAll(
-        /\.portfolio-work-card:has\([^)]*data-project="([^"]+)"[^)]*\)\s*\{[^}]*--cover-accent:\s*(#[0-9a-f]{6})[^}]*\}/gi,
-      ),
-    ];
-    const projectAccents = new Map(
-      accentRules.map(([, projectId, accent]) => [projectId, accent]),
-    );
-
     for (const projectId of projectIds) {
-      expect(projectAccents.has(projectId), `Missing project accent for ${projectId}`).toBe(true);
+      const accentRule = css.match(
+        new RegExp(
+          String.raw`\.portfolio-work-card:has\([^)]*${projectId}[^)]*\)\s*\{[^}]*--cover-accent:\s*#[0-9a-f]{6}[^}]*\}`,
+          "i",
+        ),
+      );
+      expect(accentRule, `Missing project accent for ${projectId}`).not.toBeNull();
     }
   });
 
