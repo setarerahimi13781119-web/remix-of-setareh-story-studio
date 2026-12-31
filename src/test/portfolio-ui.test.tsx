@@ -16,6 +16,32 @@ describe("Portfolio identity and visual tokens", () => {
     expect(screen.getByText("AI-Driven Creative Development")).toBeInTheDocument();
   });
 
+  it("defines a distinct frame accent for every portfolio project", () => {
+    const css = readFileSync("src/styles.css", "utf8");
+    const projectIds = [
+      "parla-perfume-ad",
+      "sayeh-character-design",
+      "setare-fashion-house-film",
+      "khaneh-shalvar",
+      "khaneh-mod-setareh",
+      "moodbean",
+      "turquoise-jewelry-set",
+      "turkish-coffee-packaging",
+      "nikmehr",
+      "stillness-wellness-spaces",
+      "astree-emerald-hour",
+    ];
+
+    for (const projectId of projectIds) {
+      expect(css).toMatch(
+        new RegExp(
+          String.raw`\\.portfolio-work-card:has\\(\\.portfolio-art-frame\\[data-project="${projectId}"\\]\\)\\s*\\{\\s*--cover-accent:\\s*#[0-9a-f]{6};`,
+          "i",
+        ),
+      );
+    }
+  });
+
   it("lets each project card provide its own translucent frame accent", () => {
     const css = readFileSync("src/styles.css", "utf8");
     const triggerRules = css.match(/\.portfolio-cover-trigger\s*\{[^}]*\}/g) ?? [];
