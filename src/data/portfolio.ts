@@ -292,14 +292,14 @@ export const projects: PortfolioProject[] = [
     category: "Jewellery Campaign · Fashion Film · AI-assisted Visual Development",
     role: "Creative concept, AI-assisted art direction & visual development",
     summary:
-      "A jewellery-led campaign concept expressed through two cinematic motion pieces and five coordinated product and editorial visuals.",
+      "A jewellery-led campaign concept expressed through two cinematic motion pieces and six coordinated product and editorial visuals.",
     context:
-      "The Emerald Hour builds a cinematic world around fine jewellery, emerald tones and sculptural light. Two motion pieces are paired with five product and campaign stills.",
+      "The Emerald Hour builds a cinematic world around fine jewellery, emerald tones and sculptural light. Two motion pieces are paired with six product and campaign stills.",
     scope: [
       "Campaign concept and visual direction",
       "AI-assisted fashion and jewellery imagery",
       "Two campaign video pieces",
-      "Five supporting product and editorial visuals",
+      "Six supporting product and editorial visuals",
     ],
     status: "exploration",
     note: "A self-directed AI-assisted campaign concept. Visuals are presented as creative development, not as a commissioned brand campaign or physical production.",
