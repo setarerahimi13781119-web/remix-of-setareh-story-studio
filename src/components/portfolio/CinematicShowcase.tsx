@@ -140,7 +140,11 @@ export function CinematicShowcase() {
   } | null>(null);
   const suppressClick = useRef(false);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!media) {
+      setReducedMotion(false);
+      return;
+    }
     const update = () => setReducedMotion(media.matches);
     update();
     media.addEventListener("change", update);
