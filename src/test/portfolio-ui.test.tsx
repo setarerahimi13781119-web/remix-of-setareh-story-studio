@@ -104,7 +104,7 @@ describe("Selected work interactions", () => {
       /project\.id === "setare-fashion-house-film" \? \(([\s\S]*?)\) : project\.id === "nikmehr"/,
     )?.[1];
 
-    expect(cardMedia).toContain('/images/setare-fashion-house-cover.svg');
+    expect(cardMedia).toContain("/images/setare-fashion-house-cover.svg");
     expect(cardMedia).not.toContain("autoPlay");
     expect(cardMedia).not.toContain("setareFashionFilmVideo");
   });
