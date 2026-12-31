@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { portfolioProjectOrder, projects } from "@/data/portfolio";
 
 type ProjectVisual = {
   src: string;
@@ -122,7 +122,17 @@ const visuals: Record<string, ProjectVisual> = {
 };
 
 export function CinematicShowcase() {
-  const slides = useMemo(() => projects.filter((project) => visuals[project.id]), []);
+  const slides = useMemo(
+    () =>
+      projects
+        .filter((project) => project.id !== "nikmehr" && visuals[project.id])
+        .sort(
+          (a, b) =>
+            portfolioProjectOrder.indexOf(a.id as (typeof portfolioProjectOrder)[number]) -
+            portfolioProjectOrder.indexOf(b.id as (typeof portfolioProjectOrder)[number]),
+        ),
+    [],
+  );
   const [active, setActive] = useState(0);
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
