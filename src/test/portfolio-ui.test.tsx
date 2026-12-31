@@ -33,12 +33,13 @@ describe("Portfolio identity and visual tokens", () => {
     ];
 
     for (const projectId of projectIds) {
-      expect(css).toMatch(
-        new RegExp(
-          String.raw`\\.portfolio-work-card:has\\(\\.portfolio-art-frame\\[data-project="${projectId}"\\]\\)\\s*\\{\\s*--cover-accent:\\s*#[0-9a-f]{6};`,
-          "i",
-        ),
-      );
+      const selector = `.portfolio-work-card:has(.portfolio-art-frame[data-project="${projectId}"])`;
+      const selectorStart = css.indexOf(selector);
+      expect(selectorStart).toBeGreaterThanOrEqual(0);
+
+      const ruleEnd = css.indexOf("}", selectorStart);
+      const rule = css.slice(selectorStart, ruleEnd);
+      expect(rule).toMatch(/--cover-accent:\s*#[0-9a-f]{6}/i);
     }
   });
 
