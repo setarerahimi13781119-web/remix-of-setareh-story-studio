@@ -34,7 +34,7 @@ describe("Portfolio identity and visual tokens", () => {
 
     for (const projectId of projectIds) {
       const projectMarker = `data-project="${projectId}"`;
-      const markerIndex = css.indexOf(projectMarker);
+      const markerIndex = css.lastIndexOf(projectMarker);
       expect(markerIndex).toBeGreaterThanOrEqual(0);
 
       const selectorStart = css.lastIndexOf(".portfolio-work-card:has(", markerIndex);
