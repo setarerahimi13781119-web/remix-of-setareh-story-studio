@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { Hero } from "@/components/portfolio/Hero";
 import { Header } from "@/components/portfolio/Portfolio";
-import { SelectedWork } from "@/components/portfolio/SelectedWork";
+import { CinematicShowcase } from "@/components/portfolio/CinematicShowcase";
 
 afterEach(cleanup);
 
@@ -79,50 +79,29 @@ describe("Responsive navigation", () => {
   });
 });
 
-describe("Selected work interactions", () => {
-  it("renders the current expandable project categories", () => {
-    render(<SelectedWork />);
+describe("Cinematic selected work gallery", () => {
+  it("renders the approved one-project-at-a-time gallery with all 11 portfolio projects", () => {
+    render(<CinematicShowcase />);
 
-    for (const title of [
-      "Campaign & Motion",
-      "Fashion & Brand Worlds",
-      "Character & Visual Exploration",
-      "Products & Image-making",
-      "Spaces & Environments",
-    ]) {
-      expect(screen.getByRole("button", { name: new RegExp(title) })).toBeInTheDocument();
-    }
-
-    expect(
-      screen.getByRole("button", { name: "Open latest project: ASTRÉE — THE EMERALD HOUR" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Selected creative projects" })).toBeInTheDocument();
+    expect(screen.getByText("SELECTED WORLDS / 11 PROJECTS")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Parla — Perfume Campaign" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /EXPLORE PROJECT/ })).toHaveAttribute(
+      "href",
+      "/work/parla-perfume-ad",
+    );
   });
 
-  it("uses a static poster for the Setare Fashion House card instead of autoplaying its film", () => {
-    const source = readFileSync("src/components/portfolio/SelectedWork.tsx", "utf8");
-    const cardMedia = source.match(
-      /project\.id === "setare-fashion-house-film" \? \(([\s\S]*?)\) : project\.id === "nikmehr"/,
-    )?.[1];
+  it("provides vertical mobile and horizontal desktop layouts, autoplay, manual controls and reduced-motion support", () => {
+    const source = readFileSync("src/components/portfolio/CinematicShowcase.tsx", "utf8");
 
-    expect(cardMedia).toContain("/images/setare-fashion-house-cover.svg");
-    expect(cardMedia).not.toContain("autoPlay");
-    expect(cardMedia).not.toContain("setareFashionFilmVideo");
-  });
-
-  it("opens a labelled project dialog from its expanded category and closes it with Escape", async () => {
-    render(<SelectedWork />);
-
-    fireEvent.click(screen.getByRole("button", { name: /Campaign & Motion/ }));
-    fireEvent.click(screen.getByRole("button", { name: "View Nikmehr project" }));
-
-    const dialog = await screen.findByRole("dialog", { name: "Nikmehr" });
-    expect(dialog).toHaveTextContent("Content coordination & publishing");
-    expect(dialog).toHaveTextContent("Jenab Khan and 1001");
-
-    fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
-
-    await waitFor(() => {
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    });
+    expect(source).toContain("@media(max-width:700px)");
+    expect(source).toContain("rotateX(-20deg)");
+    expect(source).toContain("rotateY(-25deg)");
+    expect(source).toContain("window.setInterval");
+    expect(source).toContain("6500");
+    expect(source).toContain("prefers-reduced-motion: reduce");
+    expect(source).toContain("Pause automatic gallery");
+    expect(source).toContain("Resume automatic gallery");
   });
 });
