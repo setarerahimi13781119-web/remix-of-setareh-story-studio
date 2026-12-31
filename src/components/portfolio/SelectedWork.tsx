@@ -799,7 +799,7 @@ const categoryGroups = [
     id: "campaign-motion",
     title: "Campaign & Motion",
     subtitle: "Campaign concepts, films & media content",
-    cover: astreeCampaignFallback,
+    cover: parlaImages[0].src,
     projectIds: ["parla-perfume-ad", "setare-fashion-house-film", "nikmehr", "astree-emerald-hour"],
   },
   {
