@@ -806,8 +806,7 @@ const categoryGroups = [
     id: "fashion-brand-worlds",
     title: "Fashion & Brand Worlds",
     subtitle: "Fashion identity, campaigns & digital storefronts",
-    cover:
-      "https://www.dropbox.com/scl/fi/0i11h61bf2v55as0rqzrw/portfolio_card_branding_v2.jpg?rlkey=86qbjl7b25lfco4yvtvbrlh6x&raw=1",
+    cover: khanehShalvarImages[0].src,
     projectIds: ["khaneh-shalvar", "khaneh-mod-setareh"],
   },
   {
@@ -828,8 +827,7 @@ const categoryGroups = [
     id: "spaces-environments",
     title: "Spaces & Environments",
     subtitle: "Atmosphere, wellness & spatial visual worlds",
-    cover:
-      "https://www.dropbox.com/scl/fi/v0modiigtebmdqcswhswt/portfolio_card_spatial_3d_v3.jpg?rlkey=l3w6cucxhi28ntu0h03rvk3m3&raw=1",
+    cover: "/assets/portfolio/stillness-2.webp",
     projectIds: ["stillness-wellness-spaces"],
   },
 ];
