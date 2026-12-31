@@ -83,7 +83,9 @@ describe("Cinematic selected work gallery", () => {
   it("renders the approved one-project-at-a-time gallery with all 11 portfolio projects", () => {
     render(<CinematicShowcase />);
 
-    expect(screen.getByRole("region", { name: "Selected creative projects" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Selected creative projects" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("SELECTED WORLDS / 11 PROJECTS")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Parla — Perfume Campaign" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /EXPLORE PROJECT/ })).toHaveAttribute(
