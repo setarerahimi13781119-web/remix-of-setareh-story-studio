@@ -115,6 +115,13 @@ function ProjectPage() {
       <div className="mx-auto max-w-5xl px-5 py-10 md:px-10 md:py-16">
         <a
           href="/#work"
+          onClick={() => {
+            try {
+              sessionStorage.setItem("portfolio-return-bloom", "1");
+            } catch {
+              // Return navigation remains available if storage is restricted.
+            }
+          }}
           className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
         >
           ← Back to selected work
