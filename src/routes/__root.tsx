@@ -18,7 +18,7 @@ function NotFoundComponent() {
     <main className="grain flex min-h-screen items-center justify-center bg-background px-5 py-16 text-foreground">
       <meta name="robots" content="noindex, nofollow" />
       <div className="w-full max-w-2xl border border-rule bg-card/80 px-6 py-12 text-center shadow-[0_24px_70px_rgba(38,61,53,.08)] backdrop-blur-sm sm:px-12 sm:py-16">
-        <p className="eyebrow text-accent">SETAREH RAHIMI · PORTFOLIO</p>
+        <p className="eyebrow text-[#8d4a65]">SETAREH RAHIMI · PORTFOLIO</p>
         <h1 className="mt-5 font-display text-7xl italic font-normal leading-none text-foreground sm:text-8xl">404</h1>
         <h2 className="mt-5 font-display text-3xl italic font-normal leading-tight sm:text-4xl">This page is no longer here.</h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
