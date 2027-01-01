@@ -139,7 +139,9 @@ export function CinematicShowcase() {
   );
   const [active, setActive] = useState(0);
   const [ratios, setRatios] = useState<Record<string, number>>({});
+  const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
+  const [lowPower, setLowPower] = useState(false);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [openingProject, setOpeningProject] = useState<string | null>(null);
@@ -171,6 +173,18 @@ export function CinematicShowcase() {
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const device = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const limitedHardware =
+      (device.deviceMemory !== undefined && device.deviceMemory < 4) ||
+      navigator.hardwareConcurrency < 4 ||
+      Boolean(device.connection?.saveData);
+    setLowPower(limitedHardware);
   }, []);
 
   useEffect(() => {
@@ -374,6 +388,7 @@ export function CinematicShowcase() {
       aria-label="Selected creative projects"
       data-opening={openingProject ? "true" : undefined}
       data-returning={returning ? "true" : undefined}
+      data-performance={lowPower ? "lite" : "full"}
       style={{ "--showcase-accent": visual.accent } as CSSProperties}
     >
       <div className="spatial-showcase__topline">
@@ -437,7 +452,12 @@ export function CinematicShowcase() {
                 }}
               >
                 <span className="spatial-panel__image">
-                  {item.type === "video" ? (
+                  {failedMedia[project.id] ? (
+                    <div className="spatial-panel__media-fallback">
+                      {item.poster && <img src={item.poster} alt="" />}
+                      <span>{project.title}</span>
+                    </div>
+                  ) : item.type === "video" ? (
                     <video
                       src={item.src}
                       poster={item.poster}
@@ -453,6 +473,9 @@ export function CinematicShowcase() {
                           event.currentTarget.videoHeight,
                         )
                       }
+                      onError={() =>
+                        setFailedMedia((previous) => ({ ...previous, [project.id]: true }))
+                      }
                     />
                   ) : (
                     <img
@@ -466,6 +489,9 @@ export function CinematicShowcase() {
                           event.currentTarget.naturalWidth,
                           event.currentTarget.naturalHeight,
                         )
+                      }
+                      onError={() =>
+                        setFailedMedia((previous) => ({ ...previous, [project.id]: true }))
                       }
                     />
                   )}
@@ -696,6 +722,14 @@ export function CinematicShowcase() {
         .spatial-panel:hover .spatial-panel__view,.spatial-panel:focus-visible .spatial-panel__view{opacity:1;transform:none}
         @media(hover:hover) and (pointer:fine){.spatial-showcase__gallery.has-custom-cursor,.spatial-showcase__gallery.has-custom-cursor button{cursor:none}}
         @media(max-width:700px){.spatial-showcase__cursor{display:none}.spatial-panel__view{display:none}}
+
+        .spatial-panel__media-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,rgba(220,235,226,.92),rgba(40,107,90,.22) 62%,rgba(23,63,53,.72));color:#f5f0e5;text-align:center}
+        .spatial-panel__media-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:blur(3px) saturate(.72)}
+        .spatial-panel__media-fallback span{position:relative;z-index:1;max-width:78%;font:italic 500 clamp(1rem,2.6vw,2rem)/1.15 var(--font-display);text-shadow:0 2px 18px rgba(0,0,0,.24)}
+        .spatial-showcase[data-performance="lite"] .spatial-showcase__ambient{filter:none;opacity:.38;animation:none}
+        .spatial-showcase[data-performance="lite"] .spatial-panel__glass{backdrop-filter:none;-webkit-backdrop-filter:none}
+        .spatial-showcase[data-performance="lite"] .spatial-panel__petal{backdrop-filter:none;box-shadow:0 8px 20px rgba(23,63,53,.1)}
+        .spatial-showcase[data-performance="lite"] .spatial-panel:not(.spatial-panel--active){filter:none}
       `}</style>
     </section>
   );
