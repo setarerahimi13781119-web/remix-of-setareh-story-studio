@@ -59,9 +59,689 @@ const visuals: Record<string, ProjectVisual> = {
     treatment: "rose",
     accent: "#477a62",
     kicker: "FASHION IN MOTION",
-    n
-…[1 chars truncated — re-run with head/grep/tail for full output]…
--panel--offset--2{z-index:2;transform:translate(calc(-50% - 158% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(43deg) translateZ(-245px) scale(.68);opacity:.58;filter:saturate(.9) brightness(.94)}
+    note: "A moving study of silhouette, fabric and seasonal atmosphere.",
+    fit: "cover",
+  },
+  "khaneh-shalvar": {
+    src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1",
+    alt: "Khaneh Shalvar autumn fashion campaign",
+    treatment: "rose",
+    accent: "#477a62",
+    kicker: "AUTUMN CAMPAIGN",
+    note: "A fashion campaign direction built around texture, styling and warm seasonal tones.",
+    fit: "contain",
+  },
+  "khaneh-mod-setareh": {
+    src: "https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1",
+    alt: "Khaneh Mod Setareh fashion storefront visual",
+    treatment: "sage",
+    accent: "#477a62",
+    kicker: "FASHION / BRAND WORLD",
+    note: "A visual identity explored across a digital fashion storefront.",
+    fit: "contain",
+  },
+  moodbean: {
+    src: "/assets/portfolio/coffee-1.webp",
+    alt: "Coffee Rituals visual",
+    treatment: "olive",
+    accent: "#477a62",
+    kicker: "COFFEE RITUALS",
+    note: "A sensory visual story from the coffee bean to the final espresso.",
+    fit: "cover",
+  },
+  "turquoise-jewelry-set": {
+    src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
+    alt: "Turquoise jewelry set on model",
+    treatment: "sage",
+    accent: "#477a62",
+    kicker: "OBJECT / IMAGE-MAKING",
+    note: "An AI-led jewelry concept developed through product and model imagery.",
+    fit: "contain",
+  },
+  "turkish-coffee-packaging": {
+    src: "https://www.dropbox.com/scl/fi/kvfuw5kdovtngybol6ia0/lv_0_20260919130442.jpg?rlkey=h11cbdjbe82q6ztuygi7zq91g&raw=1",
+    alt: "Turkish coffee packaging concept",
+    treatment: "olive",
+    accent: "#477a62",
+    kicker: "PACKAGING SYSTEM",
+    note: "A three-roast packaging family held together by one visual language.",
+    fit: "contain",
+  },
+  nikmehr: {
+    src: "/assets/portfolio/nikmehr-v2.webp",
+    alt: "Nikmehr social content publishing visual",
+    treatment: "emerald",
+    accent: "#477a62",
+    kicker: "CONTENT / PUBLISHING",
+    note: "Content coordination and publishing across social channels.",
+    fit: "contain",
+  },
+  "stillness-wellness-spaces": {
+    src: "/assets/portfolio/stillness-2.webp",
+    alt: "Stillness wellness space visual",
+    treatment: "sage",
+    accent: "#477a62",
+    kicker: "SPACES / STILLNESS",
+    note: "Quiet environments, natural materials and restorative atmosphere.",
+    fit: "cover",
+  },
+  "parla-perfume-ad": {
+    src: "https://www.dropbox.com/scl/fi/8y91i4ep19hykupkpg3tj/lv_0_20261119214004.jpg?rlkey=yfk7l4lwc8pnxis336n27rpoz&raw=1",
+    alt: "Parla perfume campaign visual",
+    treatment: "plum",
+    accent: "#477a62",
+    kicker: "FRAGRANCE FILM",
+    note: "A fragrance story expressed through atmosphere, texture and motion.",
+    fit: "cover",
+  },
+};
+
+export function CinematicShowcase() {
+  const slides = useMemo(
+    () =>
+      projects
+        .filter((project) => project.id !== "nikmehr" && visuals[project.id])
+        .sort(
+          (a, b) =>
+            portfolioProjectOrder.indexOf(a.id as (typeof portfolioProjectOrder)[number]) -
+            portfolioProjectOrder.indexOf(b.id as (typeof portfolioProjectOrder)[number]),
+        ),
+    [],
+  );
+  const [active, setActive] = useState(0);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [lowPower, setLowPower] = useState(true);
+  const [threeMode, setThreeMode] = useState<"off" | "lite" | "full">("off");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [openingProject, setOpeningProject] = useState<string | null>(null);
+  const [returning, setReturning] = useState(false);
+  const [ambientEnabled, setAmbientEnabled] = useState(false);
+  const [effectsEnabled, setEffectsEnabled] = useState(false);
+  const wallRef = useRef<HTMLDivElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const ambientNodesRef = useRef<{ oscillators: OscillatorNode[]; gain: GainNode } | null>(null);
+  const lastWheelRef = useRef(0);
+  const hasRestoredIndexRef = useRef(false);
+  const pointerRef = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    last: number;
+    velocity: number;
+    axis: "x" | "y";
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
+  useEffect(() => {
+    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!media) {
+      setReducedMotion(false);
+      return;
+    }
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const device = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const mobileDevice =
+      window.matchMedia("(max-width: 700px)").matches ||
+      /Android|iPhone|iPad/i.test(navigator.userAgent);
+    const limitedHardware =
+      (device.deviceMemory !== undefined && device.deviceMemory < 4) ||
+      navigator.hardwareConcurrency < 4 ||
+      Boolean(device.connection?.saveData);
+    setLowPower(limitedHardware || mobileDevice);
+    // Three.js runs everywhere except save-data / very weak devices:
+    // full quality on desktop-class hardware, a lighter render on phones.
+    if (device.connection?.saveData || navigator.hardwareConcurrency < 2) {
+      setThreeMode("off");
+    } else if (mobileDevice || limitedHardware) {
+      setThreeMode("lite");
+    } else {
+      setThreeMode("full");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || threeMode === "off") return;
+    if (document.querySelector('script[data-portfolio-three="true"]')) return;
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "/three-project-scene.js";
+    script.dataset["portfolioThree"] = "true";
+    script.dataset["threePixelRatio"] = threeMode === "lite" ? "1" : "1.5";
+    document.head.appendChild(script);
+  }, [reducedMotion, threeMode]);
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const target = document.querySelector(".spatial-showcase__gallery");
+    if (!target) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void (target as HTMLElement).requestFullscreen?.();
+    }
+  };
+
+  useEffect(() => {
+    try {
+      const savedIndex = Number(sessionStorage.getItem("portfolio-active-index") ?? 0);
+      if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < slides.length) {
+        setActive(savedIndex);
+      }
+      if (sessionStorage.getItem("portfolio-return-bloom") === "1") setReturning(true);
+    } catch {
+      // Session storage may be unavailable in private browsing.
+    }
+    hasRestoredIndexRef.current = true;
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (!hasRestoredIndexRef.current) return;
+    try {
+      sessionStorage.setItem("portfolio-active-index", String(active));
+    } catch {
+      // Session storage may be unavailable in private browsing.
+    }
+  }, [active]);
+
+  useEffect(() => {
+    if (!returning) return;
+    try {
+      sessionStorage.removeItem("portfolio-return-bloom");
+    } catch {
+      // Ignore storage restrictions; the gallery still renders normally.
+    }
+    const timer = window.setTimeout(() => setReturning(false), 1250);
+    return () => window.clearTimeout(timer);
+  }, [returning]);
+
+  useEffect(() => {
+    return () => {
+      ambientNodesRef.current?.oscillators.forEach((oscillator) => oscillator.stop());
+      ambientNodesRef.current?.gain.disconnect();
+      audioContextRef.current?.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || paused || hovered || slides.length < 2) return;
+    const interval = window.setInterval(() => {
+      setActive((index) => (index + 1) % slides.length);
+    }, 6500);
+    return () => window.clearInterval(interval);
+  }, [hovered, paused, reducedMotion, slides.length]);
+
+  const current = slides[active];
+  const visual = current ? visuals[current.id] : undefined;
+  if (!current || !visual) return null;
+
+  const move = (direction: number) =>
+    setActive((index) => (index + direction + slides.length) % slides.length);
+  const openProject = (projectId: string) => {
+    if (openingProject) return;
+    setPaused(true);
+    setOpeningProject(projectId);
+    window.setTimeout(() => {
+      window.location.href = `/work/${projectId}`;
+    }, 980);
+  };
+  const getAudioContext = () => {
+    if (!audioContextRef.current) {
+      const AudioContextConstructor = window.AudioContext;
+      if (!AudioContextConstructor) return null;
+      audioContextRef.current = new AudioContextConstructor();
+    }
+    return audioContextRef.current;
+  };
+  const playSoftClick = () => {
+    if (!effectsEnabled) return;
+    const context = getAudioContext();
+    if (!context) return;
+    void context.resume();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(640, context.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(390, context.currentTime + 0.055);
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035, context.currentTime + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.085);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.09);
+  };
+  const toggleAmbient = () => {
+    const context = getAudioContext();
+    if (!context) return;
+    void context.resume();
+    if (ambientNodesRef.current) {
+      const nodes = ambientNodesRef.current;
+      nodes.gain.gain.setTargetAtTime(0.0001, context.currentTime, 0.18);
+      window.setTimeout(() => nodes.oscillators.forEach((oscillator) => oscillator.stop()), 900);
+      ambientNodesRef.current = null;
+      setAmbientEnabled(false);
+      return;
+    }
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.setTargetAtTime(0.012, context.currentTime, 0.8);
+    gain.connect(context.destination);
+    const oscillators = [174, 220, 261.63].map((frequency, index) => {
+      const oscillator = context.createOscillator();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      const partialGain = context.createGain();
+      partialGain.gain.value = index === 0 ? 0.5 : 0.18;
+      oscillator.connect(partialGain);
+      partialGain.connect(gain);
+      oscillator.start();
+      return oscillator;
+    });
+    ambientNodesRef.current = { oscillators, gain };
+    setAmbientEnabled(true);
+  };
+  const onGalleryWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
+    if (Math.abs(event.deltaX) < Math.abs(event.deltaY) && !event.shiftKey) return;
+    const now = Date.now();
+    if (now - lastWheelRef.current < 560) return;
+    lastWheelRef.current = now;
+    setPaused(true);
+    playSoftClick();
+    move(event.deltaX + (event.shiftKey ? event.deltaY : 0) > 0 ? 1 : -1);
+  };
+  const panelOffsets = [-2, -1, 0, 1, 2];
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(max-width: 700px)").matches) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    setPaused(true);
+    pointerRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      last: event.clientX,
+      velocity: 0,
+      axis: "x",
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
+      event.currentTarget.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
+    }
+    const pointer = pointerRef.current;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const value = pointer.axis === "y" ? event.clientY - pointer.y : event.clientX - pointer.x;
+    const lastValue = pointer.axis === "y" ? event.clientY : event.clientX;
+    pointer.velocity = lastValue - pointer.last;
+    pointer.last = lastValue;
+    if (Math.abs(value) > 5) pointer.moved = true;
+    if (wallRef.current) {
+      wallRef.current.style.setProperty("--drag-x", pointer.axis === "x" ? `${value}px` : "0px");
+      wallRef.current.style.setProperty("--drag-y", pointer.axis === "y" ? `${value}px` : "0px");
+      wallRef.current.classList.toggle("is-dragging", pointer.moved);
+    }
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const pointer = pointerRef.current;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const delta = pointer.axis === "y" ? event.clientY - pointer.y : event.clientX - pointer.x;
+    const threshold = pointer.axis === "y" ? 42 : 54;
+    const flicked = Math.abs(pointer.velocity) > 7;
+    const shouldMove = pointer.moved && (Math.abs(delta) > threshold || flicked);
+    pointerRef.current = null;
+    if (wallRef.current) {
+      wallRef.current.style.setProperty("--drag-x", "0px");
+      wallRef.current.style.setProperty("--drag-y", "0px");
+      wallRef.current.classList.remove("is-dragging");
+    }
+    if (shouldMove) {
+      suppressClick.current = true;
+      move(delta < 0 || (Math.abs(delta) < threshold && pointer.velocity < 0) ? 1 : -1);
+      window.setTimeout(() => {
+        suppressClick.current = false;
+      }, 120);
+    }
+  };
+
+  const setRatio = (id: string, width: number, height: number) => {
+    if (!width || !height) return;
+    const ratio = Math.max(0.58, Math.min(1.8, width / height));
+    setRatios((previous) => (previous[id] === ratio ? previous : { ...previous, [id]: ratio }));
+  };
+
+  return (
+    <section
+      className={`spatial-showcase spatial-showcase--${visual.treatment}`}
+      aria-label="Selected creative projects"
+      data-opening={openingProject ? "true" : undefined}
+      data-returning={returning ? "true" : undefined}
+      data-performance={threeMode === "full" ? "full" : "lite"}
+      style={{ "--showcase-accent": visual.accent } as CSSProperties}
+    >
+      <div className="spatial-showcase__topline">
+        <span className="spatial-showcase__brand">
+          <svg
+            className="spatial-showcase__dragonfly"
+            viewBox="0 0 48 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M24 4.5 24 27.5M24 11C18 2 7 1 4 5.5c3 7 11 10 20 8M24 11C30 2 41 1 44 5.5c-3 7-11 10-20 8M24 17C17 12 9 15 7 20c5 5 11 5 17 1M24 17c7-5 15-2 17 3-5 5-11 5-17 1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="24" cy="4" r="2" fill="currentColor" />
+          </svg>
+          <span>
+            SETAREH RAHIMI <i aria-hidden="true">·</i> CREATIVE PORTFOLIO
+          </span>
+        </span>
+        <span>SELECTED WORLDS / {String(slides.length).padStart(2, "0")} PROJECTS</span>
+      </div>
+
+      <div
+        className={`spatial-showcase__gallery ${hovered ? "has-custom-cursor" : ""}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onWheel={onGalleryWheel}
+      >
+        <div
+          className="spatial-showcase__ambient spatial-showcase__ambient--one"
+          aria-hidden="true"
+        />
+        <div
+          className="spatial-showcase__ambient spatial-showcase__ambient--two"
+          aria-hidden="true"
+        />
+        <div className="spatial-showcase__wall" ref={wallRef}>
+          {panelOffsets.map((offset) => {
+            const index = (active + offset + slides.length) % slides.length;
+            const project = slides[index];
+            if (!project) return null;
+            const item = visuals[project.id];
+            if (!item) return null;
+            const selected = offset === 0;
+            const ratio =
+              ratios[project.id] ??
+              (project.id === "astree-emerald-hour" ? 9 / 16 : item.type === "video" ? 0.78 : 1);
+            return (
+              <button
+                className={`spatial-panel ${selected ? "spatial-panel--active" : ""} ${openingProject === project.id ? "spatial-panel--opening" : ""} spatial-panel--offset-${offset}`}
+                key={`${project.id}-${offset}`}
+                type="button"
+                style={{ "--panel-ratio": ratio, "--panel-accent": item.accent } as CSSProperties}
+                aria-label={selected ? `Open ${project.title}` : `Show ${project.title}`}
+                aria-current={selected ? "true" : undefined}
+                onClick={() => {
+                  if (suppressClick.current) return;
+                  playSoftClick();
+                  if (selected) openProject(project.id);
+                  else {
+                    setPaused(true);
+                    setActive(index);
+                  }
+                }}
+              >
+                <span className="spatial-panel__image">
+                  {failedMedia[project.id] ? (
+                    <div className="spatial-panel__media-fallback">
+                      {item.poster && <img src={item.poster} alt="" />}
+                      <span>{project.title}</span>
+                    </div>
+                  ) : item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      poster={item.poster}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay={selected && !reducedMotion}
+                      preload={selected ? "metadata" : "none"}
+                      onLoadedMetadata={(event) =>
+                        setRatio(
+                          project.id,
+                          event.currentTarget.videoWidth,
+                          event.currentTarget.videoHeight,
+                        )
+                      }
+                      onError={() =>
+                        setFailedMedia((previous) => ({ ...previous, [project.id]: true }))
+                      }
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading={Math.abs(offset) < 2 ? "eager" : "lazy"}
+                      draggable={false}
+                      onLoad={(event) =>
+                        setRatio(
+                          project.id,
+                          event.currentTarget.naturalWidth,
+                          event.currentTarget.naturalHeight,
+                        )
+                      }
+                      onError={() =>
+                        setFailedMedia((previous) => ({ ...previous, [project.id]: true }))
+                      }
+                    />
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="spatial-showcase__mobile-list" aria-label="All selected projects">
+          {slides.map((project, index) => {
+            const item = visuals[project.id];
+            if (!item) return null;
+            return (
+              <button
+                className="spatial-showcase__mobile-card"
+                key={project.id}
+                type="button"
+                onClick={() => openProject(project.id)}
+                aria-label={`Open ${project.title}`}
+              >
+                <span className="spatial-showcase__mobile-media">
+                  {item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      poster={item.poster}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay={!reducedMotion}
+                      preload={index < 2 ? "metadata" : "none"}
+                      aria-label={item.alt}
+                    />
+                  ) : (
+                    <img src={item.src} alt={item.alt} loading={index < 2 ? "eager" : "lazy"} />
+                  )}
+                </span>
+                <span className="spatial-showcase__mobile-card-caption">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{project.title}</strong>
+                  <ArrowUpRight aria-hidden="true" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="spatial-showcase__hint">
+          <span>DRAG TO EXPLORE</span>
+          <i aria-hidden="true">✳</i>
+          <span>SELECT TO OPEN</span>
+        </div>
+      </div>
+
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        Project {active + 1} of {slides.length}: {current.title}
+      </p>
+      <div className="spatial-showcase__details">
+        <div>
+          <p className="spatial-showcase__kicker">
+            {visual.kicker}{" "}
+            <span>
+              — {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+            </span>
+          </p>
+          <h2>{current.title}</h2>
+        </div>
+        <a
+          href={`/work/${current.id}`}
+          onClick={(event) => {
+            event.preventDefault();
+            playSoftClick();
+            openProject(current.id);
+          }}
+        >
+          EXPLORE PROJECT <ArrowUpRight size={17} />
+        </a>
+      </div>
+
+      <div className="spatial-showcase__controls">
+        <button
+          type="button"
+          onClick={() => {
+            playSoftClick();
+            setPaused(true);
+            move(-1);
+          }}
+          aria-label="Previous project"
+          className="spatial-showcase__arrow"
+        >
+          <ArrowLeft />
+        </button>
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-label={paused ? "Resume automatic gallery" : "Pause automatic gallery"}
+          disabled={reducedMotion}
+        >
+          {paused ? <Play /> : <Pause />}
+        </button>
+        <div className="spatial-showcase__dots" role="tablist" aria-label="Choose project">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={`Go to project ${index + 1}: ${slide.title}`}
+              className={index === active ? "is-active" : ""}
+              onClick={() => {
+                playSoftClick();
+                setPaused(true);
+                setActive(index);
+              }}
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            playSoftClick();
+            setPaused(true);
+            move(1);
+          }}
+          aria-label="Next project"
+          className="spatial-showcase__arrow"
+        >
+          <ArrowRight />
+        </button>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Exit fullscreen gallery" : "View gallery in fullscreen"}
+          aria-pressed={isFullscreen}
+        >
+          {isFullscreen ? <Minimize2 /> : <Maximize2 />}
+        </button>
+        <div className="spatial-showcase__sound-controls" aria-label="Sound controls">
+          <button
+            type="button"
+            onClick={toggleAmbient}
+            aria-pressed={ambientEnabled}
+            aria-label={ambientEnabled ? "Turn ambient sound off" : "Turn ambient sound on"}
+          >
+            {ambientEnabled ? <Volume2 /> : <VolumeX />}
+            <span>AMBIENT</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setEffectsEnabled((value) => !value)}
+            aria-pressed={effectsEnabled}
+            aria-label={
+              effectsEnabled ? "Turn interaction sounds off" : "Turn interaction sounds on"
+            }
+          >
+            {effectsEnabled ? <Volume2 /> : <VolumeX />}
+            <span>INTERACTION</span>
+          </button>
+        </div>
+      </div>
+
+      <style>{`
+        .spatial-showcase{position:relative;width:min(100%,1840px);margin:clamp(1.5rem,3vw,3rem) auto;padding:clamp(.35rem,1vw,1rem) clamp(.35rem,1.5vw,1.5rem) 1.5rem;color:var(--foreground,#101613);isolation:isolate}
+        .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1740px;color:color-mix(in srgb,var(--foreground,#101613) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
+        .spatial-showcase__topline i{color:var(--showcase-accent);font-style:normal;padding:0 .4rem}
+        .spatial-showcase__gallery{height:clamp(680px,72vw,1040px);position:relative;overflow:hidden;isolation:isolate;perspective:2200px;background:radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.7),transparent 42%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+        .spatial-panel__three{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(16,22,19,.2));transition:opacity .5s ease}
+        .spatial-panel__three[data-ready="true"]{opacity:.85}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]){overflow:hidden}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__image{opacity:1}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__glass,
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__petal,
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__label{opacity:1}
+        .spatial-showcase__gallery:has(.spatial-panel__three[data-ready="true"]) .spatial-panel:not(.spatial-panel--active){opacity:.45}
+        @media (prefers-reduced-motion:reduce){.spatial-panel__three{display:none!important;transition:none!important}}
+        .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--showcase-accent) 13%,transparent),transparent 62%);pointer-events:none}.spatial-showcase__gallery:after{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:19%;border:1px solid rgba(255,255,255,.46);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.42),rgba(255,255,255,.04) 58%,transparent 72%);box-shadow:0 28px 55px rgba(16,22,19,.09);transform:rotateX(68deg);pointer-events:none}
+        .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
+        .spatial-showcase__ambient--one{background:var(--showcase-accent);left:13%;top:10%}
+        .spatial-showcase__ambient--two{background:var(--green-sage,#a7e8c5);right:9%;bottom:4%;opacity:.07}
+        .spatial-showcase__wall{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;--drag-x:0px;--drag-y:0px}
+        .spatial-showcase__wall.is-dragging .spatial-panel{transition:none}
+        .spatial-panel{position:absolute;top:50%;left:50%;width:min(48vw,calc(78vh * var(--panel-ratio)));height:auto;aspect-ratio:var(--panel-ratio);max-height:78vh;padding:0;border:1px solid color-mix(in srgb,var(--panel-accent) 46%,rgba(255,255,255,.9));border-radius:clamp(16px,1.7vw,28px);overflow:hidden;background:color-mix(in srgb,var(--panel-accent) 10%,rgba(255,255,255,.24));box-shadow:0 32px 95px rgba(16,22,19,.2),inset 0 0 0 1px rgba(255,255,255,.36),inset 0 0 38px rgba(255,255,255,.08);cursor:grab;transform-style:preserve-3d;transition:transform 380ms cubic-bezier(.16,1,.3,1),opacity 300ms ease;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+        .spatial-panel:active{cursor:grabbing}
+        .spatial-panel--active{z-index:4;transform:translate(calc(-50% + var(--drag-x)),calc(-50% + var(--drag-y))) translateZ(155px) scale(1.045);opacity:1;filter:none;box-shadow:0 30px 90px rgba(16,22,19,.17),0 0 0 1px color-mix(in srgb,var(--panel-accent) 35%,transparent),inset 0 0 30px color-mix(in srgb,var(--panel-accent) 9%,transparent)}
+        .spatial-panel--offset-1{z-index:3;transform:translate(calc(-50% + 83% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(-29deg) translateZ(-115px) scale(.82);opacity:.88;filter:saturate(.95) brightness(.97)}
+        .spatial-panel--offset-2{z-index:2;transform:translate(calc(-50% + 158% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(-43deg) translateZ(-245px) scale(.68);opacity:.58;filter:saturate(.9) brightness(.94)}
+        .spatial-panel--offset--1{z-index:3;transform:translate(calc(-50% - 83% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(29deg) translateZ(-115px) scale(.82);opacity:.88;filter:saturate(.95) brightness(.97)}
+        .spatial-panel--offset--2{z-index:2;transform:translate(calc(-50% - 158% + var(--drag-x)),calc(-50% + var(--drag-y))) rotateY(43deg) translateZ(-245px) scale(.68);opacity:.58;filter:saturate(.9) brightness(.94)}
         .spatial-panel__image,.spatial-panel__image img,.spatial-panel__image video{position:absolute;inset:0;width:100%;height:100%;display:block}
         .spatial-panel__image img,.spatial-panel__image video{object-fit:contain;background:transparent}
         .spatial-panel__glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(128deg,rgba(255,255,255,.22),color-mix(in srgb,var(--panel-accent) 12%,transparent) 22%,transparent 48%,rgba(255,255,255,.13) 76%,color-mix(in srgb,var(--panel-accent) 12%,transparent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 0 44px rgba(255,255,255,.08)}
