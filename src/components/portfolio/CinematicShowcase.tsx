@@ -4,7 +4,17 @@ import type {
   PointerEvent as ReactPointerEvent,
   WheelEvent as ReactWheelEvent,
 } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { portfolioProjectOrder, projects } from "@/data/portfolio";
 
 type ProjectVisual = {
@@ -567,19 +577,49 @@ export function CinematicShowcase() {
                 <span className="spatial-panel__wing" aria-hidden="true">
                   <svg viewBox="0 0 400 300" preserveAspectRatio="none" focusable="false">
                     <defs>
-                      <pattern id={`wing-veins-${project.id}-${offset}`} width="46" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-                        <path d="M0 17H46" stroke="rgba(255,255,255,.5)" strokeWidth="1.1" fill="none" />
-                        <path d="M8 0C14 11 14 23 8 34M24 0C30 11 30 23 24 34M40 0C46 11 46 23 40 34" stroke="rgba(255,255,255,.34)" strokeWidth=".8" fill="none" />
+                      <pattern
+                        id={`wing-veins-${project.id}-${offset}`}
+                        width="46"
+                        height="34"
+                        patternUnits="userSpaceOnUse"
+                        patternTransform="rotate(24)"
+                      >
+                        <path
+                          d="M0 17H46"
+                          stroke="rgba(255,255,255,.5)"
+                          strokeWidth="1.1"
+                          fill="none"
+                        />
+                        <path
+                          d="M8 0C14 11 14 23 8 34M24 0C30 11 30 23 24 34M40 0C46 11 46 23 40 34"
+                          stroke="rgba(255,255,255,.34)"
+                          strokeWidth=".8"
+                          fill="none"
+                        />
                       </pattern>
-                      <linearGradient id={`wing-sheen-${project.id}-${offset}`} x1="0" y1="0" x2="1" y2="1">
+                      <linearGradient
+                        id={`wing-sheen-${project.id}-${offset}`}
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                      >
                         <stop offset="0%" stopColor="#ffffff" stopOpacity=".34" />
                         <stop offset="38%" stopColor="#a7e8c5" stopOpacity=".12" />
                         <stop offset="72%" stopColor="#f472b6" stopOpacity=".1" />
                         <stop offset="100%" stopColor="#ffffff" stopOpacity=".22" />
                       </linearGradient>
                     </defs>
-                    <rect width="400" height="300" fill={`url(#wing-sheen-${project.id}-${offset})`} />
-                    <rect width="400" height="300" fill={`url(#wing-veins-${project.id}-${offset})`} />
+                    <rect
+                      width="400"
+                      height="300"
+                      fill={`url(#wing-sheen-${project.id}-${offset})`}
+                    />
+                    <rect
+                      width="400"
+                      height="300"
+                      fill={`url(#wing-veins-${project.id}-${offset})`}
+                    />
                   </svg>
                 </span>
                 <span className="spatial-panel__glass" aria-hidden="true" />
