@@ -141,7 +141,7 @@ export function CinematicShowcase() {
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
-  const [lowPower, setLowPower] = useState(false);
+  const [lowPower, setLowPower] = useState(true);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [openingProject, setOpeningProject] = useState<string | null>(null);
@@ -180,12 +180,24 @@ export function CinematicShowcase() {
       deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
+    const mobileDevice =
+      window.matchMedia("(max-width: 700px)").matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
     const limitedHardware =
       (device.deviceMemory !== undefined && device.deviceMemory < 4) ||
       navigator.hardwareConcurrency < 4 ||
       Boolean(device.connection?.saveData);
-    setLowPower(limitedHardware);
+    setLowPower(limitedHardware || mobileDevice);
   }, []);
+
+  useEffect(() => {
+    if (reducedMotion || lowPower) return;
+    if (document.querySelector('script[data-portfolio-three="true"]')) return;
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "/three-project-scene.js";
+    script.dataset.portfolioThree = "true";
+    document.head.appendChild(script);
+  }, [lowPower, reducedMotion]);
 
   useEffect(() => {
     try {
@@ -316,9 +328,6 @@ export function CinematicShowcase() {
     move(event.deltaX + (event.shiftKey ? event.deltaY : 0) > 0 ? 1 : -1);
   };
   const panelOffsets = [-2, -1, 0, 1, 2];
-  const mobile =
-    typeof window !== "undefined" && (window.matchMedia?.("(max-width: 700px)").matches ?? false);
-
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     setPaused(true);
@@ -326,9 +335,9 @@ export function CinematicShowcase() {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      last: mobile ? event.clientY : event.clientX,
+      last: event.clientX,
       velocity: 0,
-      axis: mobile ? "y" : "x",
+      axis: "x",
       moved: false,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -496,6 +505,25 @@ export function CinematicShowcase() {
                     />
                   )}
                 </span>
+                {selected && !reducedMotion && !lowPower && (
+                  <canvas
+                    className="spatial-panel__three"
+                    data-three-project={project.id}
+                    data-three-color={item.accent}
+                    data-three-shape={
+                      project.id === "astree-emerald-hour"
+                        ? "crystal"
+                        : project.id === "turquoise-jewelry-set"
+                          ? "ring"
+                          : project.id === "stillness-wellness-spaces"
+                            ? "petal"
+                            : project.id === "sayeh-character-design"
+                              ? "orb"
+                              : "sculpture"
+                    }
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="spatial-panel__glass" aria-hidden="true" />
                 <span
                   className="spatial-panel__layer spatial-panel__layer--one"
@@ -623,6 +651,11 @@ export function CinematicShowcase() {
         .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1740px;color:color-mix(in srgb,var(--foreground,#173f35) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
         .spatial-showcase__topline i{color:var(--showcase-accent);font-style:normal;padding:0 .4rem}
         .spatial-showcase__gallery{height:clamp(680px,72vw,1040px);position:relative;overflow:hidden;isolation:isolate;perspective:2200px;background:radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.7),transparent 42%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+        .spatial-panel{position:relative}
+        .spatial-panel__three{position:absolute;z-index:4;inset:8%;width:84%;height:84%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(10,35,26,.2));transition:opacity .5s ease}
+        .spatial-panel__three[data-ready="true"]{opacity:1}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__image{opacity:.16}
+        @media (prefers-reduced-motion:reduce){.spatial-panel__three{display:none!important;transition:none!important}}
         .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--showcase-accent) 13%,transparent),transparent 62%);pointer-events:none}.spatial-showcase__gallery:after{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:19%;border:1px solid rgba(255,255,255,.46);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.42),rgba(255,255,255,.04) 58%,transparent 72%);box-shadow:0 28px 55px rgba(33,48,39,.09);transform:rotateX(68deg);pointer-events:none}
         .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
         .spatial-showcase__ambient--one{background:var(--showcase-accent);left:13%;top:10%}
