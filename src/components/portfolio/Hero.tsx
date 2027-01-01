@@ -42,7 +42,7 @@ export function Hero() {
         <div className="pm-hero-actions">
           <a href="#work" className="pm-cta-primary pm-cta-primary--editorial">
             <span className="pm-cta-primary__label">Explore selected work</span>
-            <span className="pm-cta-primary__arrow" aria-hidden="true">{"↗"}</span>
+            <span className="pm-cta-primary__arrow">↗</span>
           </a>
         </div>
 
