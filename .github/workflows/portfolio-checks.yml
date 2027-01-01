@@ -5,9 +5,11 @@ on:
     branches:
       - main
       - portfolio-release-candidate
+      - feature/cinematic-panorama-showcase
   pull_request:
     branches:
       - main
+      - fix/typescript-route-generation
 
 permissions:
   contents: read
@@ -36,6 +38,7 @@ jobs:
 
       - name: Run tests
         run: bun run test
+
 
       - name: Check Prettier formatting
         run: bunx prettier --check src

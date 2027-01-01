@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "./shared";
 
@@ -9,9 +9,23 @@ const portraitVideo =
 
 export function Hero() {
   const [portraitUnavailable, setPortraitUnavailable] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => setReducedMotion(preference.matches);
+    syncPreference();
+    preference.addEventListener("change", syncPreference);
+    return () => preference.removeEventListener("change", syncPreference);
+  }, []);
 
   return (
     <section id="top" aria-labelledby="hero-title" className="pm-hero pm-hero--fullbleed">
+      <div className="pm-hero-discoveries" aria-hidden="true">
+        <span className="pm-hero-discovery pm-hero-discovery--orbit">✳</span>
+        <span className="pm-hero-discovery pm-hero-discovery--index">FORM / 001</span>
+        <span className="pm-hero-discovery pm-hero-discovery--spark">✦</span>
+      </div>
       <Reveal className="pm-hero-copy col-span-1 md:col-span-7">
         <p className="pm-hero-eyebrow eyebrow mb-7 flex items-center gap-3">
           <span className="pm-eyebrow-dot" aria-hidden="true" />
@@ -19,21 +33,15 @@ export function Hero() {
         </p>
 
         <h1 id="hero-title" className="pm-hero-title">
-          <span>PLAYFUL</span>
-          <span className="pm-hero-title-accent">MATTER</span>
+          AI Creative <span className="pm-hero-title-accent">Lead</span>
         </h1>
 
-        <p className="pm-hero-tagline">Ideas in motion.</p>
+        <p className="pm-hero-tagline">AI-Driven Creative Development</p>
 
         <div className="pm-hero-actions">
           <a href="#work" className="pm-cta-primary">
             Explore selected work <span aria-hidden="true">↓</span>
           </a>
-        </div>
-
-        <div className="mt-8 space-y-1">
-          <h2 className="font-display text-2xl md:text-3xl">{profile.headline}</h2>
-          <p className="text-sm md:text-base text-muted-foreground">{profile.intro}</p>
         </div>
 
         <p className="pm-hero-availability">{profile.availability}</p>
@@ -155,11 +163,12 @@ export function Hero() {
             {!portraitUnavailable && (
               <video
                 className="pm-portrait-video"
-                autoPlay
+                autoPlay={!reducedMotion}
+                controls={reducedMotion}
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload={reducedMotion ? "metadata" : "auto"}
                 poster={identityArtwork}
                 aria-label="Animated portrait"
                 onError={() => setPortraitUnavailable(true)}

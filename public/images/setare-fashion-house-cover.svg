@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#e7eddf"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173d31"/>
+      <stop offset="1" stop-color="#071b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="54" y="48" width="1092" height="534" fill="none" stroke="#173d31" stroke-opacity=".22"/>
+  <rect x="76" y="70" width="1048" height="490" fill="url(#panel)"/>
+  <circle cx="1000" cy="176" r="118" fill="#d4e66a" opacity=".12"/>
+  <circle cx="1000" cy="176" r="82" fill="none" stroke="#d4e66a" stroke-opacity=".55"/>
+  <path d="M780 70 L1124 70 L1124 560 L950 560 Z" fill="#d4e66a" opacity=".08"/>
+  <path d="M820 560 L1124 256" stroke="#d4e66a" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M76 440 C270 380 360 500 560 440 S850 380 1124 450" fill="none" stroke="#d4e66a" stroke-opacity=".18" stroke-width="2"/>
+  <text x="128" y="156" fill="#d4e66a" font-family="Arial,sans-serif" font-size="17" letter-spacing="7">SETARE FASHION HOUSE</text>
+  <text x="124" y="292" fill="#f4f1ea" font-family="Georgia,serif" font-size="76" letter-spacing="-2">AUTUMN</text>
+  <text x="124" y="376" fill="#f4f1ea" font-family="Georgia,serif" font-size="76" font-style="italic" letter-spacing="-2">Collection Film</text>
+  <path d="M128 424 H430" stroke="#d4e66a" stroke-width="2"/>
+  <text x="128" y="474" fill="#d8dfd0" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">SELF-DIRECTED FASHION FILM</text>
+  <text x="1068" y="520" text-anchor="end" fill="#d4e66a" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">01 / VISUAL STUDY</text>
+</svg>

@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { projects } from "@/data/portfolio";
+import { ProjectMedia } from "@/components/portfolio/SelectedWork";
 
 const siteUrl = "https://setareh-portfolio.vercel.app";
 const coverImages: Record<string, { src: string; alt: string }> = {
@@ -11,21 +12,21 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     src: "https://www.dropbox.com/scl/fi/xxgfqf8ji9jqbjazo79kp/file_00000000056081f4a18d01e5b1e0b733.png?rlkey=t8lyhkljeu0gtoiqcrypvm1n9&raw=1",
     alt: "SAYEH original character design",
   },
+  "setare-fashion-house-film": {
+    src: `${siteUrl}/images/setare-fashion-house-cover.svg`,
+    alt: "Setare Fashion House autumn collection self-directed fashion film",
+  },
   "khaneh-shalvar": {
     src: "https://www.dropbox.com/scl/fi/9opb0khn2jedpgufmwtvl/copilot_image_1794860807764.png?rlkey=1rebrjfdhj9dqjbevync482ub&raw=1",
     alt: "Khaneh Shalvar autumn fashion campaign",
   },
   "khaneh-mod-setareh": {
-    src: "https://www.dropbox.com/scl/fi/cv8n8v95qob28spz7hw9s/file_000000001e08820aba357c22c6315627.png?rlkey=yaf88ili4km1o2vpxi6usg52h&raw=1",
-    alt: "Khaneh Mod Setareh fashion storefront visual",
+    src: "https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1",
+    alt: "Khaneh Mod Setareh fashion storefront hero visual",
   },
   moodbean: {
     src: "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1",
     alt: "Coffee rituals visual study",
-  },
-  "random-pieces": {
-    src: `${siteUrl}/assets/portfolio/random-1.webp`,
-    alt: "Random Pieces independent graphic experiment",
   },
   "turquoise-jewelry-set": {
     src: "https://www.dropbox.com/scl/fi/xu02n0326lzvadfh33fp6/final_carousel_slide_2_profile.jpg?rlkey=4pt5kfu7ajf95ni41a1une5i8&raw=1",
@@ -44,8 +45,8 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "STILLNESS wellness space visual concept",
   },
   "astree-emerald-hour": {
-    src: "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1",
-    alt: "ASTRÉE The Emerald Hour campaign reference board",
+    src: "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1",
+    alt: "ASTRÉE The Emerald Hour fashion and jewellery campaign visual",
   },
 };
 
@@ -131,12 +132,6 @@ function ProjectPage() {
           </p>
         </header>
 
-        {cover && (
-          <figure className="mt-12 overflow-hidden border border-rule bg-card">
-            <img src={cover.src} alt={cover.alt} className="max-h-[780px] w-full object-contain" />
-          </figure>
-        )}
-
         <div className="mt-14 grid gap-12 border-t border-rule pt-10 md:grid-cols-[1fr_2fr]">
           <div>
             <p className="eyebrow">Role</p>
@@ -164,18 +159,32 @@ function ProjectPage() {
           </ul>
         </section>
 
+        {cover && (
+          <figure className="mt-12 overflow-hidden border border-rule bg-card">
+            <img src={cover.src} alt={cover.alt} className="max-h-[780px] w-full object-contain" />
+          </figure>
+        )}
+
+        <div className="mt-12">
+          <ProjectMedia projectId={project.id} />
+        </div>
+
+        {project.liveUrl && (
+          <p className="mt-8">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border-b border-accent pb-2 text-sm text-accent transition-opacity hover:opacity-70"
+            >
+              View related project reference <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        )}
+
         <p className="mt-12 border-t border-rule pt-8 text-sm leading-relaxed text-muted-foreground">
           {project.note}
         </p>
-
-        <div className="mt-14 border-t border-rule pt-8">
-          <a
-            href={`/#project-${project.id}`}
-            className="inline-flex items-center gap-2 border border-foreground px-5 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
-          >
-            Open full project preview <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </div>
     </main>
   );

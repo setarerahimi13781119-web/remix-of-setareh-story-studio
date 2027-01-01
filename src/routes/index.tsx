@@ -76,11 +76,11 @@ function Index() {
   useEffect(() => {
     const root = document.documentElement;
     const stops = [
-      [244, 241, 234], // portfolio cream
-      [229, 236, 220], // softened portfolio sage
-      [245, 230, 237], // softened portfolio pink
-      [232, 238, 222], // softened portfolio sage
-      [244, 241, 234], // portfolio cream
+      [245, 240, 229], // Mint Condition cream
+      [224, 239, 231], // soft mint
+      [245, 230, 235], // muted blush
+      [224, 239, 231], // soft mint
+      [245, 240, 229], // Mint Condition cream
     ];
     let frame = 0;
 

@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { profile, nikmehrWork, projects, work, capabilities, experience } from "@/data/portfolio";
+import {
+  profile,
+  nikmehrWork,
+  projects,
+  portfolioProjectOrder,
+  work,
+  capabilities,
+  experience,
+} from "@/data/portfolio";
 
 describe("Profile contact links", () => {
   it("keeps the confirmed LinkedIn and JobVision CV destinations", () => {
-    expect(profile.linkedin).toBe("https://linkedin.com/in/setare-rahimi-968a0a274");
-    expect(profile.cv).toBe("https://jobvision.ir/cv/setare-rahimi-174320");
+    expect(profile.linkedin).toBe("https://linkedin.com/in/setareh-rahimi-968a0a274");
+    expect(profile.cv).toBe("https://jobvision.ir/cv/setareh-rahimi-174320");
   });
 
   it("uses valid secure external destinations", () => {
@@ -23,14 +31,21 @@ describe("Portfolio project integrity", () => {
       "khaneh-shalvar",
       "khaneh-mod-setareh",
       "moodbean",
-      "random-pieces",
       "turquoise-jewelry-set",
       "turkish-coffee-packaging",
       "nikmehr",
       "stillness-wellness-spaces",
       "astree-emerald-hour",
     ]);
-    expect(new Set(projects.map((project) => project.id)).size).toBe(12);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(11);
+    expect(projects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
+    expect(
+      projects.some((project) =>
+        ["junoon", "junoon-podcast", "random-pieces", "touch-ups", "jewel-edit"].includes(
+          project.id,
+        ),
+      ),
+    ).toBe(false);
   });
 
   it("distinguishes verified work, explorations and team collaboration", () => {
@@ -45,7 +60,6 @@ describe("Portfolio project integrity", () => {
         "khaneh-shalvar",
         "khaneh-mod-setareh",
         "moodbean",
-        "random-pieces",
         "turquoise-jewelry-set",
         "turkish-coffee-packaging",
         "stillness-wellness-spaces",
@@ -53,6 +67,14 @@ describe("Portfolio project integrity", () => {
       ],
     );
     expect(projects.every((project) => project.status !== "team-collaboration")).toBe(true);
+  });
+
+  it("keeps ASTRÉE campaign copy aligned with its six still visuals and two motion pieces", () => {
+    const astree = projects.find((project) => project.id === "astree-emerald-hour");
+    expect(astree).toBeDefined();
+    expect(astree?.summary).toContain("six coordinated");
+    expect(astree?.context).toContain("six product and campaign stills");
+    expect(astree?.scope).toContain("Six supporting product and editorial visuals");
   });
 
   it("requires every project to have a unique id and complete case-study content", () => {

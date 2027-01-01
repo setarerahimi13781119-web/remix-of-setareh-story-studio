@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
+import { ArrowUpRight, Coffee, Flower2, Gem, Play, Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,15 +9,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { nikmehrWork, projects, work } from "@/data/portfolio";
-import JewelContinuousGallery from "./JewelContinuousGallery";
-const touchUpsCover =
-  "https://www.dropbox.com/scl/fi/520jlx8lb3onl7is5qyag/Duck-ai-image-2026-11-20-11-49.jpeg?rlkey=8xu096c7hfkhfzucp5upclhrq&raw=1";
-
-const junoonPoster = { url: "/assets/portfolio/junoon_case_file_poster.jpg" };
-const junoonGhostship = { url: "/assets/portfolio/junoon_case_ghostship.jpg" };
-const junoonMcnally = { url: "/assets/portfolio/junoon_case_mcnally.jpg" };
-const junoonRogers = { url: "/assets/portfolio/junoon_case_rogers.jpg" };
-const junoonUnterweger = { url: "/assets/portfolio/junoon_case_unterweger.jpg" };
 const kms1 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_01.png" };
 const kms2 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_02.png" };
 const kms3 = { url: "/assets/portfolio/khaneh_mod_setareh_slide_03.png" };
@@ -69,67 +60,6 @@ const khanehShalvarImages = [
   },
 ];
 
-const jewelEditCover =
-  "https://uc45bcb19d42eb47d7f1dad9bdfd.previews.dropboxusercontent.com/p/thumb/ADTvoZVwG5JvBaSuiDxZUYI8ODKKUeHru3Wco633pyhdqwQ4o974b_P4KZrMSeUOWNUgsiVRkh2OLOExWCDXVwIZ5FSiLNS8U9D_4PDW0yz4mRVX1ukc2k6rRsOTjpxKXrw_4sEDDVZsWPlQEe2j3nR51TMT2aPMzZJd-1P-Fw-R3PbWwQNB0pklSvLcvzrDMiQB9VjQ_IGX75cb9qynuj8umJvAG4wCoYUG4W7dE9YVNliXi7Q6LXezWh1RiSO3Yprx9MiQkg_bMCbtnFCZPJc1wApzHZE7OSa5WbAo45Fgxw/p.jpeg";
-
-const gallerySlides = [
-  { src: jewelEditCover, alt: "THE JEWEL EDIT — editorial slide 01 of 12", chapter: "Rose" },
-  {
-    src: "https://uc66dca4689a41032b2182ad5bad.previews.dropboxusercontent.com/p/thumb/ADQwy28kRGb8HFU9bSpTJiMI7OPAvEIA-BNrnxEcmIDnHB4snpINSrJc9fExrGmlZ7ik3wunRl2Sasjsk3ddg5niDOD52rYpU4RcWF-Ndkaf25yaETlNjIynSl43U6kFYiQMqChSyi7_GdgD-NBa4eUXZ4Wi2F9e8SpwlxE5QTNZSF3kYW2kuROBqvqamMt0hWMzit4MJMg9nNZ5JGmUPQAACQvnFAj5-8XlOFF8DvGiYQtsG2naQMgUOE2znYJNvdUCL9vah8-ogJvXbTvS9Wur8Z50zgHip0hNpCVt89xO1Q/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 02 of 12",
-    chapter: "Rose",
-  },
-  {
-    src: "https://uc964bd2fff3cf9f6ff2041aafec.previews.dropboxusercontent.com/p/thumb/ADRXR8feiGLW6XY44UF4owZUryFpp3qb7dk34cLV1gaLw3nkrByjXWghp-zP-EJzSzwIVOzR-goiGfHW5PV7AzChkTGi6Aoyde1gBW0T5xOWRSKBz6unSGiMn_CUoBbWmc4zkkyuHt8qPLGVuHXo8h-jZR8HciYxxnNOTM23Ouv6oXIzLk3FVZw-vyfJyQGCRkkM5zQoXiZkSAXKZSfF_nYWuI4D_dcNItXqBuxmHjNKlTJCZtvJm4qlBLAi5B_F7iKan87nm_OFq-xkkB6IbFe4pHNluWKAnVq2ruTzrV2-iQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 03 of 12",
-    chapter: "Rose",
-  },
-  {
-    src: "https://ucc7acb05ced1039e765b816d5c3.previews.dropboxusercontent.com/p/thumb/ADRUL8svwUF_1GiDHb4g88P3hC5SIDlMXLX8E3ciqbKqkN9oUxd2kIKsvxpzXKCfbrqD4x_bjQf257ZOtqbig_hXJQlksqqsd4eVndM2hTFrDgRXiCgWmTj7xwVwdR1qSF-lkPyARciHt5XQxRnJ5Cti2069RWpcEKlm2M6T_1RMbI2pRUhg_Q0nLyNJ5dK98ek2V-01SMwH6tl24C16nieOP-TqQ_7HhnsgkUmzdU9icGbJ0HtTFuv82kyQm2WFR5UTfy1SM4cKNe7C9LgWhETBiBIUMbM2_lbrBKJPxHP4LQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 04 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uccac8551c818940da5ebcccc02f.previews.dropboxusercontent.com/p/thumb/ADTH04ZH-uTP2ZjXFNPNK5vYAYwZMaBWvxgMNjZDujI60DrZUjnxYHEGYXJiTCWURu8adxmoqMxGa7M1L-LAysOA26JcV5tGH3mQQGjyFy4hQRlF14vMtC3x-n-dpSzTzyHOu8qD6v_nYqqxQlkVztv5K5nX8Tv_KGNdHTQMiax_eVyYwjHk-nACw2sxEN5yQ3bS-Z0A5rlv6JxJHevwWHd8vo89wW9hrKnaSYSFFcK7CBGwIUXUPqqdI9vgB64eA98EN5-Iv6e5cIl_tqhJtleB2a01HNxeSbGFBvpJoox3eg/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 05 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uc3f84f4469355bacc65ec9cd417.previews.dropboxusercontent.com/p/thumb/ADRqcrwneHsU_skXPBMgPoQ4nktWzHTxOotHvnqbYTm70ywgHSQlE0duhafKDVBAY0UZx2D7Bsg4HzPsnUfQUm090-dfo6LHmJWwmy7sWbkA14CIEprRDynbTue1giiZGdja0zPEATZhfDZsmFr55C0Cl1aT-0f22udwXPbeqtIjyJ8W8aFO5fWh7s3n9HAo_cTT0nVnlUiR6hmU78eNKEmocjt2m855bcbycmz_RHyJ473zFeGnZY6dNcN22K9ffxbPW_qApH5U7QwBiUFKl6ejws-111NwcmwUaPyGo0kyaA/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 06 of 12",
-    chapter: "Sapphire",
-  },
-  {
-    src: "https://uc458f771b6b4bf96057cf891183.previews.dropboxusercontent.com/p/thumb/ADSv9DPFRRPs60NMIaygDDwi3kOI8ziUzjPGPXpkQYJnzQsvEOCcYGGlV45E3RJbBOmVfJaeeqIxQBEGqWW9oy5gNhhQCfgfvc2S5n0mWIxMuxLtwRr90ZOMcwoSN0vIJSe8KjfNUS3ZGY667CwAUGq6-ozUi3-1ksZvpxvr7TYdOXQpUJL72jDMqSb25KcdzT5z6ATHwNnAV-I1plCvcDfpL055gN9UDbtEtnWU0bXLrBzxY_UY5pBlkMcZKsObV-pQmRosamQC4WiHyN9DuLr41h_-u7x2YvaTHS369nzt2A/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 07 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc8d24ea77c7bc92e677cbace031.previews.dropboxusercontent.com/p/thumb/ADSZ8CFeQlppmrDt6Zr7FLIE6AgvFOoapeAtP9_ENzklpclH9meXbuvzwHnZu_Pz9iLEENIWSFm4u_ESDSmtBLGgWOox0pWO-i2vqEup9ex5cW26hvfRXBKKWDWrGyLoTpo6nzrkJ723sfokf8Y1wCqJslNz1W7Zo1kVwrOnpYWp4PPngqVMQ6icuIOd-_ElwebPUrD2pqbp6p9t69BJtKpWbH2JHV8ye9asL4Pfs9fXnZNeJM-voms2MadU4kD4_wRg30kaxPstpZYKCapUTHGc6XYzP9hPSfOsgttqkTQQ7g/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 08 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc856cbb9d30e5fb5ec296e40210.previews.dropboxusercontent.com/p/thumb/ADTMZTZrQNw-hlYvFG2lgLDTZQ7lewsWB03p1WSeCdZREZDr9pDCv6Z8kjuLe1oYAo-CzKbU9zhuH6OmyU-b5Svfng6qybLfprrcxBE2JnElZQoXsBufsb4QISe1YUD2VKRMAgSnrzyOSLQJy9lFe1UokVhzUEzzRNVfSEjpcNzCi3tMFpBepWu7Evi15O5CvwU9PyOJxo6ODCQkwfvMD1fo3uCqePd8odOjoy_ino0w2BHgBtosbkVVgFUeGutJHip0wvla_VOzW96NFXSWdL1XB8fztvWW6vRPJabqDklihw/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 09 of 12",
-    chapter: "Gold",
-  },
-  {
-    src: "https://uc10fea3df6da77ae5f631919b60.previews.dropboxusercontent.com/p/thumb/ADTkI8jr4aiityB8ap2LJLNPts0yMeDYPzzllWYjh3-OetM8dbeR20cbuz-aJNwiIB7OXM7r-cznjux8LctF8ScGij0caRDW698s_15_hVayb9bHUhe05epohnbTJus3YVDAsIMjsjTM3nhwIDV__uSyv7ukTbUq__VWdL6zeDS6zguOL-t2WqSSkOjUyBgd51RylzaSHyOkpMjxEXwPptcdKapVRskYTfvjwvesfucx0fmdZbdg9l0cJ38j6zLiIX0ICwCSLE1sJEl04x_MJp4a_toCGgELW0qlK0RXN0jh_Q/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 10 of 12",
-    chapter: "Emerald",
-  },
-  {
-    src: "https://uc59983602e959420a5a9886371c.previews.dropboxusercontent.com/p/thumb/ADQUUKTfSmETUc0zcMmDToxwV-UbAe9i1c9Zg2GmSInD8aXav0P35iR4X_3O0d0xdcf0Bk7gBcyYC-LmXlmbK3y_CaH1-CAcvpgHvzWZul97vdPqJWBMZqafJ-vTnIdlumIkGKgme0Jupi1zTHlAH7srE6IQ_od0GSYnvIH_kSeI-oNWIstMgNLZZoSCBI-V91UTYaqhDL48q1uo6jtzeliWcuNLacHP3iD2VILPSv1eu3_LYaEZCH0xgSPqOEW9D8_E--R4JjbcMGVJ_Hv6gKDisKGkpdCsuqSqCrdVLD5FUg/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 11 of 12",
-    chapter: "Emerald",
-  },
-  {
-    src: "https://ucc04bab4015f177633c4265b879.previews.dropboxusercontent.com/p/thumb/ADTkwuWY87tor4ciqqWOKyMp0hakISR5Y0_moPA94hUaqquzMsn-no5lu1orZHQKirCQJzJ_2x8bneTySWfHThXHQQQIWuCUHrwmS67D5BNLzuU3vrTrnGYLZQ1lh5Txd-_0Z0XOhEnWIZh1eKD6bAglbuoK-YjFOfTa84h8lH_rB6A5h5pRbC0UtUg5gk6eY_ivruZAT9RH5Sllg7gnvXVjTD0pZEvYr2l3A16T065VfitVbIN-inV5oGXRZis_N9gEKtvwyE9up2Hn-eSBXJ1VfW8-_x_oxojkheuiFqM2VQ/p.jpeg",
-    alt: "THE JEWEL EDIT — editorial slide 12 of 12",
-    chapter: "Emerald",
-  },
-];
 function TurquoiseJewelryGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -277,60 +207,179 @@ function SayehGallery() {
   );
 }
 
-const astreeReferenceBoard =
-  "https://www.dropbox.com/scl/fi/jc6om3cd7vrh3xmzatxkz/astree_campaign_final_reference_board.png?rlkey=gj7f5r44vlf1kghe90bczem33&raw=1";
+const astreeCampaignFallback =
+  "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1";
+
 const astreeMainVideo =
-  "https://www.dropbox.com/scl/fi/31s1vbtg6bymkbnlht63h/ASTR-E-THE-EMERALD-HOUR.mp4?rlkey=jwrtvotfyqkblvu9vld62letq&raw=1";
+  "https://www.dropbox.com/scl/fi/vv0w8ra45lqfjb18n64nf/660239905_1798465492386791.mp4?rlkey=wqst36a1k8xykd6pkqtjem2a1&raw=1";
 const astreeModelVideo =
-  "https://www.dropbox.com/scl/fi/xgty9od0anxyywd8rmz0q/astree_new_model.mp4?rlkey=ej1sdbtotoyji3y8b88nsfhu9&raw=1";
-const astreeStoryboardPdf =
-  "https://www.dropbox.com/scl/fi/p133khptrmkm4pkl6wn3w/ASTREE_The_Emerald_Hour_Storyboard_and_Notes-1.pdf?rlkey=e1indu6s15pihu78pgqswg0nr&dl=0";
+  "https://www.dropbox.com/scl/fi/71mgtziwr07h3k819tjer/325406513_1798466623841785.mp4?rlkey=lhtg33xu6dhhqweepnoeg30en&raw=1";
+const astreeStills = [
+  {
+    src: "https://www.dropbox.com/scl/fi/aop76cor8bx1pa1zn1ned/file_00000000233892128c0ab60b3e6d7ea9.png?rlkey=au5kdr16ia56r5ru41x0xxyzd&raw=1",
+    alt: "ASTRÉE campaign — sixth visual from the ASTRÉE project folder",
+    label: "The Campaign Detail",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/n91s6saoi5hppyawh84n3/astree_earrings_stand_v2.jpg?rlkey=j5s6saoi5hppyawh84n3&raw=1",
+    alt: "ASTRÉE campaign — earrings displayed on a sculptural stand",
+    label: "The Earring Study",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/9kmvzbn1hb207qeuph46v/astree_necklace_spotlight.jpg?rlkey=0irpfmuf02gyncklhyscj1zv3&raw=1",
+    alt: "ASTRÉE campaign — necklace spotlight visual",
+    label: "The Necklace",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/l3m22wx7kvv3w14mjexfn/hf_20261227_201055_2dcf4ed6ac0467f3306c9c786ce6299590cca7b90bdd97b2ba64d8ceb77db2a0_e04c605b-edfb-49d6-bd4c-a5049faf56bf.png?rlkey=gk89nrv9o8es7noixondacn1i&raw=1",
+    alt: "ASTRÉE campaign — emerald-toned fashion campaign visual",
+    label: "The Emerald Frame",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/4t8hwtjy5nwjkr2h866pk/lv_0_20261227235515.jpg?rlkey=9h2x892ndqwwymwo8wbkgj8dc&raw=1",
+    alt: "ASTRÉE campaign — fashion and jewelry visual",
+    label: "The Campaign Portrait",
+  },
+  {
+    src: "https://www.dropbox.com/scl/fi/8ujmsz48henrbpm6b8b1x/astree_ring_box_v2.jpg?rlkey=n0ocl865jhl4iartkd76vxvhb&raw=1",
+    alt: "ASTRÉE campaign — ring presentation in a jewelry box",
+    label: "The Ring",
+  },
+];
 
 function AstreeCampaignGallery() {
   return (
-    <figure className="border-t border-rule pt-5">
-      <img
-        src={astreeReferenceBoard}
-        alt="ASTRÉE The Emerald Hour campaign reference board"
-        loading="lazy"
-        className="mb-5 max-h-[900px] w-full bg-card object-contain"
+    <figure className="relative isolate overflow-hidden bg-[#071b16] text-[#f4f0df]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-90"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 82% 4%, rgba(166,190,92,.22), transparent 34%), radial-gradient(ellipse at 8% 52%, rgba(35,91,67,.48), transparent 42%), linear-gradient(145deg, #071b16 0%, #102b21 48%, #07140f 100%)",
+        }}
       />
-      <div className="grid gap-5">
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster={astreeReferenceBoard}
-          className="max-h-[850px] w-full bg-card object-contain"
-        >
-          <source src={astreeMainVideo} type="video/mp4" />
-        </video>
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster={astreeReferenceBoard}
-          className="max-h-[850px] w-full bg-card object-contain"
-        >
-          <source src={astreeModelVideo} type="video/mp4" />
-        </video>
+      <div className="relative px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
+        <div className="flex items-center justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
+          <span className="text-[10px] tracking-[.34em] text-[#c8d59a] sm:text-xs">
+            ASTRÉE / VISUAL CAMPAIGN
+          </span>
+          <span className="text-[10px] tracking-[.24em] text-[#c8b985] sm:text-xs">
+            STUDY Nº 01
+          </span>
+        </div>
+
+        <div className="grid gap-7 py-9 sm:py-12 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-[10px] tracking-[.4em] text-[#b8c878] sm:text-xs">
+              THE WORLD IN EMERALD
+            </p>
+            <h2 className="font-serif text-4xl leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-7xl">
+              The Emerald
+              <span className="block pl-[.8em] italic text-[#c7d39b]">Hour.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-[#e2e4d4]/75 sm:text-base">
+              A cinematic jewellery campaign shaped by emerald tones, sculptural light and the quiet
+              drama of precious objects.
+            </p>
+            <p
+              lang="fa"
+              dir="rtl"
+              className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85"
+            >
+              این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی
+              کوتاه، در کنار شش تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور،
+              بافت و درخشش جزئیات. توسعه‌ی تصاویر و فضای بصری پروژه با کمک ابزارهای هوش مصنوعی انجام
+              شده است.
+            </p>
+          </div>
+          <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
+            <span className="block">FASHION</span>
+            <span className="block">JEWELLERY</span>
+            <span className="block">MOTION</span>
+          </div>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[1.25fr_.75fr] lg:items-start">
+          <div className="group relative overflow-hidden border border-[#d6d2b2]/20 bg-black/30 p-2 shadow-[0_24px_70px_rgba(0,0,0,.32)]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="max-h-[780px] w-full bg-black/30 object-contain"
+              aria-label="ASTRÉE — The Emerald Hour campaign film"
+            >
+              <source src={astreeMainVideo} type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+              <span>CAMPAIGN FILM</span>
+              <span>01 / 02</span>
+            </div>
+          </div>
+          <div className="border border-[#d6d2b2]/20 bg-[#dfe5c9]/[.04] p-2">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="max-h-[620px] w-full bg-black/30 object-contain"
+              aria-label="ASTRÉE — The Emerald Hour model film"
+            >
+              <source src={astreeModelVideo} type="video/mp4" />
+              Your browser does not support the video element.
+            </video>
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+              <span>MODEL STUDY</span>
+              <span>02 / 02</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 flex items-end justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
+          <div>
+            <p className="text-[9px] tracking-[.34em] text-[#b8c878]">OBJECTS & DETAILS</p>
+            <h3 className="mt-2 font-serif text-2xl italic tracking-wide sm:text-3xl">
+              Fragments of emerald
+            </h3>
+          </div>
+          <span className="hidden text-[9px] tracking-[.2em] text-[#c8b985]/70 sm:block">
+            SIX CAMPAIGN VISUALS
+          </span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+          {astreeStills.map((still, index) => (
+            <a
+              key={still.src}
+              href={still.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group relative block overflow-hidden border border-[#d6d2b2]/15 bg-[#10251d] p-2 transition duration-500 hover:-translate-y-1 hover:border-[#c8d59a]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,.28)] ${index === 2 ? "col-span-2 lg:col-span-2" : "lg:col-span-1"}`}
+              aria-label={`Open full-size image: ${still.label}`}
+            >
+              <div className="flex min-h-[190px] items-center justify-center bg-black/15 sm:min-h-[240px]">
+                <img
+                  src={still.src}
+                  alt={still.alt}
+                  loading="lazy"
+                  className="max-h-[360px] w-full object-contain transition duration-700 group-hover:scale-[1.025]"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
+                <span className="text-[9px] tracking-[.12em] text-[#e5e6d9]/80">{still.label}</span>
+                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-[#c8b985]" />
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#d6d2b2]/20 pt-5 text-[10px] leading-6 tracking-[.12em] text-[#e2e4d4]/60 sm:flex-row sm:items-center sm:justify-between">
+          <span>SELF-DIRECTED AI-ASSISTED CAMPAIGN CONCEPT</span>
+          <span className="text-[#c8b985]">ART DIRECTION · VISUAL DEVELOPMENT · MOTION</span>
+        </div>
       </div>
-      <a
-        href={astreeStoryboardPdf}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 border border-foreground px-4 py-3 text-sm transition-colors hover:bg-foreground hover:text-background"
-      >
-        Open storyboard & creative notes <ArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        A self-directed AI-assisted fashion campaign concept · Reference board, two video pieces and
-        storyboard documentation.
-      </figcaption>
     </figure>
   );
 }
-
 function SetareFashionFilmGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -349,25 +398,6 @@ function SetareFashionFilmGallery() {
     </figure>
   );
 }
-
-const junoonSquares = [
-  {
-    src: assetUrl(junoonGhostship.url),
-    alt: "Documentary crime-podcast cover exploration: Ghostship case",
-  },
-  {
-    src: assetUrl(junoonMcnally.url),
-    alt: "Documentary crime-podcast cover exploration: McNally case",
-  },
-  {
-    src: assetUrl(junoonRogers.url),
-    alt: "Documentary crime-podcast cover exploration: Rogers case",
-  },
-  {
-    src: assetUrl(junoonUnterweger.url),
-    alt: "Documentary crime-podcast cover exploration: Unterweger case",
-  },
-];
 
 const kmsSlides = [
   {
@@ -567,113 +597,6 @@ function ChocolateMakingGallery() {
   );
 }
 
-const touchUpsPairs = [
-  {
-    title: "Food retouch 01",
-    before: "/assets/portfolio/touch-food1-before.webp",
-    after: "/assets/portfolio/touch-food1-after.webp",
-  },
-  {
-    title: "Food retouch 02",
-    before: "/assets/portfolio/touch-food2-before.webp",
-    after: "/assets/portfolio/touch-food2-after.webp",
-  },
-  {
-    title: "Food retouch 03",
-    before: "/assets/portfolio/touch-food3-before.webp",
-    after: "/assets/portfolio/touch-food3-after.webp",
-  },
-  {
-    title: "Food retouch 04",
-    before: "/assets/portfolio/touch-food4-before.webp",
-    after: "/assets/portfolio/touch-food4-after.webp",
-  },
-  {
-    title: "Coffee retouch 01",
-    before: "/assets/portfolio/touch-coffee-before.webp",
-    after: "/assets/portfolio/touch-coffee-after.webp",
-  },
-];
-
-const chenjehLogoMotion = "/assets/portfolio/chenjeh-logo-motion.mp4";
-
-function TouchUpsGallery() {
-  return (
-    <figure className="space-y-8 border-t border-rule pt-6">
-      <section className="space-y-4">
-        <div>
-          <h3 className="font-display text-2xl">Food Photo Retouching</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Original and retouched restaurant food photography · Before / After
-          </p>
-        </div>
-        <ol className="space-y-6">
-          {touchUpsPairs.map((pair, index) => (
-            <li key={pair.title} className="space-y-3">
-              <h4 className="eyebrow">
-                {String(index + 1).padStart(2, "0")} / {pair.title}
-              </h4>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <img
-                    src={pair.before}
-                    alt={`${pair.title} — original food photograph before retouching`}
-                    loading="lazy"
-                    className="w-full bg-card object-contain"
-                  />
-                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">BEFORE</p>
-                </div>
-                <div className="min-w-0">
-                  <img
-                    src={pair.after}
-                    alt={`${pair.title} — retouched food photograph after editing`}
-                    loading="lazy"
-                    className="w-full bg-card object-contain"
-                  />
-                  <p className="mt-2 text-center font-mono text-xs text-muted-foreground">AFTER</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="space-y-4 border-t border-rule pt-6">
-        <div>
-          <h3 className="font-display text-2xl">AI-assisted Visual Reconstruction</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Tea photograph · Original scene and AI-assisted reconstruction · Before / After
-          </p>
-        </div>
-        <img
-          src={touchUpsCover}
-          alt="Tea photograph before and AI-assisted visual reconstruction after"
-          loading="lazy"
-          className="w-full bg-card object-contain"
-        />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          The AFTER is an AI-assisted reconstruction based on the original photograph, not a
-          pixel-level retouch of the original file.
-        </p>
-      </section>
-      <section className="space-y-3 border-t border-rule pt-6">
-        <div>
-          <h3 className="font-display text-2xl">Chenjeh — Logo Motion</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Motion treatment of the restaurant's static logo
-          </p>
-        </div>
-        <video controls playsInline preload="metadata" className="max-h-[560px] w-full bg-card">
-          <source src={chenjehLogoMotion} type="video/mp4" />
-          Your browser does not support the video element.
-        </video>
-      </section>
-      <figcaption className="text-xs leading-relaxed text-muted-foreground">
-        Restaurant food photo retouching and logo motion · Chenjeh
-      </figcaption>
-    </figure>
-  );
-}
-
 function StillnessGallery() {
   const stills = [
     "/assets/portfolio/stillness-1.webp",
@@ -760,42 +683,6 @@ const coffeeAssetsCover =
   "https://www.dropbox.com/scl/fi/niwau2i7okvwh0o2whh2v/ai-image-generator-1.jpg?rlkey=buddyp8xmtvpwkjzbutdnvd60&raw=1";
 
 const coffeeAssetImages = ["/assets/portfolio/coffee-2.webp", "/assets/portfolio/coffee-3.webp"];
-const randomPiecesImages = [
-  "/assets/portfolio/random-1.webp",
-  "/assets/portfolio/random-2.webp",
-  "/assets/portfolio/random-3.webp",
-  "/assets/portfolio/random-4.webp",
-  "/assets/portfolio/random-5.webp",
-  "/assets/portfolio/random-6.webp",
-  "/assets/portfolio/random-7.webp",
-  "/assets/portfolio/random-8.webp",
-  "/assets/portfolio/random-9.webp",
-  "/assets/portfolio/random-10.webp",
-  "/assets/portfolio/random-11.webp",
-  "/assets/portfolio/random-12.webp",
-];
-
-function RandomPiecesGallery() {
-  return (
-    <figure className="border-t border-rule pt-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {randomPiecesImages.map((src, index) => (
-          <img
-            key={src}
-            src={src}
-            alt={`Random Pieces poster artwork ${index + 1}`}
-            loading="lazy"
-            className="aspect-[3/4] w-full bg-card object-contain"
-          />
-        ))}
-      </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Random Pieces · Selected poster works and graphic experiments
-      </figcaption>
-    </figure>
-  );
-}
-
 function CoffeeAssetsGallery() {
   return (
     <figure className="border-t border-rule pt-5">
@@ -836,36 +723,6 @@ function CoffeeAssetsGallery() {
       </section>
       <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
         Coffee Rituals · Selected visual explorations and espresso process film
-      </figcaption>
-    </figure>
-  );
-}
-
-function JunoonGallery() {
-  return (
-    <figure className="border-t border-rule pt-5">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <img
-          src={assetUrl(junoonPoster.url)}
-          alt="Vertical evidence-file style poster exploration with Junoon stamp"
-          loading="lazy"
-          className="h-full w-full bg-card object-contain"
-        />
-        <div className="grid grid-cols-2 content-start gap-3">
-          {junoonSquares.map((img) => (
-            <img
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className="aspect-square w-full bg-card object-contain"
-            />
-          ))}
-        </div>
-      </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Visual design explorations by Setareh Rahimi · created during a recent team collaboration ·
-        not the podcast's original identity.
       </figcaption>
     </figure>
   );
@@ -942,16 +799,14 @@ const categoryGroups = [
     id: "campaign-motion",
     title: "Campaign & Motion",
     subtitle: "Campaign concepts, films & media content",
-    cover:
-      "https://www.dropbox.com/scl/fi/6uwq123o8dnxpey22g08s/portfolio_card_photography_v4.jpg?rlkey=fs5exohgxrkyy74n1oufh7tqp&raw=1",
+    cover: parlaImages[0]?.src ?? "",
     projectIds: ["parla-perfume-ad", "setare-fashion-house-film", "nikmehr", "astree-emerald-hour"],
   },
   {
     id: "fashion-brand-worlds",
     title: "Fashion & Brand Worlds",
     subtitle: "Fashion identity, campaigns & digital storefronts",
-    cover:
-      "https://www.dropbox.com/scl/fi/0i11h61bf2v55as0rqzrw/portfolio_card_branding_v2.jpg?rlkey=86qbjl7b25lfco4yvtvbrlh6x&raw=1",
+    cover: khanehShalvarImages[0]?.src ?? "",
     projectIds: ["khaneh-shalvar", "khaneh-mod-setareh"],
   },
   {
@@ -959,7 +814,7 @@ const categoryGroups = [
     title: "Character & Visual Exploration",
     subtitle: "Original characters, graphic studies & experiments",
     cover: sayehArtwork,
-    projectIds: ["sayeh-character-design", "random-pieces"],
+    projectIds: ["sayeh-character-design"],
   },
   {
     id: "products-image-making",
@@ -972,8 +827,7 @@ const categoryGroups = [
     id: "spaces-environments",
     title: "Spaces & Environments",
     subtitle: "Atmosphere, wellness & spatial visual worlds",
-    cover:
-      "https://www.dropbox.com/scl/fi/v0modiigtebmdqcswhswt/portfolio_card_spatial_3d_v3.jpg?rlkey=l3w6cucxhi28ntu0h03rvk3m3&raw=1",
+    cover: "/assets/portfolio/stillness-2.webp",
     projectIds: ["stillness-wellness-spaces"],
   },
 ];
@@ -984,7 +838,17 @@ const latestPostId = "astree-emerald-hour";
 export function SelectedWork() {
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [deepLinkedProject, setDeepLinkedProject] = useState<string | null>(null);
+  // Start with motion disabled until the browser preference is known (including SSR).
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const latestPost = projects.find((project) => project.id === latestPostId);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
   const latestPostGroup = categoryGroups.find((group) => group.projectIds.includes(latestPostId));
 
   useEffect(() => {
@@ -1049,11 +913,11 @@ export function SelectedWork() {
             </span>
             <span className="relative block min-h-[240px] overflow-hidden bg-background md:min-h-[340px]">
               <img
-                src={astreeReferenceBoard}
+                src={astreeCampaignFallback}
                 alt=""
                 aria-hidden="true"
-                loading="eager"
-                className="absolute inset-0 size-full object-contain p-4 transition-transform duration-500 hover:scale-[1.03] md:p-8"
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
             </span>
           </button>
@@ -1098,19 +962,7 @@ export function SelectedWork() {
                 </span>
               </button>
               {openCategory === group.id && (
-                <div className="portfolio-carousel-shell">
-                  <button
-                    type="button"
-                    className="portfolio-carousel-arrow portfolio-carousel-arrow--prev"
-                    aria-label={`Previous projects in ${group.title}`}
-                    onClick={() =>
-                      document
-                        .getElementById(`projects-${group.id}`)
-                        ?.scrollBy({ left: -420, behavior: "smooth" })
-                    }
-                  >
-                    ←
-                  </button>
+                <div className="portfolio-work-collection">
                   <ol
                     id={`projects-${group.id}`}
                     className="portfolio-work-grid"
@@ -1143,6 +995,7 @@ export function SelectedWork() {
                                   className="portfolio-art-frame"
                                   data-project={project.id}
                                   data-index={String(projectIndex + 1).padStart(2, "0")}
+                                  data-total={String(groupedProjects.length).padStart(2, "0")}
                                   onPointerDown={(event) => {
                                     if (project.id !== "stillness-wellness-spaces") return;
                                     const frame = event.currentTarget;
@@ -1161,36 +1014,23 @@ export function SelectedWork() {
                                   }}
                                 >
                                   {project.id === "astree-emerald-hour" ? (
-                                    <img
-                                      src={astreeReferenceBoard}
-                                      alt=""
+                                    <video
+                                      muted
+                                      loop
+                                      playsInline
+                                      preload="none"
+                                      poster={astreeCampaignFallback}
                                       aria-hidden="true"
-                                      loading="lazy"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
-                                    />
-                                  ) : project.id === "jewel-edit" ? (
-                                    <span className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#211b20]">
-                                      <img
-                                        src={jewelEditCover}
-                                        alt=""
-                                        aria-hidden="true"
-                                        loading="lazy"
-                                        className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.015]"
-                                      />
-                                    </span>
+                                      className="min-h-0 flex-1 w-full bg-card object-cover"
+                                    >
+                                      <source src={astreeMainVideo} type="video/mp4" />
+                                    </video>
                                   ) : project.id === "chocolate-making" ? (
                                     <img
                                       src={chocolateImages[0]?.src ?? ""}
                                       alt=""
                                       aria-hidden="true"
                                       loading="lazy"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
-                                    />
-                                  ) : project.id === "touch-ups" ? (
-                                    <img
-                                      src={touchUpsCover}
-                                      alt=""
-                                      aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
                                   ) : project.id === "stillness-wellness-spaces" ? (
@@ -1208,19 +1048,13 @@ export function SelectedWork() {
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
-                                  ) : project.id === "junoon-podcast" ? (
-                                    <img
-                                      src={assetUrl(junoonPoster.url)}
-                                      alt=""
-                                      aria-hidden="true"
-                                      className="min-h-0 flex-1 w-full object-contain"
-                                    />
                                   ) : project.id === "khaneh-mod-setareh" ? (
                                     <img
-                                      src="https://www.dropbox.com/scl/fi/cv8n8v95qob28spz7hw9s/file_000000001e08820aba357c22c6315627.png?rlkey=yaf88ili4km1o2vpxi6usg52h&raw=1"
-                                      alt=""
+                                      src="https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1"
+                                      alt="Khaneh Mod Setareh — approved campaign cover"
                                       aria-hidden="true"
-                                      className="min-h-0 flex-1 w-full bg-card object-contain"
+                                      loading="lazy"
+                                      className="min-h-0 flex-1 w-full bg-card object-cover"
                                     />
                                   ) : project.id === "visual-identity-case-study" ? (
                                     <span className="relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden border-y border-rule py-5">
@@ -1241,21 +1075,6 @@ export function SelectedWork() {
                                       aria-hidden="true"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
-                                  ) : project.id === "random-pieces" ? (
-                                    <span className="random-pieces-cover" aria-hidden="true">
-                                      <span className="random-pieces-cover__top">
-                                        INDEPENDENT GRAPHIC ARCHIVE <b>RP—08</b>
-                                      </span>
-                                      <span className="random-pieces-cover__letters">
-                                        R<span>/</span>P
-                                      </span>
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--one" />
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--two" />
-                                      <span className="random-pieces-cover__shape random-pieces-cover__shape--three" />
-                                      <span className="random-pieces-cover__bottom">
-                                        POSTERS / COMPOSITIONS / EXPERIMENTS
-                                      </span>
-                                    </span>
                                   ) : project.id === "moodbean" ? (
                                     <img
                                       src={coffeeAssetsCover}
@@ -1286,17 +1105,13 @@ export function SelectedWork() {
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
                                     />
                                   ) : project.id === "setare-fashion-house-film" ? (
-                                    <video
-                                      autoPlay
-                                      muted
-                                      loop
-                                      playsInline
-                                      preload="metadata"
+                                    <img
+                                      src="/images/setare-fashion-house-cover.svg"
+                                      alt=""
                                       aria-hidden="true"
+                                      loading="lazy"
                                       className="min-h-0 flex-1 w-full bg-card object-contain"
-                                    >
-                                      <source src={setareFashionFilmVideo} type="video/mp4" />
-                                    </video>
+                                    />
                                   ) : project.id === "nikmehr" ? (
                                     <img
                                       src="/assets/portfolio/nikmehr-v2.webp"
@@ -1328,11 +1143,6 @@ export function SelectedWork() {
                                       <Coffee />
                                     </span>
                                   )}
-                                  {project.id === "random-pieces" && (
-                                    <span className="portfolio-art-frame__motif">
-                                      <BookOpen />
-                                    </span>
-                                  )}
                                   {project.id === "turquoise-jewelry-set" && (
                                     <span className="portfolio-art-frame__motif">
                                       <Gem />
@@ -1350,9 +1160,7 @@ export function SelectedWork() {
                               </Button>
                             </DialogTrigger>
                           </article>
-                          <DialogContent
-                            className={`z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${project.id === "jewel-edit" ? "max-w-[min(96vw,900px)]" : "max-w-3xl"} gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10`}
-                          >
+                          <DialogContent className="z-[70] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl gap-5 overflow-y-auto rounded-none p-6 shadow-none sm:rounded-none md:p-10">
                             <p className="eyebrow pr-8">
                               {project.category} ·{" "}
                               {project.status === "exploration"
@@ -1396,19 +1204,13 @@ export function SelectedWork() {
                                 </p>
                               </section>
                             )}
-                            {project.id === "jewel-edit" && (
-                              <JewelContinuousGallery slides={gallerySlides} />
-                            )}
                             {project.id === "chocolate-making" && <ChocolateMakingGallery />}
-                            {project.id === "touch-ups" && <TouchUpsGallery />}
                             {project.id === "stillness-wellness-spaces" && <StillnessGallery />}
                             {project.id === "astree-emerald-hour" && <AstreeCampaignGallery />}
                             {project.id === "parla-perfume-ad" && <ParlaGallery />}
                             {project.id === "sayeh-character-design" && <SayehGallery />}
                             {project.id === "khaneh-shalvar" && <KhanehShalvarGallery />}
-                            {project.id === "random-pieces" && <RandomPiecesGallery />}
                             {project.id === "moodbean" && <CoffeeAssetsGallery />}
-                            {project.id === "junoon-podcast" && <JunoonGallery />}
                             {project.tracks?.map((track) => (
                               <section key={track.title} className="border-t border-rule pt-5">
                                 <h3 className="font-display text-2xl">{track.title}</h3>
@@ -1484,18 +1286,6 @@ export function SelectedWork() {
                       </li>
                     ))}
                   </ol>
-                  <button
-                    type="button"
-                    className="portfolio-carousel-arrow portfolio-carousel-arrow--next"
-                    aria-label={`Next projects in ${group.title}`}
-                    onClick={() =>
-                      document
-                        .getElementById(`projects-${group.id}`)
-                        ?.scrollBy({ left: 420, behavior: "smooth" })
-                    }
-                  >
-                    →
-                  </button>
                 </div>
               )}
             </section>
@@ -1504,4 +1294,57 @@ export function SelectedWork() {
       </div>
     </>
   );
+}
+
+/**
+ * Reuse the verified project galleries on their dedicated, indexable case-study routes.
+ * The legacy modal gallery remains unmounted from the homepage showcase.
+ */
+export function ProjectMedia({ projectId }: { projectId: string }) {
+  switch (projectId) {
+    case "astree-emerald-hour":
+      return <AstreeCampaignGallery />;
+    case "parla-perfume-ad":
+      return <ParlaGallery />;
+    case "sayeh-character-design":
+      return <SayehGallery />;
+    case "setare-fashion-house-film":
+      return <SetareFashionFilmGallery />;
+    case "khaneh-shalvar":
+      return (
+        <>
+          <section className="border-t border-rule pt-5">
+            <p className="eyebrow">Autumn campaign line</p>
+            <p lang="fa" dir="rtl" className="font-persian mt-3 text-right text-lg text-foreground">
+              از صفر تا صد استایل پاییزت رو از خانه شلوار بخر
+            </p>
+          </section>
+          <KhanehShalvarGallery />
+        </>
+      );
+    case "khaneh-mod-setareh":
+      return <KhanehModGallery />;
+    case "moodbean":
+      return <CoffeeAssetsGallery />;
+    case "turquoise-jewelry-set":
+      return <TurquoiseJewelryGallery />;
+    case "stillness-wellness-spaces":
+      return <StillnessGallery />;
+    case "nikmehr":
+      return (
+        <>
+          <PageLinks />
+          <section className="mt-6 border-t border-rule pt-5">
+            <p className="eyebrow">Selected published content</p>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+              Published examples associated with the Nikmehr coordination and publishing role; not
+              attributed to either page individually.
+            </p>
+            <PublishedExamples compact />
+          </section>
+        </>
+      );
+    default:
+      return null;
+  }
 }
