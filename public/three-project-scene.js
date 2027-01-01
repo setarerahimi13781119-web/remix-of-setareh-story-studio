@@ -173,9 +173,10 @@ function mount(canvas) {
     intersectionObserver.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
     document.removeEventListener("visibilitychange", onVisibility);
-    mesh.geometry.dispose();
+    group.traverse((object) => {
+      if (object instanceof THREE.Mesh) object.geometry.dispose();
+    });
     material.dispose();
-    halo.geometry.dispose();
     halo.material.dispose();
     renderer.dispose();
     delete canvas.dataset.ready;
