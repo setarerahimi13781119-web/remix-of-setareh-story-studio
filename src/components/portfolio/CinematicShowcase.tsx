@@ -321,6 +321,11 @@ export function CinematicShowcase() {
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      event.currentTarget.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
+      event.currentTarget.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
+    }
     const pointer = pointerRef.current;
     if (!pointer || pointer.id !== event.pointerId) return;
     const value = pointer.axis === "y" ? event.clientY - pointer.y : event.clientX - pointer.x;
@@ -379,7 +384,7 @@ export function CinematicShowcase() {
       </div>
 
       <div
-        className="spatial-showcase__gallery"
+        className={`spatial-showcase__gallery ${hovered ? "has-custom-cursor" : ""}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onMouseEnter={() => setHovered(true)}
@@ -396,6 +401,12 @@ export function CinematicShowcase() {
           className="spatial-showcase__ambient spatial-showcase__ambient--two"
           aria-hidden="true"
         />
+        <div className="spatial-showcase__cursor" aria-hidden="true">
+          <span className="spatial-showcase__cursor-mark" />
+          <span className="spatial-showcase__cursor-label">
+            VIEW <ArrowUpRight size={12} />
+          </span>
+        </div>
         <div className="spatial-showcase__wall" ref={wallRef}>
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
@@ -483,6 +494,9 @@ export function CinematicShowcase() {
                 <span className="spatial-panel__label">
                   <small>{item.kicker}</small>
                   <strong>{project.title}</strong>
+                </span>
+                <span className="spatial-panel__view">
+                  VIEW <ArrowUpRight size={13} />
                 </span>
                 <span className="spatial-panel__number">{String(index + 1).padStart(2, "0")}</span>
               </button>
@@ -672,6 +686,16 @@ export function CinematicShowcase() {
         @keyframes gallery-return-settle{0%{filter:blur(3px);opacity:.35;translate:0 18px}70%{filter:blur(0);opacity:1;translate:0 -4px}100%{filter:none;opacity:var(--panel-opacity,1);translate:0 0}}
         @media(max-width:700px){.spatial-panel--opening{transform:translate(-50%,-50%) translateZ(240px) scale(1.18)!important}.spatial-showcase__sound-controls{gap:.25rem}.spatial-showcase__sound-controls button{min-height:34px;padding:0 .55rem}.spatial-showcase__sound-controls span{display:none}}
         @media(prefers-reduced-motion:reduce){.spatial-panel--opening,.spatial-panel--opening .spatial-panel__petal,.spatial-panel--opening .spatial-panel__image,.spatial-showcase[data-returning="true"] .spatial-panel{animation:none!important;transition:none!important;transform:none!important}}
+
+        .spatial-showcase__cursor{position:absolute;z-index:14;left:var(--cursor-x,50%);top:var(--cursor-y,50%);display:flex;align-items:center;gap:9px;pointer-events:none;opacity:0;transform:translate(12px,14px);transition:opacity 160ms ease}
+        .spatial-showcase__gallery.has-custom-cursor .spatial-showcase__cursor{opacity:1}
+        .spatial-showcase__cursor-mark{position:relative;display:block;width:26px;height:32px;clip-path:polygon(0 0,100% 34%,58% 49%,43% 100%);background:linear-gradient(145deg,#f7fff9 0%,#a8d5c2 38%,#286b5a 100%);filter:drop-shadow(0 5px 8px rgba(23,63,53,.3))}
+        .spatial-showcase__cursor-mark:after{content:"";position:absolute;inset:2px 3px 8px 2px;clip-path:polygon(0 0,100% 34%,58% 49%);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+        .spatial-showcase__cursor-label{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:1px solid rgba(255,255,255,.76);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 7px 20px rgba(23,63,53,.13),inset 0 1px 0 #fff;color:#263d35;font:700 .52rem var(--font-mono);letter-spacing:.1em;backdrop-filter:blur(12px)}
+        .spatial-panel__view{position:absolute;z-index:8;top:4%;left:4%;display:inline-flex;align-items:center;gap:4px;padding:.45rem .65rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 5px 16px rgba(23,63,53,.12);color:#263d35;font:700 .52rem var(--font-mono);letter-spacing:.1em;opacity:0;transform:translateY(5px);transition:opacity 240ms ease,transform 240ms ease;pointer-events:none;backdrop-filter:blur(10px)}
+        .spatial-panel:hover .spatial-panel__view,.spatial-panel:focus-visible .spatial-panel__view{opacity:1;transform:none}
+        @media(hover:hover) and (pointer:fine){.spatial-showcase__gallery.has-custom-cursor,.spatial-showcase__gallery.has-custom-cursor button{cursor:none}}
+        @media(max-width:700px){.spatial-showcase__cursor{display:none}.spatial-panel__view{display:none}}
       `}</style>
     </section>
   );
