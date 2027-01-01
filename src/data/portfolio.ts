@@ -94,6 +94,11 @@ export type PortfolioProject = {
   liveUrl?: string;
 };
 
+/**
+ * Nikmehr is intentionally kept outside the rotating creative gallery: it documents
+ * verified publishing/coordination experience rather than an independent campaign.
+ * Its case-study route remains discoverable from the Experience section.
+ */
 export const portfolioProjectOrder = [
   "parla-perfume-ad",
   "astree-emerald-hour",
