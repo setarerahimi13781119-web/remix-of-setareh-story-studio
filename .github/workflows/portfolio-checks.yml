@@ -37,6 +37,18 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Format files rejected by Prettier
+        run: bunx prettier --write src/components/portfolio/CinematicShowcase.tsx src/components/portfolio/Hero.tsx src/styles.css
+
+      - name: Upload formatted source files
+        uses: actions/upload-artifact@v4
+        with:
+          name: prettier-formatted-source
+          path: |
+            src/components/portfolio/CinematicShowcase.tsx
+            src/components/portfolio/Hero.tsx
+            src/styles.css
+
       - name: Check standalone Three.js module syntax
         run: node --check public/three-project-scene.js
 
