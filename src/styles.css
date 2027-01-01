@@ -6587,3 +6587,17 @@
     .pm-hero--fullbleed .pm-hero-visual-col { z-index: 1; }
   }
 }
+
+
+/* Keep one hero action per breakpoint and never place it over the portrait film. */
+.pm-hero--fullbleed .pm-hero-mobile-cta { display: none !important; }
+@media (max-width: 767px) {
+  .pm-hero--fullbleed .pm-hero-actions { display: none !important; }
+  .pm-hero--fullbleed .pm-hero-mobile-cta {
+    display: inline-flex !important;
+    position: relative;
+    z-index: 2;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
