@@ -6067,3 +6067,55 @@
 .pm-hero-title-accent {
   color: #a65b75;
 }
+
+/* Mobile hero fix (2027-01-01): on phones the large SVG petal sculpture must
+   sit behind the portrait video at low opacity instead of covering it, and
+   the hero CTA must use the approved editorial capsule style. */
+@media (max-width: 767px) {
+  .pm-hero--fullbleed .pm-sculpture-stage {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+    opacity: 0.35 !important;
+    overflow: hidden !important;
+  }
+  .pm-hero--fullbleed .pm-dragonfly-petal {
+    opacity: 0.5 !important;
+    filter: saturate(0.75) !important;
+  }
+  .pm-hero--fullbleed .pm-portrait-wrap {
+    z-index: 2 !important;
+  }
+  .pm-hero-actions .pm-cta-primary {
+    width: 100% !important;
+    max-width: 24rem !important;
+    min-height: 3.4rem !important;
+    justify-content: space-between !important;
+    padding: 0.5rem 0.55rem 0.5rem 1.35rem !important;
+    background: linear-gradient(118deg, #123d35 0%, #087653 52%, #329875 100%) !important;
+    color: #fff8ec !important;
+    font: 700 0.82rem/1 var(--font-sans) !important;
+    box-shadow:
+      0 5px 0 #0c302a,
+      0 13px 25px rgb(18 61 53 / 20%),
+      inset 0 1px 0 rgb(255 255 255 / 28%) !important;
+  }
+  .pm-hero-actions .pm-cta-primary span {
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+    flex: none !important;
+    background: linear-gradient(145deg, #f47eaa, #d94f91) !important;
+    color: #fff !important;
+  }
+  .pm-hero--fullbleed .pm-art-caption {
+    right: 1rem !important;
+    bottom: 1.4rem !important;
+    font-size: 0.6rem !important;
+  }
+  .pm-hero--fullbleed .pm-art-index {
+    right: 1rem !important;
+    bottom: 0.4rem !important;
+    font-size: 0.55rem !important;
+  }
+}
