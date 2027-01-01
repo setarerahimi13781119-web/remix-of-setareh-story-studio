@@ -6,6 +6,7 @@ on:
       - main
       - portfolio-release-candidate
       - feature/cinematic-panorama-showcase
+      - feature/immersive-dragonfly-gallery
   pull_request:
     branches:
       - main
