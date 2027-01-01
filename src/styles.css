@@ -6235,3 +6235,21 @@
     object-fit: cover !important;
   }
 }
+
+/* Visual checklist 02/04/12: remove the large green petal sculpture from
+   in front of the hero image at every viewport size, and drop the large
+   ambient colour blobs behind gallery cards on phones so nothing
+   decorative competes with the project covers. */
+.pm-hero--fullbleed .pm-sculpture-stage,
+.pm-hero--fullbleed .pm-dragonfly-petal {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .spatial-showcase__ambient {
+    display: none !important;
+  }
+  .spatial-showcase__gallery:before,
+  .spatial-showcase__gallery:after {
+    display: none !important;
+  }
+}
