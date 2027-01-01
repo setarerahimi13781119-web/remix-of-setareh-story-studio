@@ -7,10 +7,12 @@ on:
       - portfolio-release-candidate
       - feature/cinematic-panorama-showcase
       - feature/immersive-dragonfly-gallery
+      - fix/portfolio-audit-remediation-2027-01
   pull_request:
     branches:
       - main
       - fix/typescript-route-generation
+      - feature/immersive-dragonfly-gallery
 
 permissions:
   contents: read
