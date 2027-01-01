@@ -5799,8 +5799,7 @@
     border-radius: 999px;
     background: linear-gradient(118deg, #123d35 0%, #087653 52%, #329875 100%);
     color: #fff8ec;
-    font:
-      700 0.78rem/1 var(--font-sans);
+    font: 700 0.78rem/1 var(--font-sans);
     letter-spacing: 0.015em;
     box-shadow:
       0 5px 0 #0c302a,
