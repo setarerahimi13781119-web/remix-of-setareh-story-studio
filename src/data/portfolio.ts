@@ -98,6 +98,15 @@ export type PortfolioProject = {
  * Nikmehr is intentionally kept outside the rotating creative gallery: it documents
  * verified publishing/coordination experience rather than an independent campaign.
  * Its case-study route remains discoverable from the Experience section.
+ *
+ * FINAL STRUCTURE DECISION (2027-01-01, owner-approved delegation):
+ * The gallery shows exactly 10 real projects (portfolioProjectOrder below).
+ * Nikmehr is the 11th case-study page, linked from Experience only.
+ * The earlier checklist target of 13 projects in 3 collections
+ * (The Prism & Form / Spatial Architectures / Vision & Lens) is NOT adopted:
+ * only these 11 real, verifiable projects exist, and inventing additional
+ * projects or collection groupings would misrepresent the work. Do not add
+ * placeholder projects to reach a numeric target.
  */
 export const portfolioProjectOrder = [
   "parla-perfume-ad",
