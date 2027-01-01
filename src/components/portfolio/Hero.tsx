@@ -298,8 +298,8 @@ export function Hero() {
         .pm-petal-back{transform-origin:50% 50%;animation:pm-petal-back-float 8s ease-in-out infinite}
         .pm-petal-front{transform-origin:52% 52%;animation:pm-petal-unfold 8.5s cubic-bezier(.45,0,.2,1) infinite}
         .pm-petal-veins{transform-origin:50% 50%;transition:transform 900ms cubic-bezier(.2,.8,.2,1)}
-        .pm-sculpture-stage:hover .pm-petal-back{transform:translate3d(-12px,8px,0) rotate(-3deg)}
-        .pm-sculpture-stage:hover .pm-petal-front{transform:translate3d(12px,-7px,0) rotate(2deg)}
+        .pm-sculpture-stage:hover .pm-petal-back{animation-play-state:paused;transform:translate3d(-12px,8px,0) rotate(-3deg)}
+        .pm-sculpture-stage:hover .pm-petal-front{animation:none;transform:translate3d(12px,-7px,0) rotate(2deg)}
         .pm-sculpture-stage:hover .pm-petal-veins{transform:translate3d(4px,-3px,0) scale(1.012)}
         @keyframes pm-petal-unfold{0%,100%{transform:rotate(-2deg) scale(.985)}48%{transform:rotate(2.5deg) scale(1.025)}}
         @keyframes pm-petal-back-float{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-8px,10px,0) rotate(-2deg)}}
