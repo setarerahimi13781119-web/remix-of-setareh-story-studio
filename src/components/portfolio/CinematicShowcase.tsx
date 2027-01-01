@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { portfolioProjectOrder, projects } from "@/data/portfolio";
 
 type ProjectVisual = {
@@ -133,12 +133,31 @@ export function CinematicShowcase() {
         ),
     [],
   );
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => {
+    try {
+      return Number(sessionStorage.getItem("portfolio-active-index") ?? 0) || 0;
+    } catch {
+      return 0;
+    }
+  });
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [openingProject, setOpeningProject] = useState<string | null>(null);
+  const [returning, setReturning] = useState(() => {
+    try {
+      return sessionStorage.getItem("portfolio-return-bloom") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [ambientEnabled, setAmbientEnabled] = useState(false);
+  const [effectsEnabled, setEffectsEnabled] = useState(false);
   const wallRef = useRef<HTMLDivElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const ambientNodesRef = useRef<{ oscillators: OscillatorNode[]; gain: GainNode } | null>(null);
+  const lastWheelRef = useRef(0);
   const pointerRef = useRef<{
     id: number;
     x: number;
@@ -162,6 +181,33 @@ export function CinematicShowcase() {
   }, []);
 
   useEffect(() => {
+    try {
+      sessionStorage.setItem("portfolio-active-index", String(active));
+    } catch {
+      // Session storage may be unavailable in private browsing.
+    }
+  }, [active]);
+
+  useEffect(() => {
+    if (!returning) return;
+    try {
+      sessionStorage.removeItem("portfolio-return-bloom");
+    } catch {
+      // Ignore storage restrictions; the gallery still renders normally.
+    }
+    const timer = window.setTimeout(() => setReturning(false), 1250);
+    return () => window.clearTimeout(timer);
+  }, [returning]);
+
+  useEffect(() => {
+    return () => {
+      ambientNodesRef.current?.oscillators.forEach((oscillator) => oscillator.stop());
+      ambientNodesRef.current?.gain.disconnect();
+      audioContextRef.current?.close();
+    };
+  }, []);
+
+  useEffect(() => {
     if (reducedMotion || paused || hovered || slides.length < 2) return;
     const interval = window.setInterval(() => {
       setActive((index) => (index + 1) % slides.length);
@@ -175,6 +221,78 @@ export function CinematicShowcase() {
 
   const move = (direction: number) =>
     setActive((index) => (index + direction + slides.length) % slides.length);
+  const openProject = (projectId: string) => {
+    setPaused(true);
+    setOpeningProject(projectId);
+    window.setTimeout(() => {
+      window.location.href = `/work/${projectId}`;
+    }, 980);
+  };
+  const getAudioContext = () => {
+    if (!audioContextRef.current) {
+      const AudioContextConstructor = window.AudioContext;
+      if (!AudioContextConstructor) return null;
+      audioContextRef.current = new AudioContextConstructor();
+    }
+    return audioContextRef.current;
+  };
+  const playSoftClick = () => {
+    if (!effectsEnabled) return;
+    const context = getAudioContext();
+    if (!context) return;
+    void context.resume();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(640, context.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(390, context.currentTime + 0.055);
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035, context.currentTime + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.085);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + 0.09);
+  };
+  const toggleAmbient = () => {
+    const context = getAudioContext();
+    if (!context) return;
+    void context.resume();
+    if (ambientNodesRef.current) {
+      const nodes = ambientNodesRef.current;
+      nodes.gain.gain.setTargetAtTime(0.0001, context.currentTime, 0.18);
+      window.setTimeout(() => nodes.oscillators.forEach((oscillator) => oscillator.stop()), 900);
+      ambientNodesRef.current = null;
+      setAmbientEnabled(false);
+      return;
+    }
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.setTargetAtTime(0.012, context.currentTime, 0.8);
+    gain.connect(context.destination);
+    const oscillators = [174, 220, 261.63].map((frequency, index) => {
+      const oscillator = context.createOscillator();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      const partialGain = context.createGain();
+      partialGain.gain.value = index === 0 ? 0.5 : 0.18;
+      oscillator.connect(partialGain);
+      partialGain.connect(gain);
+      oscillator.start();
+      return oscillator;
+    });
+    ambientNodesRef.current = { oscillators, gain };
+    setAmbientEnabled(true);
+  };
+  const onGalleryWheel = (event: ReactWheelEvent<HTMLDivElement>) => {
+    if (Math.abs(event.deltaX) < Math.abs(event.deltaY) && !event.shiftKey) return;
+    const now = Date.now();
+    if (now - lastWheelRef.current < 560) return;
+    lastWheelRef.current = now;
+    setPaused(true);
+    playSoftClick();
+    move(event.deltaX + (event.shiftKey ? event.deltaY : 0) > 0 ? 1 : -1);
+  };
   const panelOffsets = [-2, -1, 0, 1, 2];
   const mobile =
     typeof window !== "undefined" && (window.matchMedia?.("(max-width: 700px)").matches ?? false);
@@ -241,6 +359,8 @@ export function CinematicShowcase() {
     <section
       className={`spatial-showcase spatial-showcase--${visual.treatment}`}
       aria-label="Selected creative projects"
+      data-opening={openingProject ? "true" : undefined}
+      data-returning={returning ? "true" : undefined}
       style={{ "--showcase-accent": visual.accent } as CSSProperties}
     >
       <div className="spatial-showcase__topline">
@@ -258,6 +378,7 @@ export function CinematicShowcase() {
         onMouseLeave={() => setHovered(false)}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onWheel={onGalleryWheel}
       >
         <div
           className="spatial-showcase__ambient spatial-showcase__ambient--one"
@@ -280,7 +401,7 @@ export function CinematicShowcase() {
               (project.id === "astree-emerald-hour" ? 9 / 16 : item.type === "video" ? 0.78 : 1);
             return (
               <button
-                className={`spatial-panel ${selected ? "spatial-panel--active" : ""} spatial-panel--offset-${offset}`}
+                className={`spatial-panel ${selected ? "spatial-panel--active" : ""} ${openingProject === project.id ? "spatial-panel--opening" : ""} spatial-panel--offset-${offset}`}
                 key={`${project.id}-${offset}`}
                 type="button"
                 style={{ "--panel-ratio": ratio, "--panel-accent": item.accent } as CSSProperties}
@@ -288,9 +409,12 @@ export function CinematicShowcase() {
                 aria-current={selected ? "true" : undefined}
                 onClick={() => {
                   if (suppressClick.current) return;
-                  setPaused(true);
-                  if (selected) window.location.href = `/work/${project.id}`;
-                  else setActive(index);
+                  playSoftClick();
+                  if (selected) openProject(project.id);
+                  else {
+                    setPaused(true);
+                    setActive(index);
+                  }
                 }}
               >
                 <span className="spatial-panel__image">
@@ -328,6 +452,11 @@ export function CinematicShowcase() {
                   )}
                 </span>
                 <span className="spatial-panel__glass" aria-hidden="true" />
+                <span className="spatial-panel__layer spatial-panel__layer--one" aria-hidden="true" />
+                <span className="spatial-panel__layer spatial-panel__layer--two" aria-hidden="true" />
+                <span className="spatial-panel__petal spatial-panel__petal--one" aria-hidden="true" />
+                <span className="spatial-panel__petal spatial-panel__petal--two" aria-hidden="true" />
+                <span className="spatial-panel__petal spatial-panel__petal--three" aria-hidden="true" />
                 <span className="spatial-panel__label">
                   <small>{item.kicker}</small>
                   <strong>{project.title}</strong>
@@ -354,7 +483,14 @@ export function CinematicShowcase() {
           </p>
           <h2>{current.title}</h2>
         </div>
-        <a href={`/work/${current.id}`}>
+        <a
+          href={`/work/${current.id}`}
+          onClick={(event) => {
+            event.preventDefault();
+            playSoftClick();
+            openProject(current.id);
+          }}
+        >
           EXPLORE PROJECT <ArrowUpRight size={17} />
         </a>
       </div>
@@ -363,6 +499,7 @@ export function CinematicShowcase() {
         <button
           type="button"
           onClick={() => {
+            playSoftClick();
             setPaused(true);
             move(-1);
           }}
@@ -381,6 +518,7 @@ export function CinematicShowcase() {
         <button
           type="button"
           onClick={() => {
+            playSoftClick();
             setPaused(true);
             move(1);
           }}
@@ -388,6 +526,16 @@ export function CinematicShowcase() {
         >
           <ArrowRight />
         </button>
+        <div className="spatial-showcase__sound-controls" aria-label="Sound controls">
+          <button type="button" onClick={toggleAmbient} aria-pressed={ambientEnabled} aria-label={ambientEnabled ? "Turn ambient sound off" : "Turn ambient sound on"}>
+            {ambientEnabled ? <Volume2 /> : <VolumeX />}
+            <span>AMBIENT</span>
+          </button>
+          <button type="button" onClick={() => setEffectsEnabled((value) => !value)} aria-pressed={effectsEnabled} aria-label={effectsEnabled ? "Turn interaction sounds off" : "Turn interaction sounds on"}>
+            {effectsEnabled ? <Volume2 /> : <VolumeX />}
+            <span>INTERACTION</span>
+          </button>
+        </div>
       </div>
 
       <style>{`
@@ -452,6 +600,38 @@ export function CinematicShowcase() {
         }
         @media(hover:hover) and (pointer:fine){.spatial-panel:not(.spatial-panel--active):hover{opacity:1;filter:none}.spatial-panel--active:hover{box-shadow:0 34px 96px rgba(31,53,43,.2),0 0 0 1px color-mix(in srgb,var(--panel-accent) 48%,transparent)}}
         @media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-panel__label,.spatial-showcase__controls button{transition:none!important}}
+
+        .spatial-panel__layer{position:absolute;inset:4.5%;z-index:2;border:1px solid rgba(255,255,255,.42);border-radius:inherit;pointer-events:none;opacity:.22;transform:translate3d(0,0,24px);transition:transform 900ms cubic-bezier(.16,1,.3,1),opacity 600ms ease}
+        .spatial-panel__layer--one{inset:7% 4% 5% 6%;border-color:rgba(255,255,255,.6);clip-path:polygon(0 0,100% 0,94% 100%,5% 94%)}
+        .spatial-panel__layer--two{inset:3% 7% 8% 3%;border-color:color-mix(in srgb,var(--panel-accent) 60%,white);clip-path:polygon(7% 0,100% 8%,92% 100%,0 90%)}
+        .spatial-panel--active .spatial-panel__layer{opacity:.42}
+        .spatial-panel--offset-1 .spatial-panel__layer--one,.spatial-panel--offset--1 .spatial-panel__layer--one{transform:translate3d(10px,0,-22px) rotateY(8deg)}
+        .spatial-panel--offset-2 .spatial-panel__layer--two,.spatial-panel--offset--2 .spatial-panel__layer--two{transform:translate3d(-12px,0,-36px) rotateY(-10deg)}
+        .spatial-panel__petal{position:absolute;z-index:5;left:50%;top:50%;width:62%;height:78%;border:1px solid rgba(255,255,255,.74);border-radius:82% 18% 72% 28%/64% 32% 68% 36%;background:linear-gradient(145deg,rgba(232,255,245,.5),rgba(40,107,90,.24) 58%,rgba(217,137,154,.22));box-shadow:inset 0 0 24px rgba(255,255,255,.22),0 18px 42px rgba(23,63,53,.16);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.55) rotate(-24deg)}
+        .spatial-panel__petal--one{clip-path:ellipse(48% 50% at 50% 50%)}
+        .spatial-panel__petal--two{width:48%;height:70%;transform:translate(-50%,-50%) scale(.45) rotate(36deg)}
+        .spatial-panel__petal--three{width:42%;height:62%;transform:translate(-50%,-50%) scale(.4) rotate(82deg)}
+        .spatial-panel--opening{z-index:30!important;transform:translate(-50%,-50%) translateZ(520px) scale(1.48)!important;opacity:1!important;filter:none!important;transition:transform 980ms cubic-bezier(.12,.86,.18,1),opacity 780ms ease}
+        .spatial-panel--opening .spatial-panel__image{animation:petal-image-reveal 980ms cubic-bezier(.12,.86,.18,1) both}
+        .spatial-panel--opening .spatial-panel__petal{opacity:.88;animation:petal-reveal 980ms cubic-bezier(.16,1,.3,1) both}
+        .spatial-panel--opening .spatial-panel__petal--two{animation-delay:35ms}
+        .spatial-panel--opening .spatial-panel__petal--three{animation-delay:70ms}
+        .spatial-panel--opening .spatial-panel__layer--one{transform:translate3d(-26px,-14px,170px) rotate(-8deg);opacity:.9}
+        .spatial-panel--opening .spatial-panel__layer--two{transform:translate3d(24px,16px,210px) rotate(7deg);opacity:.9}
+        .spatial-showcase[data-opening="true"] .spatial-showcase__details,.spatial-showcase[data-opening="true"] .spatial-showcase__controls{opacity:0;transition:opacity 360ms ease}
+        .spatial-showcase[data-returning="true"] .spatial-panel{animation:gallery-return-settle 1120ms cubic-bezier(.16,1,.3,1) both}
+        .spatial-showcase[data-returning="true"] .spatial-panel--active{animation-delay:80ms}
+        .spatial-showcase__controls button{border-radius:999px;box-shadow:0 8px 22px rgba(38,61,53,.1),inset 0 1px 0 rgba(255,255,255,.86);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(168,213,194,.2))}
+        .spatial-showcase__controls button:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 7px rgba(38,61,53,.12),inset 0 2px 5px rgba(38,61,53,.12)}
+        .spatial-showcase__sound-controls{display:flex;align-items:center;gap:.45rem;margin-left:auto}
+        .spatial-showcase__sound-controls button{display:flex;align-items:center;gap:.4rem;width:auto;min-height:38px;padding:0 .8rem;font:600 .52rem var(--font-mono);letter-spacing:.08em}
+        .spatial-showcase__sound-controls button[aria-pressed="true"]{border-color:var(--showcase-accent);background:color-mix(in srgb,var(--showcase-accent) 16%,white)}
+        .spatial-showcase__sound-controls svg{width:14px;height:14px}
+        @keyframes petal-reveal{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-36deg)}48%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(28deg)}}
+        @keyframes petal-image-reveal{0%{filter:blur(0);transform:scale(1)}42%{filter:blur(1.5px);transform:scale(1.08)}100%{filter:blur(0);transform:scale(1.18)}}
+        @keyframes gallery-return-settle{0%{filter:blur(3px);opacity:.35;translate:0 18px}70%{filter:blur(0);opacity:1;translate:0 -4px}100%{filter:none;opacity:var(--panel-opacity,1);translate:0 0}}
+        @media(max-width:700px){.spatial-panel--opening{transform:translate(-50%,-50%) translateZ(240px) scale(1.18)!important}.spatial-showcase__sound-controls{gap:.25rem}.spatial-showcase__sound-controls button{min-height:34px;padding:0 .55rem}.spatial-showcase__sound-controls span{display:none}}
+        @media(prefers-reduced-motion:reduce){.spatial-panel--opening,.spatial-panel--opening .spatial-panel__petal,.spatial-panel--opening .spatial-panel__image,.spatial-showcase[data-returning="true"] .spatial-panel{animation:none!important;transition:none!important;transform:none!important}}
       `}</style>
     </section>
   );
