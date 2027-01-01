@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,300..600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Vazirmatn:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -6,8 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", "Manrope", sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Manrope", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Vazirmatn", Georgia, serif;
+  --font-sans: "Source Serif 4", "Vazirmatn", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -6026,4 +6026,25 @@
       margin-top: 0.5rem;
     }
   }
+}
+
+
+/* Approved editorial typography: Fraunces Italic display + readable Source Serif body. */
+@layer base {
+  body { font-family: var(--font-sans); }
+  h1, h2, h3, .pm-hero-title, .pm-section-head__title, .pm-contact h2,
+  .pm-capabilities-intro h3, .pm-capability-row h3, .pm-experience-content h3,
+  .pm-about-detail-title, .spatial-showcase__details h2 {
+    font-family: var(--font-display) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  :lang(fa) { font-family: "Vazirmatn", sans-serif !important; letter-spacing: normal; }
+}
+
+.pm-contact figure svg { display: block; flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pm-contact button { transition: none !important; }
 }
