@@ -4030,7 +4030,7 @@
   border-color: rgb(255 250 245 / 92%);
 }
 .portfolio-art-frame[data-project="parla-perfume-ad"] .portfolio-art-frame__motif {
-  color: #94616e;
+  color: #93606d;
   background: rgb(255 250 245 / 94%);
   border-color: rgb(148 97 110 / 28%);
   box-shadow: 0 4px 14px rgb(116 71 77 / 14%);
@@ -4170,7 +4170,7 @@
 }
 .portfolio-work-card:has([data-project="khaneh-shalvar"]) .portfolio-cover-trigger > .eyebrow,
 .portfolio-work-card:has([data-project="khaneh-shalvar"]) .mt-5 > .eyebrow {
-  color: #9e6b50;
+  color: #93634a;
 }
 
 /* Khaneh Mod Setareh — bright atelier yellow with crisp graphic edges. */
@@ -4207,7 +4207,7 @@
 }
 .portfolio-work-card:has([data-project="khaneh-mod-setareh"]) .portfolio-cover-trigger > .eyebrow,
 .portfolio-work-card:has([data-project="khaneh-mod-setareh"]) .mt-5 > .eyebrow {
-  color: #8d762e;
+  color: #826c2a;
 }
 
 /* Coffee Assets — roasted espresso browns with a quiet tactile paper surface. */
@@ -4283,7 +4283,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="turquoise-jewelry-set"]) .mt-5 > .eyebrow {
-  color: #287e85;
+  color: #277980;
 }
 
 /* Turkish coffee packaging — ochre, ink and a compact packaging-label frame. */
@@ -4398,7 +4398,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="stillness-wellness-spaces"]) .mt-5 > .eyebrow {
-  color: #4d898b;
+  color: #437678;
 }
 
 /* Shared tactile press response, with each card retaining its own palette. */
@@ -6047,3 +6047,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pm-contact button { transition: none !important; }
 }
+
+
+/* Small editorial labels must remain legible on the warm cream surfaces. */
+.pm-hero-title-accent { color: #a65b75; }
