@@ -105,6 +105,9 @@ describe("Cinematic selected work gallery", () => {
     expect(showcase).toContain("gallery-return-settle");
     expect(showcase).toContain("portfolio-active-index");
     expect(showcase).toContain("spatial-showcase__sound-controls");
+    expect(showcase).toContain("spatial-showcase__cursor");
+    expect(showcase).toContain('data-performance={lowPower ? "lite" : "full"}');
+    expect(showcase).toContain("spatial-panel__media-fallback");
     expect(route).toContain("portfolio-return-bloom");
   });
 
