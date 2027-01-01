@@ -2765,7 +2765,7 @@
   }
 
   .portfolio-category-section .portfolio-work-card > div > .eyebrow {
-    color: #687064;
+    color: #646c61;
     font-size: 0.58rem;
     letter-spacing: 0.13em;
   }
@@ -4030,7 +4030,7 @@
   border-color: rgb(255 250 245 / 92%);
 }
 .portfolio-art-frame[data-project="parla-perfume-ad"] .portfolio-art-frame__motif {
-  color: #93606d;
+  color: #8d5c68;
   background: rgb(255 250 245 / 94%);
   border-color: rgb(148 97 110 / 28%);
   box-shadow: 0 4px 14px rgb(116 71 77 / 14%);
@@ -4094,7 +4094,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="sayeh-character-design"]) .mt-5 > .eyebrow {
-  color: #78619f;
+  color: #755f9b;
 }
 
 /* Fashion film — warm coral, cinematic framing and a deeper film-stock shadow. */
@@ -4133,7 +4133,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="setare-fashion-house-film"]) .mt-5 > .eyebrow {
-  color: #a95046;
+  color: #a74f45;
 }
 
 /* Khaneh Shalvar — tailored peach and soft leather-like warmth. */
@@ -4170,7 +4170,7 @@
 }
 .portfolio-work-card:has([data-project="khaneh-shalvar"]) .portfolio-cover-trigger > .eyebrow,
 .portfolio-work-card:has([data-project="khaneh-shalvar"]) .mt-5 > .eyebrow {
-  color: #93634a;
+  color: #8d5f47;
 }
 
 /* Khaneh Mod Setareh — bright atelier yellow with crisp graphic edges. */
@@ -4207,7 +4207,7 @@
 }
 .portfolio-work-card:has([data-project="khaneh-mod-setareh"]) .portfolio-cover-trigger > .eyebrow,
 .portfolio-work-card:has([data-project="khaneh-mod-setareh"]) .mt-5 > .eyebrow {
-  color: #826c2a;
+  color: #7d6728;
 }
 
 /* Coffee Assets — roasted espresso browns with a quiet tactile paper surface. */
@@ -4283,7 +4283,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="turquoise-jewelry-set"]) .mt-5 > .eyebrow {
-  color: #277980;
+  color: #26747b;
 }
 
 /* Turkish coffee packaging — ochre, ink and a compact packaging-label frame. */
@@ -4398,7 +4398,7 @@
   .portfolio-cover-trigger
   > .eyebrow,
 .portfolio-work-card:has([data-project="stillness-wellness-spaces"]) .mt-5 > .eyebrow {
-  color: #437678;
+  color: #407173;
 }
 
 /* Shared tactile press response, with each card retaining its own palette. */
