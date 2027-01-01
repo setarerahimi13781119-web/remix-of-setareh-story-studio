@@ -441,8 +441,12 @@ export function CinematicShowcase() {
       style={{ "--showcase-accent": visual.accent } as CSSProperties}
     >
       <div className="spatial-showcase__topline">
-        <span>
-          SETAREH RAHIMI <i aria-hidden="true">✳</i> CREATIVE PORTFOLIO
+        <span className="spatial-showcase__brand">
+          <svg className="spatial-showcase__dragonfly" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+            <path d="M24 4.5 24 27.5M24 11C18 2 7 1 4 5.5c3 7 11 10 20 8M24 11C30 2 41 1 44 5.5c-3 7-11 10-20 8M24 17C17 12 9 15 7 20c5 5 11 5 17 1M24 17c7-5 15-2 17 3-5 5-11 5-17 1" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <circle cx="24" cy="4" r="2" fill="currentColor"/>
+          </svg>
+          <span>SETAREH RAHIMI <i aria-hidden="true">·</i> CREATIVE PORTFOLIO</span>
         </span>
         <span>SELECTED WORLDS / {String(slides.length).padStart(2, "0")} PROJECTS</span>
       </div>
@@ -464,14 +468,7 @@ export function CinematicShowcase() {
         <div
           className="spatial-showcase__ambient spatial-showcase__ambient--two"
           aria-hidden="true"
-        />
-        <div className="spatial-showcase__cursor" aria-hidden="true">
-          <span className="spatial-showcase__cursor-mark">A</span>
-          <span className="spatial-showcase__cursor-label">
-            VIEW <ArrowUpRight size={12} />
-          </span>
-        </div>
-        <div className="spatial-showcase__wall" ref={wallRef}>
+        /><div className="spatial-showcase__wall" ref={wallRef}>
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
             const project = slides[index];
@@ -545,88 +542,7 @@ export function CinematicShowcase() {
                     />
                   )}
                 </span>
-                {selected && !reducedMotion && threeMode !== "off" && (
-                  <canvas
-                    className="spatial-panel__three"
-                    data-three-project={project.id}
-                    data-three-color={item.accent}
-                    data-three-shape={
-                      project.id === "astree-emerald-hour"
-                        ? "crystal"
-                        : project.id === "turquoise-jewelry-set"
-                          ? "ring"
-                          : project.id === "stillness-wellness-spaces"
-                            ? "petal"
-                            : project.id === "sayeh-character-design"
-                              ? "orb"
-                              : project.id === "parla-perfume-ad"
-                                ? "ribbon"
-                                : project.id === "setare-fashion-house-film"
-                                  ? "silk"
-                                  : project.id === "khaneh-shalvar"
-                                    ? "vessel"
-                                    : project.id === "khaneh-mod-setareh"
-                                      ? "shell"
-                                      : project.id === "moodbean"
-                                        ? "coffee"
-                                        : "cup"
-                    }
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="spatial-panel__wing" aria-hidden="true">
-                  <svg viewBox="0 0 400 300" preserveAspectRatio="none" focusable="false">
-                    <defs>
-                      <pattern
-                        id={`wing-veins-${project.id}-${offset}`}
-                        width="46"
-                        height="34"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform="rotate(24)"
-                      >
-                        <path
-                          d="M0 17H46"
-                          stroke="rgba(255,255,255,.5)"
-                          strokeWidth="1.1"
-                          fill="none"
-                        />
-                        <path
-                          d="M8 0C14 11 14 23 8 34M24 0C30 11 30 23 24 34M40 0C46 11 46 23 40 34"
-                          stroke="rgba(255,255,255,.34)"
-                          strokeWidth=".8"
-                          fill="none"
-                        />
-                      </pattern>
-                      <linearGradient
-                        id={`wing-sheen-${project.id}-${offset}`}
-                        x1="0"
-                        y1="0"
-                        x2="1"
-                        y2="1"
-                      >
-                        <stop offset="0%" stopColor="#ffffff" stopOpacity=".34" />
-                        <stop offset="38%" stopColor="#a7e8c5" stopOpacity=".12" />
-                        <stop offset="72%" stopColor="#f472b6" stopOpacity=".1" />
-                        <stop offset="100%" stopColor="#ffffff" stopOpacity=".22" />
-                      </linearGradient>
-                    </defs>
-                    <rect
-                      width="400"
-                      height="300"
-                      fill={`url(#wing-sheen-${project.id}-${offset})`}
-                    />
-                    <rect
-                      width="400"
-                      height="300"
-                      fill={`url(#wing-veins-${project.id}-${offset})`}
-                    />
-                  </svg>
-                </span>
-                <span className="spatial-panel__glass" aria-hidden="true" />
-                <span className="spatial-panel__label">
-                  <small>{item.kicker}</small>
-                  <strong>{project.title}</strong>
-                </span>
+                
               </button>
             );
           })}
