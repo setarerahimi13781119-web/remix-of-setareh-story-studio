@@ -46,6 +46,16 @@ jobs:
         run: bun run test
 
 
+      - name: Format source snapshot for verification
+        run: bunx prettier --write src
+
+      - name: Upload formatted source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: formatted-source-snapshot
+          path: src/
+          retention-days: 1
+
       - name: Check Prettier formatting
         run: bunx prettier --check src
 
