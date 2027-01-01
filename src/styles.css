@@ -6027,27 +6027,45 @@
   }
 }
 
-
 /* Approved editorial typography: Fraunces Italic display + readable Source Serif body. */
 @layer base {
-  body { font-family: var(--font-sans); }
-  h1, h2, h3, .pm-hero-title, .pm-section-head__title, .pm-contact h2,
-  .pm-capabilities-intro h3, .pm-capability-row h3, .pm-experience-content h3,
-  .pm-about-detail-title, .spatial-showcase__details h2 {
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  .pm-hero-title,
+  .pm-section-head__title,
+  .pm-contact h2,
+  .pm-capabilities-intro h3,
+  .pm-capability-row h3,
+  .pm-experience-content h3,
+  .pm-about-detail-title,
+  .spatial-showcase__details h2 {
     font-family: var(--font-display) !important;
     font-style: italic !important;
     font-weight: 400 !important;
     letter-spacing: -0.018em;
     text-wrap: balance;
   }
-  :lang(fa) { font-family: "Vazirmatn", sans-serif !important; letter-spacing: normal; }
+  :lang(fa) {
+    font-family: "Vazirmatn", sans-serif !important;
+    letter-spacing: normal;
+  }
 }
 
-.pm-contact figure svg { display: block; flex: none; }
+.pm-contact figure svg {
+  display: block;
+  flex: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .pm-contact button { transition: none !important; }
+  .pm-contact button {
+    transition: none !important;
+  }
 }
-
 
 /* Small editorial labels must remain legible on the warm cream surfaces. */
-.pm-hero-title-accent { color: #a65b75; }
+.pm-hero-title-accent {
+  color: #a65b75;
+}

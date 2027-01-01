@@ -182,7 +182,8 @@ export function CinematicShowcase() {
       connection?: { saveData?: boolean };
     };
     const mobileDevice =
-      window.matchMedia("(max-width: 700px)").matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+      window.matchMedia("(max-width: 700px)").matches ||
+      /Android|iPhone|iPad/i.test(navigator.userAgent);
     const limitedHardware =
       (device.deviceMemory !== undefined && device.deviceMemory < 4) ||
       navigator.hardwareConcurrency < 4 ||

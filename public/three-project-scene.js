@@ -85,14 +85,17 @@ function mount(canvas) {
   resizeObserver.observe(canvas);
   resize();
 
-  const intersectionObserver = new IntersectionObserver(([entry]) => {
-    visible = Boolean(entry?.isIntersecting);
-    if (visible && !frame) frame = requestAnimationFrame(tick);
-    if (!visible && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
-  }, { threshold: 0.08 });
+  const intersectionObserver = new IntersectionObserver(
+    ([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      if (visible && !frame) frame = requestAnimationFrame(tick);
+      if (!visible && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    },
+    { threshold: 0.08 },
+  );
   intersectionObserver.observe(canvas);
 
   const onPointerMove = (event) => {

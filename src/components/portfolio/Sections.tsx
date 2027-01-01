@@ -35,7 +35,6 @@ const contactQrRows = [
   "11111110101011110001100111000",
 ] as const;
 
-
 export function Work() {
   return (
     <section aria-labelledby="work" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
@@ -234,17 +233,28 @@ export function Contact() {
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-5">
           <figure className="flex items-center gap-4 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 p-3">
-            <svg viewBox="-4 -4 37 37" role="img" aria-label="QR code linking to the official portfolio website" className="size-24 rounded-lg bg-white p-1">
+            <svg
+              viewBox="-4 -4 37 37"
+              role="img"
+              aria-label="QR code linking to the official portfolio website"
+              className="size-24 rounded-lg bg-white p-1"
+            >
               <rect x="-4" y="-4" width="37" height="37" fill="#ffffff" />
               {contactQrRows.map((row, y) =>
-                row.split("").map((cell, x) =>
-                  cell === "1" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#102b21" /> : null,
-                ),
+                row
+                  .split("")
+                  .map((cell, x) =>
+                    cell === "1" ? (
+                      <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#102b21" />
+                    ) : null,
+                  ),
               )}
             </svg>
             <figcaption className="max-w-36 text-xs leading-relaxed text-primary-foreground/80">
               <span className="block font-semibold text-primary-foreground">Scan to visit</span>
-              <span lang="fa" dir="rtl" className="font-persian mt-1 block text-right">برای مشاهدهٔ پورتفولیو اسکن کنید</span>
+              <span lang="fa" dir="rtl" className="font-persian mt-1 block text-right">
+                برای مشاهدهٔ پورتفولیو اسکن کنید
+              </span>
             </figcaption>
           </figure>
         </div>

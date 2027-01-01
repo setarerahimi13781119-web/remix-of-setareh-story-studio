@@ -19,19 +19,34 @@ function NotFoundComponent() {
       <meta name="robots" content="noindex, nofollow" />
       <div className="w-full max-w-2xl border border-rule bg-card/80 px-6 py-12 text-center shadow-[0_24px_70px_rgba(38,61,53,.08)] backdrop-blur-sm sm:px-12 sm:py-16">
         <p className="eyebrow text-[#8d4a65]">SETAREH RAHIMI · PORTFOLIO</p>
-        <h1 className="mt-5 font-display text-7xl italic font-normal leading-none text-foreground sm:text-8xl">404</h1>
-        <h2 className="mt-5 font-display text-3xl italic font-normal leading-tight sm:text-4xl">This page is no longer here.</h2>
+        <h1 className="mt-5 font-display text-7xl italic font-normal leading-none text-foreground sm:text-8xl">
+          404
+        </h1>
+        <h2 className="mt-5 font-display text-3xl italic font-normal leading-tight sm:text-4xl">
+          This page is no longer here.
+        </h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           The project may have been removed or its address may have changed.
         </p>
-        <p lang="fa" dir="rtl" className="font-persian mt-3 text-sm leading-8 text-muted-foreground">
+        <p
+          lang="fa"
+          dir="rtl"
+          className="font-persian mt-3 text-sm leading-8 text-muted-foreground"
+        >
           این صفحه دیگر در دسترس نیست؛ می‌توانی به صفحهٔ اصلی برگردی و پروژه‌های منتخب را ببینی.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link to="/" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 bg-gradient-to-br from-white/80 to-emerald-100/40 px-6 py-3 text-sm font-semibold text-foreground shadow-[0_8px_22px_rgba(38,61,53,.10),inset_0_1px_0_rgba(255,255,255,.9)] transition-transform hover:-translate-y-0.5">
+          <Link
+            to="/"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 bg-gradient-to-br from-white/80 to-emerald-100/40 px-6 py-3 text-sm font-semibold text-foreground shadow-[0_8px_22px_rgba(38,61,53,.10),inset_0_1px_0_rgba(255,255,255,.9)] transition-transform hover:-translate-y-0.5"
+          >
             Back to home
           </Link>
-          <Link to="/" hash="work" className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary/20 px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/5">
+          <Link
+            to="/"
+            hash="work"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-primary/20 px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+          >
             Explore selected work
           </Link>
         </div>
