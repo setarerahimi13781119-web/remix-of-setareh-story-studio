@@ -94,6 +94,20 @@ describe("Cinematic selected work gallery", () => {
     );
   });
 
+  it("uses the dragonfly petal visual and staged reveal/return interactions", () => {
+    const hero = readFileSync("src/components/portfolio/Hero.tsx", "utf8");
+    const showcase = readFileSync("src/components/portfolio/CinematicShowcase.tsx", "utf8");
+    const route = readFileSync("src/routes/work/$projectId.tsx", "utf8");
+
+    expect(hero).toContain("pm-dragonfly-petal");
+    expect(hero).toContain("pm-petal-veins");
+    expect(showcase).toContain("spatial-panel--opening");
+    expect(showcase).toContain("gallery-return-settle");
+    expect(showcase).toContain("portfolio-active-index");
+    expect(showcase).toContain("spatial-showcase__sound-controls");
+    expect(route).toContain("portfolio-return-bloom");
+  });
+
   it("provides vertical mobile and horizontal desktop layouts, autoplay, manual controls and reduced-motion support", () => {
     const source = readFileSync("src/components/portfolio/CinematicShowcase.tsx", "utf8");
 
