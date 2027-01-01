@@ -94,13 +94,14 @@ describe("Cinematic selected work gallery", () => {
     );
   });
 
-  it("uses the dragonfly petal visual and staged reveal/return interactions", () => {
+  it("keeps the hero portrait clear and preserves staged gallery reveal/return interactions", () => {
     const hero = readFileSync("src/components/portfolio/Hero.tsx", "utf8");
     const showcase = readFileSync("src/components/portfolio/CinematicShowcase.tsx", "utf8");
     const route = readFileSync("src/routes/work/$projectId.tsx", "utf8");
 
-    expect(hero).toContain("pm-dragonfly-petal");
-    expect(hero).toContain("pm-petal-veins");
+    expect(hero).not.toContain("pm-dragonfly-petal");
+    expect(hero).not.toContain("pm-petal-veins");
+    expect(hero).toContain("pm-portrait-wrap");
     expect(showcase).toContain("spatial-panel--opening");
     expect(showcase).toContain("gallery-return-settle");
     expect(showcase).toContain("portfolio-active-index");
