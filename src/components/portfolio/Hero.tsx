@@ -40,8 +40,9 @@ export function Hero() {
         <p className="pm-hero-tagline">AI-Driven Creative Development</p>
 
         <div className="pm-hero-actions">
-          <a href="#work" className="pm-cta-primary">
-            Explore selected work <span aria-hidden="true">↓</span>
+          <a href="#work" className="pm-cta-primary pm-cta-primary--editorial">
+            <span className="pm-cta-primary__label">Explore selected work</span>
+            <span className="pm-cta-primary__arrow" aria-hidden="true">↗</span>
           </a>
         </div>
 
