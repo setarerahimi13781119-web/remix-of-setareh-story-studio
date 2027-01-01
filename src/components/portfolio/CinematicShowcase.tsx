@@ -442,11 +442,25 @@ export function CinematicShowcase() {
     >
       <div className="spatial-showcase__topline">
         <span className="spatial-showcase__brand">
-          <svg className="spatial-showcase__dragonfly" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
-            <path d="M24 4.5 24 27.5M24 11C18 2 7 1 4 5.5c3 7 11 10 20 8M24 11C30 2 41 1 44 5.5c-3 7-11 10-20 8M24 17C17 12 9 15 7 20c5 5 11 5 17 1M24 17c7-5 15-2 17 3-5 5-11 5-17 1" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="24" cy="4" r="2" fill="currentColor"/>
+          <svg
+            className="spatial-showcase__dragonfly"
+            viewBox="0 0 48 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M24 4.5 24 27.5M24 11C18 2 7 1 4 5.5c3 7 11 10 20 8M24 11C30 2 41 1 44 5.5c-3 7-11 10-20 8M24 17C17 12 9 15 7 20c5 5 11 5 17 1M24 17c7-5 15-2 17 3-5 5-11 5-17 1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="24" cy="4" r="2" fill="currentColor" />
           </svg>
-          <span>SETAREH RAHIMI <i aria-hidden="true">·</i> CREATIVE PORTFOLIO</span>
+          <span>
+            SETAREH RAHIMI <i aria-hidden="true">·</i> CREATIVE PORTFOLIO
+          </span>
         </span>
         <span>SELECTED WORLDS / {String(slides.length).padStart(2, "0")} PROJECTS</span>
       </div>
@@ -468,7 +482,8 @@ export function CinematicShowcase() {
         <div
           className="spatial-showcase__ambient spatial-showcase__ambient--two"
           aria-hidden="true"
-        /><div className="spatial-showcase__wall" ref={wallRef}>
+        />
+        <div className="spatial-showcase__wall" ref={wallRef}>
           {panelOffsets.map((offset) => {
             const index = (active + offset + slides.length) % slides.length;
             const project = slides[index];
@@ -542,7 +557,6 @@ export function CinematicShowcase() {
                     />
                   )}
                 </span>
-                
               </button>
             );
           })}
