@@ -6119,3 +6119,95 @@
     font-size: 0.55rem !important;
   }
 }
+
+/* Mobile gallery fix (2027-01-01, round 2): on phones the 3D wall neighbours
+   stacked vertically on top of the active panel and the controls row
+   squeezed its buttons to 22px ovals. Constrain the wall, pull neighbours
+   closer and lower, and stack controls into two rows with full-size
+   round buttons. */
+@media (max-width: 700px) {
+  .spatial-showcase__topline {
+    flex-wrap: wrap !important;
+    row-gap: 0.15rem !important;
+  }
+  .spatial-showcase__topline > span {
+    white-space: nowrap !important;
+  }
+  .spatial-showcase__gallery {
+    height: clamp(520px, 138vw, 640px) !important;
+    perspective: 1200px !important;
+  }
+  .spatial-panel {
+    width: min(80vw, calc(40vh * var(--panel-ratio))) !important;
+    max-height: 40vh !important;
+  }
+  .spatial-panel--active {
+    transform: translate(calc(-50% + var(--drag-x)), calc(-50% + var(--drag-y)))
+      translateZ(60px) scale(1) !important;
+  }
+  .spatial-panel--offset-1 {
+    transform: translate(calc(-50% + var(--drag-x)), calc(-50% + 52% + var(--drag-y)))
+      rotateX(-14deg) translateZ(-70px) scale(0.72) !important;
+    opacity: 0.55 !important;
+  }
+  .spatial-panel--offset--1 {
+    transform: translate(calc(-50% + var(--drag-x)), calc(-50% - 52% + var(--drag-y)))
+      rotateX(14deg) translateZ(-70px) scale(0.72) !important;
+    opacity: 0.55 !important;
+  }
+  .spatial-panel--offset-2,
+  .spatial-panel--offset--2 {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .spatial-panel__petal {
+    opacity: 0 !important;
+  }
+  .spatial-showcase__controls {
+    flex-wrap: wrap !important;
+    row-gap: 0.6rem !important;
+  }
+  .spatial-showcase__controls > button {
+    width: 42px !important;
+    height: 42px !important;
+    flex: none !important;
+  }
+  .spatial-showcase__sound-controls {
+    margin-left: 0 !important;
+  }
+  .spatial-showcase__sound-controls button {
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+  .spatial-showcase__progress {
+    order: 3 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .spatial-showcase__progress i {
+    flex: 1 !important;
+    width: auto !important;
+  }
+}
+
+/* Mobile hero caption legibility: give the caption a soft cream pill
+   background so it stays readable over the light portrait clothing. */
+@media (max-width: 767px) {
+  .pm-hero--fullbleed .pm-art-caption {
+    background: rgb(245 240 229 / 82%) !important;
+    color: #173f35 !important;
+    padding: 0.3rem 0.7rem !important;
+    border-radius: 999px !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+  .pm-hero--fullbleed .pm-art-index {
+    background: rgb(245 240 229 / 72%) !important;
+    color: #173f35 !important;
+    padding: 0.2rem 0.6rem !important;
+    border-radius: 999px !important;
+  }
+}
