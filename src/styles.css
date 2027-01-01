@@ -36,27 +36,27 @@
 :root {
   --radius: 1rem;
   /* Core palette — grouped tonal families for consistent art direction. */
-  --green-forest: #263d35;
-  --green-emerald: #286b5a;
-  --green-jewel: #4e9581;
-  --green-sage: #a8d5c2;
-  --green-mist: #dcebe2;
-  --pink-deep: #a65b75;
-  --pink-rose: #d9899a;
-  --pink-bubblegum: #e8a5b5;
-  --pink-blush: #f1c8cf;
-  --purple-deep: #79658f;
-  --purple-orchid: #9b91a8;
-  --purple-lilac: #c9c3d0;
-  --purple-lavender: #e4dfe8;
-  --blue-cobalt: #3157b7;
-  --blue-periwinkle: #547fea;
-  --blue-sky: #86a9f5;
-  --neutral-charcoal: #263d35;
-  --neutral-stone: #b7c8be;
-  --neutral-oat: #e7e1d2;
-  --neutral-cream: #f5f0e5;
-  --accent-lime: #c9d978;
+  --green-forest: #101613;
+  --green-emerald: #0e9f6e;
+  --green-jewel: #10b981;
+  --green-sage: #a7e8c5;
+  --green-mist: #e4f8ee;
+  --pink-deep: #db2777;
+  --pink-rose: #ec4899;
+  --pink-bubblegum: #f9a8d4;
+  --pink-blush: #fce7f3;
+  --purple-deep: #6d28d9;
+  --purple-orchid: #8b5cf6;
+  --purple-lilac: #c4b5fd;
+  --purple-lavender: #ede9fe;
+  --blue-cobalt: #2563eb;
+  --blue-periwinkle: #3b82f6;
+  --blue-sky: #93c5fd;
+  --neutral-charcoal: #101613;
+  --neutral-stone: #d8cfc0;
+  --neutral-oat: #fbe9cf;
+  --neutral-cream: #fff7ea;
+  --accent-lime: #a3e635;
 
   /* Backwards-compatible semantic aliases used throughout existing components. */
   --portfolio-cream: var(--neutral-cream);
@@ -84,9 +84,9 @@
   --accent-foreground: #ffffff;
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: rgba(38, 75, 63, 0.16);
-  --rule: rgba(38, 75, 63, 0.22);
-  --input: rgba(38, 75, 63, 0.18);
+  --border: rgba(16,22,19, 0.16);
+  --rule: rgba(16,22,19, 0.22);
+  --input: rgba(16,22,19, 0.18);
   --ring: var(--portfolio-sage);
 }
 
@@ -5684,7 +5684,7 @@
     font-size: 1.035em;
     font-weight: 800;
     letter-spacing: -0.085em;
-    filter: drop-shadow(0 5px 0 rgb(18 61 53 / 8%));
+    filter: drop-shadow(0 5px 0 rgb(16 22 19 / 8%));
     isolation: isolate;
   }
   .pm-hero-playful > span {
@@ -5694,8 +5694,8 @@
     -webkit-text-fill-color: currentColor;
     -webkit-text-stroke: 0.012em rgb(255 255 255 / 28%);
     text-shadow:
-      0 0.035em 0 rgb(18 61 53 / 14%),
-      0 0.075em 0.11em rgb(18 61 53 / 10%);
+      0 0.035em 0 rgb(16 22 19 / 14%),
+      0 0.075em 0.11em rgb(16 22 19 / 10%);
     transform-origin: 50% 85%;
     transition:
       transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -5732,7 +5732,7 @@
     color: var(--green-jewel);
   }
   .pm-hero-playful:hover > span {
-    filter: saturate(1.22) drop-shadow(0 5px 5px rgb(18 61 53 / 13%));
+    filter: saturate(1.22) drop-shadow(0 5px 5px rgb(16 22 19 / 13%));
   }
   .pm-hero-playful:hover > span:nth-child(odd) {
     transform: translateY(-0.12em) rotate(-7deg);
@@ -5797,13 +5797,13 @@
     isolation: isolate;
     border: 1px solid rgb(255 255 255 / 42%);
     border-radius: 999px;
-    background: linear-gradient(118deg, #123d35 0%, #087653 52%, #329875 100%);
+    background: linear-gradient(118deg, #101613 0%, #0e9f6e 52%, #10b981 100%);
     color: #fff8ec;
     font: 700 0.78rem/1 var(--font-sans);
     letter-spacing: 0.015em;
     box-shadow:
-      0 5px 0 #0c302a,
-      0 13px 25px rgb(18 61 53 / 20%),
+      0 5px 0 #101613,
+      0 13px 25px rgb(16 22 19 / 20%),
       inset 0 1px 0 rgb(255 255 255 / 28%);
     transition:
       transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -5831,7 +5831,7 @@
     place-items: center;
     border: 1px solid rgb(255 255 255 / 28%);
     border-radius: 50%;
-    background: linear-gradient(145deg, #f47eaa, #d94f91);
+    background: linear-gradient(145deg, #f472b6, #db2777);
     color: white;
     font-size: 1.25rem;
     line-height: 1;
@@ -5846,8 +5846,8 @@
     transform: translateY(-4px);
     background: linear-gradient(118deg, #174b40, #0b8960 55%, #3ba982);
     box-shadow:
-      0 8px 0 #0c302a,
-      0 19px 30px rgb(18 61 53 / 23%),
+      0 8px 0 #101613,
+      0 19px 30px rgb(16 22 19 / 23%),
       inset 0 1px 0 rgb(255 255 255 / 35%);
   }
   .pm-hero-actions .pm-cta-primary:hover::before {
@@ -5860,8 +5860,8 @@
   .pm-hero-actions .pm-cta-primary:active {
     transform: translateY(2px);
     box-shadow:
-      0 2px 0 #0c302a,
-      0 7px 14px rgb(18 61 53 / 16%);
+      0 2px 0 #101613,
+      0 7px 14px rgb(16 22 19 / 16%);
   }
   @media (prefers-reduced-motion: reduce) {
     .pm-hero-actions .pm-cta-primary,
@@ -5903,7 +5903,7 @@
 
 /* ASTRÉE — emerald project tint for the translucent Selected Work frame. */
 .portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {
-  --cover-accent: #087653;
+  --cover-accent: #0e9f6e;
 }
 
 /* Hero title correction: suppress the legacy PLAYFUL MATTER lettering embedded in the portrait video. */
@@ -6065,7 +6065,7 @@
 
 /* Small editorial labels must remain legible on the warm cream surfaces. */
 .pm-hero-title-accent {
-  color: #a65b75;
+  color: #db2777;
 }
 
 /* Mobile hero fix (2027-01-01): on phones the large SVG petal sculpture must
@@ -6093,19 +6093,19 @@
     min-height: 3.4rem !important;
     justify-content: space-between !important;
     padding: 0.5rem 0.55rem 0.5rem 1.35rem !important;
-    background: linear-gradient(118deg, #123d35 0%, #087653 52%, #329875 100%) !important;
+    background: linear-gradient(118deg, #101613 0%, #0e9f6e 52%, #10b981 100%) !important;
     color: #fff8ec !important;
     font: 700 0.82rem/1 var(--font-sans) !important;
     box-shadow:
-      0 5px 0 #0c302a,
-      0 13px 25px rgb(18 61 53 / 20%),
+      0 5px 0 #101613,
+      0 13px 25px rgb(16 22 19 / 20%),
       inset 0 1px 0 rgb(255 255 255 / 28%) !important;
   }
   .pm-hero-actions .pm-cta-primary span {
     width: 2.35rem !important;
     height: 2.35rem !important;
     flex: none !important;
-    background: linear-gradient(145deg, #f47eaa, #d94f91) !important;
+    background: linear-gradient(145deg, #f472b6, #db2777) !important;
     color: #fff !important;
   }
   .pm-hero--fullbleed .pm-art-caption {
@@ -6198,7 +6198,7 @@
 @media (max-width: 767px) {
   .pm-hero--fullbleed .pm-art-caption {
     background: rgb(245 240 229 / 82%) !important;
-    color: #173f35 !important;
+    color: #101613 !important;
     padding: 0.3rem 0.7rem !important;
     border-radius: 999px !important;
     backdrop-filter: blur(6px) !important;
@@ -6206,7 +6206,7 @@
   }
   .pm-hero--fullbleed .pm-art-index {
     background: rgb(245 240 229 / 72%) !important;
-    color: #173f35 !important;
+    color: #101613 !important;
     padding: 0.2rem 0.6rem !important;
     border-radius: 999px !important;
   }

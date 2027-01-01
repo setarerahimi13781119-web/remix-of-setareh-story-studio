@@ -63,7 +63,7 @@ function mount(canvas) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-  camera.position.set(0, 0, 4.2);
+  camera.position.set(0, 0, 6.4);
 
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(3, 4, 5);
@@ -83,7 +83,7 @@ function mount(canvas) {
     transmission: 0.12,
     thickness: 0.8,
     transparent: true,
-    opacity: 0.94,
+    opacity: 0.62,
   });
   const shape = canvas.dataset.threeShape || "sculpture";
   const mesh = new THREE.Mesh(createGeometry(shape), material);
@@ -109,6 +109,8 @@ function mount(canvas) {
   halo.rotation.x = 0.8;
   halo.rotation.y = -0.35;
   group.add(halo);
+  group.position.set(0.85, 0.62, 0);
+  group.scale.setScalar(0.72);
   scene.add(group);
 
   let visible = false;
@@ -150,7 +152,7 @@ function mount(canvas) {
     frame = 0;
     if (!visible || document.hidden || !canvas.isConnected) return;
     const t = time * 0.001;
-    group.position.y = Math.sin(t * 0.8) * 0.11;
+    group.position.y = 0.62 + Math.sin(t * 0.8) * 0.11;
     group.rotation.y += (pointerX * 0.42 - group.rotation.y) * 0.025 + 0.002;
     group.rotation.x += (pointerY * 0.28 - group.rotation.x) * 0.025;
     halo.rotation.z = Math.sin(t * 0.32) * 0.16;

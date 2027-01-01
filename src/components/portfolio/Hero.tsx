@@ -163,13 +163,13 @@ export function Hero() {
                 <linearGradient id="petal-glass" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#e3f6ed" stopOpacity=".94" />
                   <stop offset="28%" stopColor="#9ed9c3" stopOpacity=".78" />
-                  <stop offset="62%" stopColor="#286b5a" stopOpacity=".84" />
-                  <stop offset="100%" stopColor="#173f35" stopOpacity=".92" />
+                  <stop offset="62%" stopColor="#0e9f6e" stopOpacity=".84" />
+                  <stop offset="100%" stopColor="#101613" stopOpacity=".92" />
                 </linearGradient>
                 <linearGradient id="petal-rim" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#fff8ec" stopOpacity=".1" />
                   <stop offset="48%" stopColor="#fff" stopOpacity=".85" />
-                  <stop offset="100%" stopColor="#d9899a" stopOpacity=".66" />
+                  <stop offset="100%" stopColor="#ec4899" stopOpacity=".66" />
                 </linearGradient>
                 <radialGradient id="petal-light" cx="32%" cy="24%" r="76%">
                   <stop offset="0%" stopColor="#fff" stopOpacity=".78" />
@@ -194,7 +194,7 @@ export function Hero() {
               <g className="pm-petal-back" filter="url(#petal-shadow)">
                 <path
                   d="M360 100C505 36 680 141 720 286C762 440 626 594 470 638C342 674 184 616 152 482C119 343 211 166 360 100Z"
-                  fill="#a8d5c2"
+                  fill="#a7e8c5"
                   fillOpacity=".3"
                   stroke="#fff"
                   strokeOpacity=".54"
@@ -223,7 +223,7 @@ export function Hero() {
                   <path
                     d="M240 565C212 492 194 420 183 342M286 514C270 438 273 360 289 286M338 460C343 383 375 298 425 226M394 410C442 350 506 295 572 262M455 356C526 342 596 352 668 376M506 302C563 278 624 241 670 202M275 584C350 590 428 580 498 558M340 524C418 518 498 494 565 461M400 466C478 451 553 426 622 392"
                     fill="none"
-                    stroke="#173f35"
+                    stroke="#101613"
                     strokeOpacity=".24"
                     strokeWidth="2"
                   />

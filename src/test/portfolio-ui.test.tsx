@@ -52,7 +52,7 @@ describe("Portfolio identity and visual tokens", () => {
     expect(css).toContain(
       '.portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {',
     );
-    expect(css).toContain("--cover-accent: #087653;");
+    expect(css).toContain("--cover-accent: #0e9f6e;");
   });
 });
 
