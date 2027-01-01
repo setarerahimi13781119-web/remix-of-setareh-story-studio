@@ -6211,3 +6211,27 @@
     border-radius: 999px !important;
   }
 }
+
+/* Mobile hero final fix: the green petal sculpture must NOT appear in
+   front of / above the portrait on phones at all. Hide the whole stage
+   on small screens; the portrait video carries the hero alone. */
+@media (max-width: 767px) {
+  .pm-hero--fullbleed .pm-sculpture-stage,
+  .pm-hero--fullbleed .pm-dragonfly-petal,
+  .pm-hero--fullbleed .pm-petal-back,
+  .pm-hero--fullbleed .pm-petal-front {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Mobile cover fill: panel aspect and image aspect can differ after
+   ratio detection, which left empty bands beside cover images with
+   object-fit:contain. On phones every cover fills its card fully. */
+@media (max-width: 700px) {
+  .spatial-panel__image img,
+  .spatial-panel__image video {
+    object-fit: cover !important;
+  }
+}

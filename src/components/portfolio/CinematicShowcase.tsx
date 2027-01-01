@@ -45,7 +45,7 @@ const visuals: Record<string, ProjectVisual> = {
     src: "https://www.dropbox.com/scl/fi/ekhldz7uwyjlww1o6s5eq/VID_20261118_085945_038_bsl.mp4?rlkey=51mztc574pp8rb9faplrqyxq9&raw=1",
     type: "video",
     alt: "Setare Fashion House autumn collection film",
-    poster: "/images/setare-fashion-house-cover.svg",
+    poster: "/assets/portfolio/setare-fashion-cover.jpg",
     treatment: "rose",
     accent: "#f47eaa",
     kicker: "FASHION IN MOTION",
@@ -62,7 +62,7 @@ const visuals: Record<string, ProjectVisual> = {
     fit: "contain",
   },
   "khaneh-mod-setareh": {
-    src: "/images/khaneh-mod-setareh-hero.svg",
+    src: "https://www.dropbox.com/scl/fi/aauapjumfqco4xyrk75w4/file_0000000022b4920a9aed7e4fd7c37322.png?rlkey=d0ml58kezanv5vvg128tom76c&raw=1",
     alt: "Khaneh Mod Setareh fashion storefront visual",
     treatment: "sage",
     accent: "#8ead83",
