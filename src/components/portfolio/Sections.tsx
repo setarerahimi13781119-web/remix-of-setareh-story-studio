@@ -245,7 +245,7 @@ export function Contact() {
                   .split("")
                   .map((cell, x) =>
                     cell === "1" ? (
-                      <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#102b21" />
+                      <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#101613" />
                     ) : null,
                   ),
               )}

@@ -583,34 +583,10 @@ export function CinematicShowcase() {
                   </svg>
                 </span>
                 <span className="spatial-panel__glass" aria-hidden="true" />
-                <span
-                  className="spatial-panel__layer spatial-panel__layer--one"
-                  aria-hidden="true"
-                />
-                <span
-                  className="spatial-panel__layer spatial-panel__layer--two"
-                  aria-hidden="true"
-                />
-                <span
-                  className="spatial-panel__petal spatial-panel__petal--one"
-                  aria-hidden="true"
-                />
-                <span
-                  className="spatial-panel__petal spatial-panel__petal--two"
-                  aria-hidden="true"
-                />
-                <span
-                  className="spatial-panel__petal spatial-panel__petal--three"
-                  aria-hidden="true"
-                />
                 <span className="spatial-panel__label">
                   <small>{item.kicker}</small>
                   <strong>{project.title}</strong>
                 </span>
-                <span className="spatial-panel__view">
-                  VIEW <ArrowUpRight size={13} />
-                </span>
-                <span className="spatial-panel__number">{String(index + 1).padStart(2, "0")}</span>
               </button>
             );
           })}
@@ -656,6 +632,7 @@ export function CinematicShowcase() {
             move(-1);
           }}
           aria-label="Previous project"
+          className="spatial-showcase__arrow"
         >
           <ArrowLeft />
         </button>
@@ -667,10 +644,24 @@ export function CinematicShowcase() {
         >
           {paused ? <Play /> : <Pause />}
         </button>
-        <div className="spatial-showcase__progress" aria-label="Project position">
-          <span>{String(active + 1).padStart(2, "0")}</span>
-          <i />
-          <span>{String(slides.length).padStart(2, "0")}</span>
+        <div className="spatial-showcase__dots" role="tablist" aria-label="Choose project">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={index === active}
+              aria-label={`Go to project ${index + 1}: ${slide.title}`}
+              className={index === active ? "is-active" : ""}
+              onClick={() => {
+                playSoftClick();
+                setPaused(true);
+                setActive(index);
+              }}
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </button>
+          ))}
         </div>
         <button
           type="button"
@@ -680,6 +671,7 @@ export function CinematicShowcase() {
             move(1);
           }}
           aria-label="Next project"
+          className="spatial-showcase__arrow"
         >
           <ArrowRight />
         </button>
@@ -720,7 +712,7 @@ export function CinematicShowcase() {
         .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1740px;color:color-mix(in srgb,var(--foreground,#101613) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
         .spatial-showcase__topline i{color:var(--showcase-accent);font-style:normal;padding:0 .4rem}
         .spatial-showcase__gallery{height:clamp(680px,72vw,1040px);position:relative;overflow:hidden;isolation:isolate;perspective:2200px;background:radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.7),transparent 42%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-        .spatial-panel__three{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(10,35,26,.2));transition:opacity .5s ease}
+        .spatial-panel__three{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(16,22,19,.2));transition:opacity .5s ease}
         .spatial-panel__three[data-ready="true"]{opacity:.85}
         .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]){overflow:hidden}
         .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__image{opacity:1}
@@ -732,7 +724,7 @@ export function CinematicShowcase() {
         .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--showcase-accent) 13%,transparent),transparent 62%);pointer-events:none}.spatial-showcase__gallery:after{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:19%;border:1px solid rgba(255,255,255,.46);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.42),rgba(255,255,255,.04) 58%,transparent 72%);box-shadow:0 28px 55px rgba(16,22,19,.09);transform:rotateX(68deg);pointer-events:none}
         .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
         .spatial-showcase__ambient--one{background:var(--showcase-accent);left:13%;top:10%}
-        .spatial-showcase__ambient--two{background:var(--purple-lilac,#b69ae8);right:9%;bottom:4%;opacity:.07}
+        .spatial-showcase__ambient--two{background:var(--purple-lilac,#a78bfa);right:9%;bottom:4%;opacity:.07}
         .spatial-showcase__wall{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;--drag-x:0px;--drag-y:0px}
         .spatial-showcase__wall.is-dragging .spatial-panel{transition:none}
         .spatial-panel{position:absolute;top:50%;left:50%;width:min(48vw,calc(78vh * var(--panel-ratio)));height:auto;aspect-ratio:var(--panel-ratio);max-height:78vh;padding:0;border:1px solid color-mix(in srgb,var(--panel-accent) 46%,rgba(255,255,255,.9));border-radius:clamp(16px,1.7vw,28px);overflow:hidden;background:color-mix(in srgb,var(--panel-accent) 10%,rgba(255,255,255,.24));box-shadow:0 32px 95px rgba(16,22,19,.2),inset 0 0 0 1px rgba(255,255,255,.36),inset 0 0 38px rgba(255,255,255,.08);cursor:grab;transform-style:preserve-3d;transition:transform 380ms cubic-bezier(.16,1,.3,1),opacity 300ms ease;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
@@ -764,8 +756,14 @@ export function CinematicShowcase() {
         .spatial-showcase__controls button:hover{background:color-mix(in srgb,var(--showcase-accent) 20%,white);transform:translateY(-2px)}
         .spatial-showcase__controls svg{width:17px;height:17px}
         .spatial-showcase__controls button:disabled{opacity:.35;cursor:not-allowed}
-        .spatial-showcase__progress{display:flex;align-items:center;gap:.8rem;color:color-mix(in srgb,var(--foreground,#101613) 58%,transparent);font:600 .65rem var(--font-mono);letter-spacing:.1em}
-        .spatial-showcase__progress i{display:block;width:clamp(90px,18vw,220px);height:1px;background:linear-gradient(90deg,var(--showcase-accent),color-mix(in srgb,var(--foreground,#101613) 20%,transparent))}
+        .spatial-showcase__controls .spatial-showcase__arrow{width:52px;height:52px;background:#101613;color:#fff7ea;border-color:#101613;box-shadow:0 4px 0 #db2777}
+        .spatial-showcase__controls .spatial-showcase__arrow:hover{background:#db2777;box-shadow:0 4px 0 #101613}
+        .spatial-showcase__controls .spatial-showcase__arrow svg{width:20px;height:20px}
+        .spatial-showcase__dots{display:flex;align-items:center;gap:.35rem}
+        .spatial-showcase__dots button{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--foreground,#101613) 35%,transparent);background:transparent;color:color-mix(in srgb,var(--foreground,#101613) 65%,transparent);font:700 .62rem var(--font-mono);letter-spacing:.05em;cursor:pointer;transition:all .22s ease;box-shadow:none}
+        .spatial-showcase__dots button:hover{border-color:#101613;color:#101613;transform:translateY(-2px)}
+        .spatial-showcase__dots button.is-active{background:#101613;color:#a3e635;border-color:#101613;box-shadow:0 3px 0 #db2777;transform:scale(1.08)}
+        .spatial-showcase__dots button:focus-visible{outline:2px solid #db2777;outline-offset:2px}
         @media(max-width:700px){
           .spatial-showcase{padding:.35rem 0 .8rem;margin:.8rem auto}
           .spatial-showcase__topline{font-size:.46rem;letter-spacing:.07em;margin:0 .6rem .25rem}
@@ -781,8 +779,11 @@ export function CinematicShowcase() {
           .spatial-showcase__details h2{font-size:clamp(1.65rem,7vw,2.3rem)}
           .spatial-showcase__details p:last-child{font-size:.8rem}
           .spatial-showcase__details a{margin-top:.75rem}
-          .spatial-showcase__controls{margin:.75rem .65rem 0}
+          .spatial-showcase__controls{margin:.75rem .65rem 0;flex-wrap:wrap;justify-content:center}
           .spatial-showcase__controls button{width:36px;height:36px}
+          .spatial-showcase__controls .spatial-showcase__arrow{width:48px;height:48px}
+          .spatial-showcase__dots{order:5;width:100%;justify-content:center;gap:.3rem}
+          .spatial-showcase__dots button{width:36px;height:36px;font-size:.58rem}
         }
         @media(hover:hover) and (pointer:fine){.spatial-panel:not(.spatial-panel--active):hover{opacity:1;filter:none}.spatial-panel--active:hover{box-shadow:0 34px 96px rgba(16,22,19,.2),0 0 0 1px color-mix(in srgb,var(--panel-accent) 48%,transparent)}}
         @media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-panel__label,.spatial-showcase__controls button{transition:none!important}}
@@ -807,8 +808,8 @@ export function CinematicShowcase() {
         .spatial-showcase[data-opening="true"] .spatial-showcase__details,.spatial-showcase[data-opening="true"] .spatial-showcase__controls{opacity:0;transition:opacity 360ms ease}
         .spatial-showcase[data-returning="true"] .spatial-panel{animation:gallery-return-settle 1120ms cubic-bezier(.16,1,.3,1) both}
         .spatial-showcase[data-returning="true"] .spatial-panel--active{animation-delay:80ms}
-        .spatial-showcase__controls button{border-radius:999px;box-shadow:0 8px 22px rgba(38,61,53,.1),inset 0 1px 0 rgba(255,255,255,.86);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(167,232,197,.2))}
-        .spatial-showcase__controls button:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 7px rgba(38,61,53,.12),inset 0 2px 5px rgba(38,61,53,.12)}
+        .spatial-showcase__controls button{border-radius:999px;box-shadow:0 8px 22px rgba(16,22,19,.1),inset 0 1px 0 rgba(255,255,255,.86);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(167,232,197,.2))}
+        .spatial-showcase__controls button:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 7px rgba(16,22,19,.12),inset 0 2px 5px rgba(16,22,19,.12)}
         .spatial-showcase__sound-controls{display:flex;align-items:center;gap:.45rem;margin-left:auto}
         .spatial-showcase__sound-controls button{display:flex;align-items:center;gap:.4rem;width:auto;min-height:38px;padding:0 .8rem;font:600 .52rem var(--font-mono);letter-spacing:.08em}
         .spatial-showcase__sound-controls button[aria-pressed="true"]{border-color:var(--showcase-accent);background:color-mix(in srgb,var(--showcase-accent) 16%,white)}
@@ -821,9 +822,9 @@ export function CinematicShowcase() {
 
         .spatial-showcase__cursor{position:absolute;z-index:14;left:var(--cursor-x,50%);top:var(--cursor-y,50%);display:flex;align-items:center;gap:9px;pointer-events:none;opacity:0;transform:translate(12px,14px);transition:opacity 160ms ease}
         .spatial-showcase__gallery.has-custom-cursor .spatial-showcase__cursor{opacity:1}
-        .spatial-showcase__cursor-mark{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#f7fff9 0%,#a7e8c5 38%,#0e9f6e 100%);color:#101613;font:italic 700 1rem var(--font-display);box-shadow:0 5px 14px rgba(16,22,19,.3),inset 0 1px 0 rgba(255,255,255,.9)}
-        .spatial-showcase__cursor-label{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:1px solid rgba(255,255,255,.76);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 7px 20px rgba(16,22,19,.13),inset 0 1px 0 #fff;color:#101613;font:700 .52rem var(--font-mono);letter-spacing:.1em;}
-        .spatial-panel__view{position:absolute;z-index:8;top:4%;left:4%;display:inline-flex;align-items:center;gap:4px;padding:.45rem .65rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 5px 16px rgba(16,22,19,.12);color:#101613;font:700 .52rem var(--font-mono);letter-spacing:.1em;opacity:0;transform:translateY(5px);transition:opacity 240ms ease,transform 240ms ease;pointer-events:none;}
+        .spatial-showcase__cursor-mark{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e4f8ee 0%,#a7e8c5 38%,#0e9f6e 100%);color:#101613;font:italic 700 1rem var(--font-display);box-shadow:0 5px 14px rgba(16,22,19,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+        .spatial-showcase__cursor-label{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:1px solid rgba(255,255,255,.76);border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 7px 20px rgba(16,22,19,.13),inset 0 1px 0 #fff;color:#101613;font:700 .52rem var(--font-mono);letter-spacing:.1em;}
+        .spatial-panel__view{position:absolute;z-index:8;top:4%;left:4%;display:inline-flex;align-items:center;gap:4px;padding:.45rem .65rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 5px 16px rgba(16,22,19,.12);color:#101613;font:700 .52rem var(--font-mono);letter-spacing:.1em;opacity:0;transform:translateY(5px);transition:opacity 240ms ease,transform 240ms ease;pointer-events:none;}
         .spatial-panel:hover .spatial-panel__view,.spatial-panel:focus-visible .spatial-panel__view{opacity:1;transform:none}
         @media(hover:hover) and (pointer:fine){.spatial-showcase__gallery.has-custom-cursor,.spatial-showcase__gallery.has-custom-cursor button{cursor:none}}
         @media(max-width:700px){.spatial-showcase__cursor{display:none}.spatial-panel__view{display:none}}

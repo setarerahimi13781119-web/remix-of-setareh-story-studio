@@ -17,8 +17,8 @@ function NotFoundComponent() {
   return (
     <main className="grain flex min-h-screen items-center justify-center bg-background px-5 py-16 text-foreground">
       <meta name="robots" content="noindex, nofollow" />
-      <div className="w-full max-w-2xl border border-rule bg-card/80 px-6 py-12 text-center shadow-[0_24px_70px_rgba(38,61,53,.08)] backdrop-blur-sm sm:px-12 sm:py-16">
-        <p className="eyebrow text-[#8d4a65]">SETAREH RAHIMI · PORTFOLIO</p>
+      <div className="w-full max-w-2xl border border-rule bg-card/80 px-6 py-12 text-center shadow-[0_24px_70px_rgba(16,22,19,.08)] backdrop-blur-sm sm:px-12 sm:py-16">
+        <p className="eyebrow text-[#db2777]">SETAREH RAHIMI · PORTFOLIO</p>
         <h1 className="mt-5 font-display text-7xl italic font-normal leading-none text-foreground sm:text-8xl">
           404
         </h1>
@@ -38,7 +38,7 @@ function NotFoundComponent() {
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 bg-gradient-to-br from-white/80 to-emerald-100/40 px-6 py-3 text-sm font-semibold text-foreground shadow-[0_8px_22px_rgba(38,61,53,.10),inset_0_1px_0_rgba(255,255,255,.9)] transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 bg-gradient-to-br from-white/80 to-emerald-100/40 px-6 py-3 text-sm font-semibold text-foreground shadow-[0_8px_22px_rgba(16,22,19,.10),inset_0_1px_0_rgba(255,255,255,.9)] transition-transform hover:-translate-y-0.5"
           >
             Back to home
           </Link>

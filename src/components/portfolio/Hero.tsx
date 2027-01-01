@@ -161,20 +161,20 @@ export function Hero() {
             >
               <defs>
                 <linearGradient id="petal-glass" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#e3f6ed" stopOpacity=".94" />
-                  <stop offset="28%" stopColor="#9ed9c3" stopOpacity=".78" />
+                  <stop offset="0%" stopColor="#e4f8ee" stopOpacity=".94" />
+                  <stop offset="28%" stopColor="#a7e8c5" stopOpacity=".78" />
                   <stop offset="62%" stopColor="#0e9f6e" stopOpacity=".84" />
                   <stop offset="100%" stopColor="#101613" stopOpacity=".92" />
                 </linearGradient>
                 <linearGradient id="petal-rim" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#fff8ec" stopOpacity=".1" />
+                  <stop offset="0%" stopColor="#fff7ea" stopOpacity=".1" />
                   <stop offset="48%" stopColor="#fff" stopOpacity=".85" />
                   <stop offset="100%" stopColor="#ec4899" stopOpacity=".66" />
                 </linearGradient>
                 <radialGradient id="petal-light" cx="32%" cy="24%" r="76%">
                   <stop offset="0%" stopColor="#fff" stopOpacity=".78" />
-                  <stop offset="44%" stopColor="#c8efdf" stopOpacity=".16" />
-                  <stop offset="100%" stopColor="#163e34" stopOpacity=".12" />
+                  <stop offset="44%" stopColor="#a7e8c5" stopOpacity=".16" />
+                  <stop offset="100%" stopColor="#101613" stopOpacity=".12" />
                 </radialGradient>
                 <filter id="petal-shadow" x="-30%" y="-30%" width="160%" height="170%">
                   <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur" />
@@ -216,7 +216,7 @@ export function Hero() {
                   <path
                     d="M160 640C310 492 455 322 657 125M160 640C320 562 495 482 731 422M160 640C280 510 340 337 405 48M160 640C212 463 205 306 246 176M160 640C380 634 550 581 702 530M160 640C248 580 390 560 514 560"
                     fill="none"
-                    stroke="#e7fff4"
+                    stroke="#e4f8ee"
                     strokeOpacity=".68"
                     strokeWidth="3.2"
                   />
@@ -230,14 +230,14 @@ export function Hero() {
                   <path
                     d="M184 342C218 355 253 373 289 400M246 176C270 213 288 248 305 286M425 226C443 264 455 307 455 356M572 262C582 302 588 338 584 374M514 560C532 520 548 488 565 461"
                     fill="none"
-                    stroke="#fff8ec"
+                    stroke="#fff7ea"
                     strokeOpacity=".62"
                     strokeWidth="2"
                   />
                   <path
                     d="M120 500C240 430 330 360 405 250"
                     fill="none"
-                    stroke="#f2b9c7"
+                    stroke="#fce7f3"
                     strokeOpacity=".32"
                     strokeWidth="7"
                   />
