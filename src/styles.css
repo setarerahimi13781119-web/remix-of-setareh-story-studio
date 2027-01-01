@@ -6340,3 +6340,40 @@
     color: #fff !important;
   }
 }
+
+
+/* 2027 visual refinement: unobstructed project covers and a distinct dragonfly signature. */
+.spatial-showcase {
+  --showcase-ink: #211b2b;
+  --showcase-paper: #f7f1e8;
+  --showcase-accent: #c8ef55;
+  color: var(--showcase-ink);
+}
+.spatial-showcase__brand { display:inline-flex; align-items:center; gap:.72rem; }
+.spatial-showcase__dragonfly { width:42px; height:28px; flex:none; color:#7d4bd2; filter:drop-shadow(0 3px 5px rgba(125,75,210,.18)); }
+.spatial-showcase__topline { color:#51465c; letter-spacing:.13em; }
+.spatial-panel__three, .spatial-panel__wing, .spatial-panel__glass,
+.spatial-showcase__cursor, .spatial-panel__number { display:none !important; }
+.spatial-panel { overflow:hidden; background:#f7f1e8; border:1px solid rgba(33,27,43,.12); box-shadow:0 22px 60px rgba(43,30,58,.13); }
+.spatial-panel__image { z-index:1; }
+.spatial-panel__image img, .spatial-panel__image video { object-fit:cover; background:transparent; }
+.spatial-panel__label { left:5%; right:5%; bottom:5%; opacity:1; transform:none; }
+.spatial-panel__label:before { inset:-2.6rem -1rem -.8rem; background:linear-gradient(0deg,rgba(24,19,31,.76),rgba(24,19,31,0)); }
+.spatial-panel__label small { display:none; }
+.spatial-panel__label strong { font-family:var(--font-display); font-size:clamp(1rem,1.6vw,1.4rem); letter-spacing:-.02em; }
+.spatial-showcase__details h2 { color:#211b2b; }
+.spatial-showcase__kicker { color:#7d4bd2; }
+.spatial-showcase__controls { justify-content:center; gap:1rem; }
+.spatial-showcase__controls button { width:46px; height:46px; border:1px solid rgba(33,27,43,.16); border-radius:16px; background:#fffaf2; color:#211b2b; box-shadow:0 4px 0 rgba(33,27,43,.12); }
+.spatial-showcase__controls .spatial-showcase__arrow { width:54px; height:54px; border:0; border-radius:18px; color:#211b2b; background:#c8ef55; box-shadow:0 5px 0 #7d4bd2; }
+.spatial-showcase__controls .spatial-showcase__arrow:hover { color:#fffaf2; background:#7d4bd2; box-shadow:0 5px 0 #c8ef55; }
+.spatial-showcase__controls button:hover { transform:translateY(-3px); background:#f7d9e8; }
+.spatial-showcase__dots button { width:30px; height:30px; border-radius:10px; font:700 .66rem var(--font-mono); }
+.spatial-showcase__dots button[aria-selected="true"] { color:#211b2b; background:#c8ef55; border-color:#c8ef55; }
+@media (max-width:700px) {
+  .spatial-showcase__brand { gap:.5rem; }
+  .spatial-showcase__dragonfly { width:34px; height:24px; }
+  .spatial-showcase__controls { flex-wrap:wrap; justify-content:center; gap:.65rem; }
+  .spatial-showcase__controls .spatial-showcase__arrow { width:48px; height:48px; }
+  .spatial-panel__label { left:5%; right:5%; bottom:5%; }
+}
