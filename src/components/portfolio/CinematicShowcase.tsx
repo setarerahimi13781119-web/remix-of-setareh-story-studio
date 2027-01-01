@@ -673,6 +673,7 @@ export function CinematicShowcase() {
         .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__glass,
         .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__petal,
         .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__label{opacity:0;pointer-events:none}
+        .spatial-showcase__gallery:has(.spatial-panel__three[data-ready="true"]) .spatial-panel:not(.spatial-panel--active){opacity:.14;filter:blur(3px);transition:opacity .45s ease,filter .45s ease}
         @media (prefers-reduced-motion:reduce){.spatial-panel__three{display:none!important;transition:none!important}}
         .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--showcase-accent) 13%,transparent),transparent 62%);pointer-events:none}.spatial-showcase__gallery:after{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:19%;border:1px solid rgba(255,255,255,.46);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.42),rgba(255,255,255,.04) 58%,transparent 72%);box-shadow:0 28px 55px rgba(33,48,39,.09);transform:rotateX(68deg);pointer-events:none}
         .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
