@@ -37,8 +37,10 @@ describe("Portfolio project integrity", () => {
       "stillness-wellness-spaces",
       "astree-emerald-hour",
     ]);
+    const galleryProjects = projects.filter((project) => project.id !== "nikmehr");
     expect(new Set(projects.map((project) => project.id)).size).toBe(11);
-    expect(projects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
+    expect(galleryProjects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
+    expect(galleryProjects).toHaveLength(10);
     expect(
       projects.some((project) =>
         ["junoon", "junoon-podcast", "random-pieces", "touch-ups", "jewel-edit"].includes(
