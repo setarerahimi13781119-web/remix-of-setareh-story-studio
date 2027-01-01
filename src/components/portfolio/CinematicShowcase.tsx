@@ -45,6 +45,7 @@ const visuals: Record<string, ProjectVisual> = {
     src: "https://www.dropbox.com/scl/fi/ekhldz7uwyjlww1o6s5eq/VID_20261118_085945_038_bsl.mp4?rlkey=51mztc574pp8rb9faplrqyxq9&raw=1",
     type: "video",
     alt: "Setare Fashion House autumn collection film",
+    poster: "/images/setare-fashion-house-cover.svg",
     treatment: "rose",
     accent: "#f47eaa",
     kicker: "FASHION IN MOTION",
@@ -474,7 +475,7 @@ export function CinematicShowcase() {
                       loop
                       playsInline
                       autoPlay={selected && !reducedMotion}
-                      preload="metadata"
+                      preload={selected ? "metadata" : "none"}
                       onLoadedMetadata={(event) =>
                         setRatio(
                           project.id,
