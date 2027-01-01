@@ -55,7 +55,9 @@ function mount(canvas) {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const scriptEl = document.querySelector('script[data-portfolio-three="true"]');
+  const pixelCap = Number(scriptEl?.dataset.threePixelRatio || 1.5) || 1.5;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelCap));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 

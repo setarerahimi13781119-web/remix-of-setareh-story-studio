@@ -4,7 +4,7 @@ import type {
   PointerEvent as ReactPointerEvent,
   WheelEvent as ReactWheelEvent,
 } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { portfolioProjectOrder, projects } from "@/data/portfolio";
 
 type ProjectVisual = {
@@ -143,6 +143,8 @@ export function CinematicShowcase() {
   const [failedMedia, setFailedMedia] = useState<Record<string, boolean>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
   const [lowPower, setLowPower] = useState(true);
+  const [threeMode, setThreeMode] = useState<"off" | "lite" | "full">("off");
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [openingProject, setOpeningProject] = useState<string | null>(null);
@@ -189,17 +191,43 @@ export function CinematicShowcase() {
       navigator.hardwareConcurrency < 4 ||
       Boolean(device.connection?.saveData);
     setLowPower(limitedHardware || mobileDevice);
+    // Three.js runs everywhere except save-data / very weak devices:
+    // full quality on desktop-class hardware, a lighter render on phones.
+    if (device.connection?.saveData || navigator.hardwareConcurrency < 2) {
+      setThreeMode("off");
+    } else if (mobileDevice || limitedHardware) {
+      setThreeMode("lite");
+    } else {
+      setThreeMode("full");
+    }
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || lowPower) return;
+    if (reducedMotion || threeMode === "off") return;
     if (document.querySelector('script[data-portfolio-three="true"]')) return;
     const script = document.createElement("script");
     script.type = "module";
     script.src = "/three-project-scene.js";
     script.dataset["portfolioThree"] = "true";
+    script.dataset["threePixelRatio"] = threeMode === "lite" ? "1" : "1.5";
     document.head.appendChild(script);
-  }, [lowPower, reducedMotion]);
+  }, [reducedMotion, threeMode]);
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const target = document.querySelector(".spatial-showcase__gallery");
+    if (!target) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else {
+      void (target as HTMLElement).requestFullscreen?.();
+    }
+  };
 
   useEffect(() => {
     try {
@@ -399,7 +427,7 @@ export function CinematicShowcase() {
       aria-label="Selected creative projects"
       data-opening={openingProject ? "true" : undefined}
       data-returning={returning ? "true" : undefined}
-      data-performance={lowPower ? "lite" : "full"}
+      data-performance={threeMode === "full" ? "full" : "lite"}
       style={{ "--showcase-accent": visual.accent } as CSSProperties}
     >
       <div className="spatial-showcase__topline">
@@ -428,7 +456,7 @@ export function CinematicShowcase() {
           aria-hidden="true"
         />
         <div className="spatial-showcase__cursor" aria-hidden="true">
-          <span className="spatial-showcase__cursor-mark" />
+          <span className="spatial-showcase__cursor-mark">A</span>
           <span className="spatial-showcase__cursor-label">
             VIEW <ArrowUpRight size={12} />
           </span>
@@ -507,7 +535,7 @@ export function CinematicShowcase() {
                     />
                   )}
                 </span>
-                {selected && !reducedMotion && !lowPower && (
+                {selected && !reducedMotion && threeMode !== "off" && (
                   <canvas
                     className="spatial-panel__three"
                     data-three-project={project.id}
@@ -636,6 +664,14 @@ export function CinematicShowcase() {
           aria-label="Next project"
         >
           <ArrowRight />
+        </button>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Exit fullscreen gallery" : "View gallery in fullscreen"}
+          aria-pressed={isFullscreen}
+        >
+          {isFullscreen ? <Minimize2 /> : <Maximize2 />}
         </button>
         <div className="spatial-showcase__sound-controls" aria-label="Sound controls">
           <button
@@ -767,8 +803,7 @@ export function CinematicShowcase() {
 
         .spatial-showcase__cursor{position:absolute;z-index:14;left:var(--cursor-x,50%);top:var(--cursor-y,50%);display:flex;align-items:center;gap:9px;pointer-events:none;opacity:0;transform:translate(12px,14px);transition:opacity 160ms ease}
         .spatial-showcase__gallery.has-custom-cursor .spatial-showcase__cursor{opacity:1}
-        .spatial-showcase__cursor-mark{position:relative;display:block;width:26px;height:32px;clip-path:polygon(0 0,100% 34%,58% 49%,43% 100%);background:linear-gradient(145deg,#f7fff9 0%,#a8d5c2 38%,#286b5a 100%);filter:drop-shadow(0 5px 8px rgba(23,63,53,.3))}
-        .spatial-showcase__cursor-mark:after{content:"";position:absolute;inset:2px 3px 8px 2px;clip-path:polygon(0 0,100% 34%,58% 49%);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+        .spatial-showcase__cursor-mark{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#f7fff9 0%,#a8d5c2 38%,#286b5a 100%);color:#173f35;font:italic 700 1rem var(--font-display);box-shadow:0 5px 14px rgba(23,63,53,.3),inset 0 1px 0 rgba(255,255,255,.9)}
         .spatial-showcase__cursor-label{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:1px solid rgba(255,255,255,.76);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 7px 20px rgba(23,63,53,.13),inset 0 1px 0 #fff;color:#263d35;font:700 .52rem var(--font-mono);letter-spacing:.1em;backdrop-filter:blur(12px)}
         .spatial-panel__view{position:absolute;z-index:8;top:4%;left:4%;display:inline-flex;align-items:center;gap:4px;padding:.45rem .65rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(245,240,229,.78);box-shadow:0 5px 16px rgba(23,63,53,.12);color:#263d35;font:700 .52rem var(--font-mono);letter-spacing:.1em;opacity:0;transform:translateY(5px);transition:opacity 240ms ease,transform 240ms ease;pointer-events:none;backdrop-filter:blur(10px)}
         .spatial-panel:hover .spatial-panel__view,.spatial-panel:focus-visible .spatial-panel__view{opacity:1;transform:none}
@@ -782,6 +817,8 @@ export function CinematicShowcase() {
         .spatial-showcase[data-performance="lite"] .spatial-panel__glass{backdrop-filter:none;-webkit-backdrop-filter:none}
         .spatial-showcase[data-performance="lite"] .spatial-panel__petal{backdrop-filter:none;box-shadow:0 8px 20px rgba(23,63,53,.1)}
         .spatial-showcase[data-performance="lite"] .spatial-panel:not(.spatial-panel--active){filter:none}
+        .spatial-showcase__gallery:fullscreen{height:100%;background:#f5f0e5}
+        .spatial-showcase__gallery:fullscreen .spatial-panel{width:min(88vw,calc(82vh * var(--panel-ratio)));max-height:82vh}
       `}</style>
     </section>
   );
