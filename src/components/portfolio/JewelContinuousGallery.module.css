@@ -1,10 +1,10 @@
 .gallery {
-  --gallery-ink: #f5ead5;
-  --gallery-wine: #24101b;
-  --gallery-wine-deep: #160a11;
-  --gallery-gold: #c9aa70;
+  --gallery-ink: #fbe9cf;
+  --gallery-wine: #101613;
+  --gallery-wine-deep: #101613;
+  --gallery-gold: #fbbf24;
   --gallery-gold-soft: rgba(201, 170, 112, 0.42);
-  --chapter-accent: #d16683;
+  --chapter-accent: #ec4899;
   width: 100%;
   min-width: 0;
   color: var(--gallery-ink);
@@ -12,19 +12,19 @@
 
 /* رنگ تاکید قاب بر اساس فصل فعال */
 .gallery[data-chapter="rose"] {
-  --chapter-accent: #d16683;
+  --chapter-accent: #ec4899;
 }
 
 .gallery[data-chapter="sapphire"] {
-  --chapter-accent: #7c9bd2;
+  --chapter-accent: #3b82f6;
 }
 
 .gallery[data-chapter="gold"] {
-  --chapter-accent: #d3ad5d;
+  --chapter-accent: #f59e0b;
 }
 
 .gallery[data-chapter="emerald"] {
-  --chapter-accent: #70a985;
+  --chapter-accent: #10b981;
 }
 
 .topline {

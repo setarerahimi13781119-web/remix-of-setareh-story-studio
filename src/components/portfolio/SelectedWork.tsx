@@ -249,42 +249,42 @@ const astreeStills = [
 
 function AstreeCampaignGallery() {
   return (
-    <figure className="relative isolate overflow-hidden bg-[#071b16] text-[#f4f0df]">
+    <figure className="relative isolate overflow-hidden bg-[#101613] text-[#fff7ea]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 opacity-90"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 82% 4%, rgba(166,190,92,.22), transparent 34%), radial-gradient(ellipse at 8% 52%, rgba(35,91,67,.48), transparent 42%), linear-gradient(145deg, #071b16 0%, #102b21 48%, #07140f 100%)",
+            "radial-gradient(ellipse at 82% 4%, rgba(166,190,92,.22), transparent 34%), radial-gradient(ellipse at 8% 52%, rgba(35,91,67,.48), transparent 42%), linear-gradient(145deg, #101613 0%, #101613 48%, #101613 100%)",
         }}
       />
       <div className="relative px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
-        <div className="flex items-center justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
-          <span className="text-[10px] tracking-[.34em] text-[#c8d59a] sm:text-xs">
+        <div className="flex items-center justify-between gap-4 border-b border-[#a7e8c5]/20 pb-4">
+          <span className="text-[10px] tracking-[.34em] text-[#a7e8c5] sm:text-xs">
             ASTRÉE / VISUAL CAMPAIGN
           </span>
-          <span className="text-[10px] tracking-[.24em] text-[#c8b985] sm:text-xs">
+          <span className="text-[10px] tracking-[.24em] text-[#fbbf24] sm:text-xs">
             STUDY Nº 01
           </span>
         </div>
 
         <div className="grid gap-7 py-9 sm:py-12 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
-            <p className="mb-3 text-[10px] tracking-[.4em] text-[#b8c878] sm:text-xs">
+            <p className="mb-3 text-[10px] tracking-[.4em] text-[#a3e635] sm:text-xs">
               THE WORLD IN EMERALD
             </p>
             <h2 className="font-serif text-4xl leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-7xl">
               The Emerald
-              <span className="block pl-[.8em] italic text-[#c7d39b]">Hour.</span>
+              <span className="block pl-[.8em] italic text-[#a7e8c5]">Hour.</span>
             </h2>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-[#e2e4d4]/75 sm:text-base">
+            <p className="mt-6 max-w-xl text-sm leading-7 text-[#fff7ea]/75 sm:text-base">
               A cinematic jewellery campaign shaped by emerald tones, sculptural light and the quiet
               drama of precious objects.
             </p>
             <p
               lang="fa"
               dir="rtl"
-              className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#dce6c5]/85"
+              className="font-persian mt-3 max-w-xl text-right text-sm leading-8 text-[#e4f8ee]/85"
             >
               این پروژه یک کمپین مفهومی برای نمایش جواهرات در فضایی سینمایی و زمردی است. دو ویدیوی
               کوتاه، در کنار شش تصویر محصول و فشن، یک روایت بصری یکپارچه می‌سازند؛ با تمرکز بر نور،
@@ -292,7 +292,7 @@ function AstreeCampaignGallery() {
               شده است.
             </p>
           </div>
-          <div className="border-l border-[#c8b985]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#c8b985]">
+          <div className="border-l border-[#fbbf24]/40 pl-4 text-[10px] leading-5 tracking-[.18em] text-[#fbbf24]">
             <span className="block">FASHION</span>
             <span className="block">JEWELLERY</span>
             <span className="block">MOTION</span>
@@ -300,7 +300,7 @@ function AstreeCampaignGallery() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[1.25fr_.75fr] lg:items-start">
-          <div className="group relative overflow-hidden border border-[#d6d2b2]/20 bg-black/30 p-2 shadow-[0_24px_70px_rgba(0,0,0,.32)]">
+          <div className="group relative overflow-hidden border border-[#a7e8c5]/20 bg-black/30 p-2 shadow-[0_24px_70px_rgba(0,0,0,.32)]">
             <video
               controls
               playsInline
@@ -311,12 +311,12 @@ function AstreeCampaignGallery() {
               <source src={astreeMainVideo} type="video/mp4" />
               Your browser does not support the video element.
             </video>
-            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#a7e8c5]/75">
               <span>CAMPAIGN FILM</span>
               <span>01 / 02</span>
             </div>
           </div>
-          <div className="border border-[#d6d2b2]/20 bg-[#dfe5c9]/[.04] p-2">
+          <div className="border border-[#a7e8c5]/20 bg-[#e4f8ee]/[.04] p-2">
             <video
               controls
               playsInline
@@ -327,21 +327,21 @@ function AstreeCampaignGallery() {
               <source src={astreeModelVideo} type="video/mp4" />
               Your browser does not support the video element.
             </video>
-            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#c8d59a]/75">
+            <div className="flex items-center justify-between px-2 pb-1 pt-3 text-[9px] tracking-[.2em] text-[#a7e8c5]/75">
               <span>MODEL STUDY</span>
               <span>02 / 02</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex items-end justify-between gap-4 border-b border-[#d6d2b2]/20 pb-4">
+        <div className="mt-12 flex items-end justify-between gap-4 border-b border-[#a7e8c5]/20 pb-4">
           <div>
-            <p className="text-[9px] tracking-[.34em] text-[#b8c878]">OBJECTS & DETAILS</p>
+            <p className="text-[9px] tracking-[.34em] text-[#a3e635]">OBJECTS & DETAILS</p>
             <h3 className="mt-2 font-serif text-2xl italic tracking-wide sm:text-3xl">
               Fragments of emerald
             </h3>
           </div>
-          <span className="hidden text-[9px] tracking-[.2em] text-[#c8b985]/70 sm:block">
+          <span className="hidden text-[9px] tracking-[.2em] text-[#fbbf24]/70 sm:block">
             SIX CAMPAIGN VISUALS
           </span>
         </div>
@@ -353,7 +353,7 @@ function AstreeCampaignGallery() {
               href={still.src}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group relative block overflow-hidden border border-[#d6d2b2]/15 bg-[#10251d] p-2 transition duration-500 hover:-translate-y-1 hover:border-[#c8d59a]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,.28)] ${index === 2 ? "col-span-2 lg:col-span-2" : "lg:col-span-1"}`}
+              className={`group relative block overflow-hidden border border-[#a7e8c5]/15 bg-[#101613] p-2 transition duration-500 hover:-translate-y-1 hover:border-[#a7e8c5]/60 hover:shadow-[0_18px_40px_rgba(0,0,0,.28)] ${index === 2 ? "col-span-2 lg:col-span-2" : "lg:col-span-1"}`}
               aria-label={`Open full-size image: ${still.label}`}
             >
               <div className="flex min-h-[190px] items-center justify-center bg-black/15 sm:min-h-[240px]">
@@ -365,16 +365,16 @@ function AstreeCampaignGallery() {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
-                <span className="text-[9px] tracking-[.12em] text-[#e5e6d9]/80">{still.label}</span>
-                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-[#c8b985]" />
+                <span className="text-[9px] tracking-[.12em] text-[#fff7ea]/80">{still.label}</span>
+                <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-[#fbbf24]" />
               </div>
             </a>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[#d6d2b2]/20 pt-5 text-[10px] leading-6 tracking-[.12em] text-[#e2e4d4]/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-[#a7e8c5]/20 pt-5 text-[10px] leading-6 tracking-[.12em] text-[#fff7ea]/60 sm:flex-row sm:items-center sm:justify-between">
           <span>SELF-DIRECTED AI-ASSISTED CAMPAIGN CONCEPT</span>
-          <span className="text-[#c8b985]">ART DIRECTION · VISUAL DEVELOPMENT · MOTION</span>
+          <span className="text-[#fbbf24]">ART DIRECTION · VISUAL DEVELOPMENT · MOTION</span>
         </div>
       </div>
     </figure>
@@ -625,7 +625,7 @@ function StillnessGallery() {
           <p className="eyebrow">01 / Motion studies</p>
           <h3 className="font-display text-2xl">Moving through stillness</h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Two motion pieces · open to play in Dropbox
+            Two motion pieces · open to play
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -641,6 +641,7 @@ function StillnessGallery() {
                 <img
                   src={item.poster}
                   alt=""
+                  aria-hidden="true"
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />

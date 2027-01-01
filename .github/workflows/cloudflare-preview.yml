@@ -1,0 +1,38 @@
+name: Deploy isolated portfolio preview
+
+on:
+  push:
+    branches:
+      - fix/portfolio-audit-remediation-2027-01
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-portfolio-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v5
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build preview bundle
+        run: bun run build
+
+      - name: Deploy isolated preview Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: d5a6229e6c5991a6e203b76b5da3f9f7
+          command: deploy --config .output/server/wrangler.json --name remix-of-setareh-story-studio-preview

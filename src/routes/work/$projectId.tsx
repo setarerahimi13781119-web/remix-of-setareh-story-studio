@@ -37,11 +37,11 @@ const coverImages: Record<string, { src: string; alt: string }> = {
     alt: "Turkish coffee packaging concept",
   },
   nikmehr: {
-    src: `${siteUrl}/assets/portfolio/nikmehr-v2.webp`,
+    src: "/assets/portfolio/nikmehr-v2.webp",
     alt: "Nikmehr content publishing work",
   },
   "stillness-wellness-spaces": {
-    src: `${siteUrl}/assets/portfolio/stillness-2.webp`,
+    src: "/assets/portfolio/stillness-2.webp",
     alt: "STILLNESS wellness space visual concept",
   },
   "astree-emerald-hour": {

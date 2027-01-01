@@ -52,7 +52,7 @@ describe("Portfolio identity and visual tokens", () => {
     expect(css).toContain(
       '.portfolio-work-card:has(.portfolio-art-frame[data-project="astree-emerald-hour"]) {',
     );
-    expect(css).toContain("--cover-accent: #087653;");
+    expect(css).toContain("--cover-accent: #0e9f6e;");
   });
 });
 
@@ -94,19 +94,20 @@ describe("Cinematic selected work gallery", () => {
     );
   });
 
-  it("uses the dragonfly petal visual and staged reveal/return interactions", () => {
+  it("keeps the hero portrait clear and preserves staged gallery reveal/return interactions", () => {
     const hero = readFileSync("src/components/portfolio/Hero.tsx", "utf8");
     const showcase = readFileSync("src/components/portfolio/CinematicShowcase.tsx", "utf8");
     const route = readFileSync("src/routes/work/$projectId.tsx", "utf8");
 
-    expect(hero).toContain("pm-dragonfly-petal");
-    expect(hero).toContain("pm-petal-veins");
+    expect(hero).not.toContain("pm-dragonfly-petal");
+    expect(hero).not.toContain("pm-petal-veins");
+    expect(hero).toContain("pm-portrait-wrap");
     expect(showcase).toContain("spatial-panel--opening");
     expect(showcase).toContain("gallery-return-settle");
     expect(showcase).toContain("portfolio-active-index");
     expect(showcase).toContain("spatial-showcase__sound-controls");
     expect(showcase).toContain("spatial-showcase__cursor");
-    expect(showcase).toContain('data-performance={lowPower ? "lite" : "full"}');
+    expect(showcase).toContain('data-performance={threeMode === "full" ? "full" : "lite"}');
     expect(showcase).toContain("spatial-panel__media-fallback");
     expect(route).toContain("portfolio-return-bloom");
   });

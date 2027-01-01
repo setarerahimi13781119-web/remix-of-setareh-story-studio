@@ -46,6 +46,12 @@ describe("Portfolio project integrity", () => {
     );
     expect(orderedGalleryProjects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
     expect(galleryProjects).toHaveLength(10);
+    // Final structure decision (2027-01-01): 10 gallery projects + Nikmehr as
+    // the Experience-linked 11th page. No placeholder projects are added to
+    // reach the superseded 13-project checklist target.
+    expect(projects).toHaveLength(11);
+    expect(portfolioProjectOrder).toHaveLength(10);
+    expect(portfolioProjectOrder).not.toContain("nikmehr");
     expect(
       projects.some((project) =>
         ["junoon", "junoon-podcast", "random-pieces", "touch-ups", "jewel-edit"].includes(
