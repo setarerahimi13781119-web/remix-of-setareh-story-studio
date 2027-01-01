@@ -117,6 +117,14 @@ export function Experience() {
                     ? "هماهنگی و انتشار پست‌ها و استوری‌ها برای صفحات جناب‌خان و ۱۰۰۱ در تیم محتوا."
                     : "پیگیری سفارش‌ها و امور روزانه، ارتباط با مخاطبان و کمک به روند اجرایی نشر."}
                 </p>
+                {i === 0 && (
+                  <a
+                    href="/work/nikmehr"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    View selected publishing samples ↗
+                  </a>
+                )}
               </div>
             </article>
           </Reveal>
