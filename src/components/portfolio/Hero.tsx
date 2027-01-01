@@ -85,7 +85,7 @@ export function Hero() {
 
       <a href="#work" className="pm-hero-mobile-cta pm-cta-primary pm-cta-primary--editorial">
         <span className="pm-cta-primary__label">Explore selected work</span>
-        <span className="pm-cta-primary__arrow" aria-hidden="true">\n          ↗\n        </span>
+        <span className="pm-cta-primary__arrow">↗</span>
       </a>
     </section>
   );
