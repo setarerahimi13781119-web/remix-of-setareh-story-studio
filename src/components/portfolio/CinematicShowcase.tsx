@@ -666,9 +666,13 @@ export function CinematicShowcase() {
         .spatial-showcase__topline{display:flex;justify-content:space-between;gap:1rem;margin:0 auto .25rem;max-width:1740px;color:color-mix(in srgb,var(--foreground,#173f35) 58%,transparent);font:600 .61rem/1.5 var(--font-mono);letter-spacing:.14em}
         .spatial-showcase__topline i{color:var(--showcase-accent);font-style:normal;padding:0 .4rem}
         .spatial-showcase__gallery{height:clamp(680px,72vw,1040px);position:relative;overflow:hidden;isolation:isolate;perspective:2200px;background:radial-gradient(ellipse at 50% 72%,rgba(255,255,255,.7),transparent 42%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-        .spatial-panel__three{position:absolute;z-index:4;inset:8%;width:84%;height:84%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(10,35,26,.2));transition:opacity .5s ease}
+        .spatial-panel__three{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;filter:drop-shadow(0 22px 28px rgba(10,35,26,.2));transition:opacity .5s ease}
         .spatial-panel__three[data-ready="true"]{opacity:1}
-        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__image{opacity:.16}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__image{opacity:0}
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__glass,
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__petal,
+        .spatial-panel--active:has(.spatial-panel__three[data-ready="true"]) .spatial-panel__label{opacity:0;pointer-events:none}
         @media (prefers-reduced-motion:reduce){.spatial-panel__three{display:none!important;transition:none!important}}
         .spatial-showcase__gallery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--showcase-accent) 13%,transparent),transparent 62%);pointer-events:none}.spatial-showcase__gallery:after{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:19%;border:1px solid rgba(255,255,255,.46);border-radius:50%;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.42),rgba(255,255,255,.04) 58%,transparent 72%);box-shadow:0 28px 55px rgba(33,48,39,.09);transform:rotateX(68deg);pointer-events:none}
         .spatial-showcase__ambient{position:absolute;width:28vw;height:28vw;max-width:480px;max-height:480px;border-radius:50%;filter:blur(100px);opacity:.09;pointer-events:none}
