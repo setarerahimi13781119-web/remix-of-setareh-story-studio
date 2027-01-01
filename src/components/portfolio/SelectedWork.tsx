@@ -625,7 +625,7 @@ function StillnessGallery() {
           <p className="eyebrow">01 / Motion studies</p>
           <h3 className="font-display text-2xl">Moving through stillness</h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Two motion pieces · open to play in Dropbox
+            Two motion pieces · open to play
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
