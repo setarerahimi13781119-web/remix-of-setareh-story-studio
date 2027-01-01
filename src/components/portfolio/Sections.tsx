@@ -211,7 +211,7 @@ export function Contact() {
           <button
             type="button"
             onClick={copy}
-            className="self-start inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 bg-gradient-to-br from-white/70 to-emerald-100/20 px-5 py-2 text-sm font-medium text-primary-foreground shadow-[0_8px_22px_rgba(0,0,0,.12),inset_0_1px_0_rgba(255,255,255,.3)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
+            className="self-start inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 bg-gradient-to-br from-white/70 to-emerald-100/20 px-5 py-2 text-sm font-medium text-primary shadow-[0_8px_22px_rgba(0,0,0,.12),inset_0_1px_0_rgba(255,255,255,.3)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             {copied ? "Copied ✓" : "Copy email"}
           </button>
