@@ -133,31 +133,20 @@ export function CinematicShowcase() {
         ),
     [],
   );
-  const [active, setActive] = useState(() => {
-    try {
-      return Number(sessionStorage.getItem("portfolio-active-index") ?? 0) || 0;
-    } catch {
-      return 0;
-    }
-  });
+  const [active, setActive] = useState(0);
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const [reducedMotion, setReducedMotion] = useState(true);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [openingProject, setOpeningProject] = useState<string | null>(null);
-  const [returning, setReturning] = useState(() => {
-    try {
-      return sessionStorage.getItem("portfolio-return-bloom") === "1";
-    } catch {
-      return false;
-    }
-  });
+  const [returning, setReturning] = useState(false);
   const [ambientEnabled, setAmbientEnabled] = useState(false);
   const [effectsEnabled, setEffectsEnabled] = useState(false);
   const wallRef = useRef<HTMLDivElement>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const ambientNodesRef = useRef<{ oscillators: OscillatorNode[]; gain: GainNode } | null>(null);
   const lastWheelRef = useRef(0);
+  const hasRestoredIndexRef = useRef(false);
   const pointerRef = useRef<{
     id: number;
     x: number;
@@ -181,6 +170,20 @@ export function CinematicShowcase() {
   }, []);
 
   useEffect(() => {
+    try {
+      const savedIndex = Number(sessionStorage.getItem("portfolio-active-index") ?? 0);
+      if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < slides.length) {
+        setActive(savedIndex);
+      }
+      if (sessionStorage.getItem("portfolio-return-bloom") === "1") setReturning(true);
+    } catch {
+      // Session storage may be unavailable in private browsing.
+    }
+    hasRestoredIndexRef.current = true;
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (!hasRestoredIndexRef.current) return;
     try {
       sessionStorage.setItem("portfolio-active-index", String(active));
     } catch {
@@ -222,6 +225,7 @@ export function CinematicShowcase() {
   const move = (direction: number) =>
     setActive((index) => (index + direction + slides.length) % slides.length);
   const openProject = (projectId: string) => {
+    if (openingProject) return;
     setPaused(true);
     setOpeningProject(projectId);
     window.setTimeout(() => {
