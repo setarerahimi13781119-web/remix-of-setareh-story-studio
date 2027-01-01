@@ -369,6 +369,7 @@ export function CinematicShowcase() {
   };
   const panelOffsets = [-2, -1, 0, 1, 2];
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(max-width: 700px)").matches) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     setPaused(true);
     pointerRef.current = {
@@ -561,6 +562,43 @@ export function CinematicShowcase() {
             );
           })}
         </div>
+        <div className="spatial-showcase__mobile-list" aria-label="All selected projects">
+          {slides.map((project, index) => {
+            const item = visuals[project.id];
+            if (!item) return null;
+            return (
+              <button
+                className="spatial-showcase__mobile-card"
+                key={project.id}
+                type="button"
+                onClick={() => openProject(project.id)}
+                aria-label={`Open ${project.title}`}
+              >
+                <span className="spatial-showcase__mobile-media">
+                  {item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      poster={item.poster}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay={!reducedMotion}
+                      preload={index < 2 ? "metadata" : "none"}
+                      aria-label={item.alt}
+                    />
+                  ) : (
+                    <img src={item.src} alt={item.alt} loading={index < 2 ? "eager" : "lazy"} />
+                  )}
+                </span>
+                <span className="spatial-showcase__mobile-card-caption">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{project.title}</strong>
+                  <ArrowUpRight aria-hidden="true" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
         <div className="spatial-showcase__hint">
           <span>DRAG TO EXPLORE</span>
           <i aria-hidden="true">✳</i>
@@ -734,10 +772,22 @@ export function CinematicShowcase() {
         .spatial-showcase__dots button:hover{border-color:#101613;color:#101613;transform:translateY(-2px)}
         .spatial-showcase__dots button.is-active{background:#101613;color:#a3e635;border-color:#101613;box-shadow:0 3px 0 #db2777;transform:scale(1.08)}
         .spatial-showcase__dots button:focus-visible{outline:2px solid #db2777;outline-offset:2px}
+        .spatial-showcase__mobile-list{display:none}
         @media(max-width:700px){
           .spatial-showcase{padding:.35rem 0 .8rem;margin:.8rem auto}
           .spatial-showcase__topline{font-size:.46rem;letter-spacing:.07em;margin:0 .6rem .25rem}
-          .spatial-showcase__gallery{height:clamp(650px,170vw,850px);perspective:1450px;touch-action:pan-y}
+          .spatial-showcase__gallery{height:auto;min-height:0;overflow:visible;perspective:none;background:none;touch-action:pan-y}
+          .spatial-showcase__wall,.spatial-showcase__hint{display:none}
+          .spatial-showcase__mobile-list{display:grid;gap:1.15rem;padding:.65rem .55rem .25rem}
+          .spatial-showcase__mobile-card{display:grid;gap:.7rem;width:100%;min-width:0;padding:0;border:0;background:transparent;color:var(--foreground,#101613);text-align:left;cursor:pointer}
+          .spatial-showcase__mobile-media{position:relative;display:block;width:100%;height:clamp(250px,78vw,430px);overflow:hidden;border:1px solid color-mix(in srgb,var(--showcase-accent) 30%,rgba(255,255,255,.85));border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.75),color-mix(in srgb,var(--showcase-accent) 10%,#fff7ea));box-shadow:0 14px 32px rgba(16,22,19,.09)}
+          .spatial-showcase__mobile-media img,.spatial-showcase__mobile-media video{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+          .spatial-showcase__mobile-card-caption{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;padding:0 .25rem .3rem}
+          .spatial-showcase__mobile-card-caption>span{color:var(--showcase-accent);font:600 .58rem var(--font-mono);letter-spacing:.12em}
+          .spatial-showcase__mobile-card-caption strong{font:500 clamp(1.25rem,5.2vw,1.7rem)/1.12 var(--font-display);letter-spacing:-.035em}
+          .spatial-showcase__mobile-card-caption svg{width:18px;height:18px;color:var(--showcase-accent)}
+          .spatial-showcase__details,.spatial-showcase__controls{display:none}
+          .spatial-showcase__topline>span:last-child{display:none}
           .spatial-panel{width:min(78vw,calc(48vh * var(--panel-ratio)));height:auto;aspect-ratio:var(--panel-ratio);max-height:48vh;border-radius:15px}
           .spatial-panel--active{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + var(--drag-y))) translateZ(75px) scale(1.015)}
           .spatial-panel--offset-1{transform:translate(calc(-50% + var(--drag-x)),calc(-50% + 67% + var(--drag-y))) rotateX(-20deg) translateZ(-65px) scale(.78)}
