@@ -196,7 +196,7 @@ export function CinematicShowcase() {
     const script = document.createElement("script");
     script.type = "module";
     script.src = "/three-project-scene.js";
-    script.dataset.portfolioThree = "true";
+    script.dataset["portfolioThree"] = "true";
     document.head.appendChild(script);
   }, [lowPower, reducedMotion]);
 
