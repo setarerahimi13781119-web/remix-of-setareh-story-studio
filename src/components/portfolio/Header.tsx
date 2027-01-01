@@ -23,7 +23,12 @@ export function BrandMark() {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <path d="M27.2 22.1L36.5 34" stroke="var(--green-sage)" strokeWidth="4" strokeLinecap="round" />
+        <path
+          d="M27.2 22.1L36.5 34"
+          stroke="var(--green-sage)"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
         <path
           d="M5 7.5C8.1 4.4 11.2 3.2 14.7 3.5"
           stroke="var(--pink-rose)"

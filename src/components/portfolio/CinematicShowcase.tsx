@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from "react";
+import type {
+  CSSProperties,
+  PointerEvent as ReactPointerEvent,
+  WheelEvent as ReactWheelEvent,
+} from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { portfolioProjectOrder, projects } from "@/data/portfolio";
 
@@ -456,11 +460,26 @@ export function CinematicShowcase() {
                   )}
                 </span>
                 <span className="spatial-panel__glass" aria-hidden="true" />
-                <span className="spatial-panel__layer spatial-panel__layer--one" aria-hidden="true" />
-                <span className="spatial-panel__layer spatial-panel__layer--two" aria-hidden="true" />
-                <span className="spatial-panel__petal spatial-panel__petal--one" aria-hidden="true" />
-                <span className="spatial-panel__petal spatial-panel__petal--two" aria-hidden="true" />
-                <span className="spatial-panel__petal spatial-panel__petal--three" aria-hidden="true" />
+                <span
+                  className="spatial-panel__layer spatial-panel__layer--one"
+                  aria-hidden="true"
+                />
+                <span
+                  className="spatial-panel__layer spatial-panel__layer--two"
+                  aria-hidden="true"
+                />
+                <span
+                  className="spatial-panel__petal spatial-panel__petal--one"
+                  aria-hidden="true"
+                />
+                <span
+                  className="spatial-panel__petal spatial-panel__petal--two"
+                  aria-hidden="true"
+                />
+                <span
+                  className="spatial-panel__petal spatial-panel__petal--three"
+                  aria-hidden="true"
+                />
                 <span className="spatial-panel__label">
                   <small>{item.kicker}</small>
                   <strong>{project.title}</strong>
@@ -511,7 +530,12 @@ export function CinematicShowcase() {
         >
           <ArrowLeft />
         </button>
-        <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Resume automatic gallery" : "Pause automatic gallery"} disabled={reducedMotion}>
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-label={paused ? "Resume automatic gallery" : "Pause automatic gallery"}
+          disabled={reducedMotion}
+        >
           {paused ? <Play /> : <Pause />}
         </button>
         <div className="spatial-showcase__progress" aria-label="Project position">
@@ -531,11 +555,23 @@ export function CinematicShowcase() {
           <ArrowRight />
         </button>
         <div className="spatial-showcase__sound-controls" aria-label="Sound controls">
-          <button type="button" onClick={toggleAmbient} aria-pressed={ambientEnabled} aria-label={ambientEnabled ? "Turn ambient sound off" : "Turn ambient sound on"}>
+          <button
+            type="button"
+            onClick={toggleAmbient}
+            aria-pressed={ambientEnabled}
+            aria-label={ambientEnabled ? "Turn ambient sound off" : "Turn ambient sound on"}
+          >
             {ambientEnabled ? <Volume2 /> : <VolumeX />}
             <span>AMBIENT</span>
           </button>
-          <button type="button" onClick={() => setEffectsEnabled((value) => !value)} aria-pressed={effectsEnabled} aria-label={effectsEnabled ? "Turn interaction sounds off" : "Turn interaction sounds on"}>
+          <button
+            type="button"
+            onClick={() => setEffectsEnabled((value) => !value)}
+            aria-pressed={effectsEnabled}
+            aria-label={
+              effectsEnabled ? "Turn interaction sounds off" : "Turn interaction sounds on"
+            }
+          >
             {effectsEnabled ? <Volume2 /> : <VolumeX />}
             <span>INTERACTION</span>
           </button>

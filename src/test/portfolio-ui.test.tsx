@@ -83,11 +83,11 @@ describe("Cinematic selected work gallery", () => {
   it("renders the approved one-project-at-a-time gallery with 10 selected projects", () => {
     render(<CinematicShowcase />);
 
-    expect(
-      screen.getByRole("region", { name: "Selected creative projects" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Selected creative projects" })).toBeInTheDocument();
     expect(screen.getByText("SELECTED WORLDS / 10 PROJECTS")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Parla — Perfume Campaign" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Parla — Perfume Campaign" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /EXPLORE PROJECT/ })).toHaveAttribute(
       "href",
       "/work/parla-perfume-ad",

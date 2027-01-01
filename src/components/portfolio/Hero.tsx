@@ -192,20 +192,73 @@ export function Hero() {
                 </clipPath>
               </defs>
               <g className="pm-petal-back" filter="url(#petal-shadow)">
-                <path d="M360 100C505 36 680 141 720 286C762 440 626 594 470 638C342 674 184 616 152 482C119 343 211 166 360 100Z" fill="#a8d5c2" fillOpacity=".3" stroke="#fff" strokeOpacity=".54" strokeWidth="3" />
+                <path
+                  d="M360 100C505 36 680 141 720 286C762 440 626 594 470 638C342 674 184 616 152 482C119 343 211 166 360 100Z"
+                  fill="#a8d5c2"
+                  fillOpacity=".3"
+                  stroke="#fff"
+                  strokeOpacity=".54"
+                  strokeWidth="3"
+                />
               </g>
               <g className="pm-petal-front" filter="url(#petal-shadow)">
-                <path d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z" fill="url(#petal-glass)" stroke="url(#petal-rim)" strokeWidth="5" />
-                <path d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z" fill="url(#petal-light)" />
+                <path
+                  d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z"
+                  fill="url(#petal-glass)"
+                  stroke="url(#petal-rim)"
+                  strokeWidth="5"
+                />
+                <path
+                  d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z"
+                  fill="url(#petal-light)"
+                />
                 <g clipPath="url(#petal-clip)" className="pm-petal-veins">
-                  <path d="M160 640C310 492 455 322 657 125M160 640C320 562 495 482 731 422M160 640C280 510 340 337 405 48M160 640C212 463 205 306 246 176M160 640C380 634 550 581 702 530M160 640C248 580 390 560 514 560" fill="none" stroke="#e7fff4" strokeOpacity=".68" strokeWidth="3.2" />
-                  <path d="M240 565C212 492 194 420 183 342M286 514C270 438 273 360 289 286M338 460C343 383 375 298 425 226M394 410C442 350 506 295 572 262M455 356C526 342 596 352 668 376M506 302C563 278 624 241 670 202M275 584C350 590 428 580 498 558M340 524C418 518 498 494 565 461M400 466C478 451 553 426 622 392" fill="none" stroke="#173f35" strokeOpacity=".24" strokeWidth="2" />
-                  <path d="M184 342C218 355 253 373 289 400M246 176C270 213 288 248 305 286M425 226C443 264 455 307 455 356M572 262C582 302 588 338 584 374M514 560C532 520 548 488 565 461" fill="none" stroke="#fff8ec" strokeOpacity=".62" strokeWidth="2" />
-                  <path d="M120 500C240 430 330 360 405 250" fill="none" stroke="#f2b9c7" strokeOpacity=".32" strokeWidth="7" />
+                  <path
+                    d="M160 640C310 492 455 322 657 125M160 640C320 562 495 482 731 422M160 640C280 510 340 337 405 48M160 640C212 463 205 306 246 176M160 640C380 634 550 581 702 530M160 640C248 580 390 560 514 560"
+                    fill="none"
+                    stroke="#e7fff4"
+                    strokeOpacity=".68"
+                    strokeWidth="3.2"
+                  />
+                  <path
+                    d="M240 565C212 492 194 420 183 342M286 514C270 438 273 360 289 286M338 460C343 383 375 298 425 226M394 410C442 350 506 295 572 262M455 356C526 342 596 352 668 376M506 302C563 278 624 241 670 202M275 584C350 590 428 580 498 558M340 524C418 518 498 494 565 461M400 466C478 451 553 426 622 392"
+                    fill="none"
+                    stroke="#173f35"
+                    strokeOpacity=".24"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M184 342C218 355 253 373 289 400M246 176C270 213 288 248 305 286M425 226C443 264 455 307 455 356M572 262C582 302 588 338 584 374M514 560C532 520 548 488 565 461"
+                    fill="none"
+                    stroke="#fff8ec"
+                    strokeOpacity=".62"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M120 500C240 430 330 360 405 250"
+                    fill="none"
+                    stroke="#f2b9c7"
+                    strokeOpacity=".32"
+                    strokeWidth="7"
+                  />
                 </g>
-                <path d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z" fill="none" stroke="#fff" strokeOpacity=".52" strokeWidth="2" />
+                <path
+                  d="M405 48C548 73 694 190 704 342C717 518 570 682 386 708C229 730 88 625 94 467C99 326 207 133 405 48Z"
+                  fill="none"
+                  stroke="#fff"
+                  strokeOpacity=".52"
+                  strokeWidth="2"
+                />
               </g>
-              <ellipse cx="340" cy="170" rx="150" ry="42" fill="#fff" fillOpacity=".12" transform="rotate(-34 340 170)" />
+              <ellipse
+                cx="340"
+                cy="170"
+                rx="150"
+                ry="42"
+                fill="#fff"
+                fillOpacity=".12"
+                transform="rotate(-34 340 170)"
+              />
             </svg>
           </div>
 
