@@ -6253,3 +6253,85 @@
     display: none !important;
   }
 }
+
+/* Vivid creative palette (owner direction 2027-01-01): saturated, sharp
+   and clean, harmonised with the hero artwork (warm cream background,
+   lime creature, vivid pink flowers/camera). The dark-green solid CTA
+   is replaced by the glass capsule style from the visual checklist. */
+:root {
+  --green-forest: #101613;
+  --green-emerald: #0e9f6e;
+  --green-jewel: #10b981;
+  --green-sage: #a7e8c5;
+  --green-mist: #e4f8ee;
+  --pink-deep: #db2777;
+  --pink-rose: #ec4899;
+  --pink-bubblegum: #f472b6;
+  --pink-blush: #fce7f3;
+  --purple-deep: #6d28d9;
+  --purple-orchid: #8b5cf6;
+  --purple-lilac: #c4b5fd;
+  --purple-lavender: #ede9fe;
+  --blue-cobalt: #2563eb;
+  --blue-periwinkle: #3b82f6;
+  --blue-sky: #93c5fd;
+  --neutral-charcoal: #101613;
+  --neutral-stone: #d8cfc0;
+  --neutral-oat: #fbe9cf;
+  --neutral-cream: #fff7ea;
+  --accent-lime: #a3e635;
+  --muted-foreground: #3f4a44;
+  --border: rgba(16, 22, 19, 0.18);
+  --rule: rgba(16, 22, 19, 0.28);
+  --input: rgba(16, 22, 19, 0.22);
+}
+
+.pm-hero-title-accent {
+  color: #db2777 !important;
+}
+
+::selection {
+  background: #a3e635;
+  color: #101613;
+}
+
+/* Glass capsule CTA (checklist 08) replaces the dark green solid button. */
+.pm-hero-actions .pm-cta-primary {
+  background: linear-gradient(145deg, rgb(255 255 255 / 72%), rgb(255 255 255 / 38%)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+  backdrop-filter: blur(14px) saturate(1.4) !important;
+  border: 1.5px solid #101613 !important;
+  color: #101613 !important;
+  box-shadow:
+    0 4px 0 #101613,
+    0 16px 32px rgb(16 22 19 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 85%) !important;
+}
+.pm-hero-actions .pm-cta-primary span {
+  background: linear-gradient(145deg, #f472b6, #db2777) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgb(219 39 119 / 45%) !important;
+}
+.pm-hero-actions .pm-cta-primary:hover {
+  background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(255 247 234 / 55%)) !important;
+  box-shadow:
+    0 5px 0 #101613,
+    0 20px 38px rgb(16 22 19 / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 95%) !important;
+}
+
+@media (max-width: 767px) {
+  .pm-hero-actions .pm-cta-primary {
+    background: linear-gradient(145deg, rgb(255 255 255 / 78%), rgb(255 255 255 / 42%)) !important;
+    border: 1.5px solid #101613 !important;
+    color: #101613 !important;
+    box-shadow:
+      0 4px 0 #101613,
+      0 14px 28px rgb(16 22 19 / 18%),
+      inset 0 1px 0 rgb(255 255 255 / 88%) !important;
+  }
+  .pm-hero-actions .pm-cta-primary span {
+    background: linear-gradient(145deg, #f472b6, #db2777) !important;
+    color: #fff !important;
+  }
+}
