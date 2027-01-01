@@ -565,7 +565,10 @@ export function CinematicShowcase() {
         </div>
       </div>
 
-      <div className="spatial-showcase__details" aria-live="polite" aria-atomic="true">
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        Project {active + 1} of {slides.length}: {current.title}
+      </p>
+      <div className="spatial-showcase__details">
         <div>
           <p className="spatial-showcase__kicker">
             {visual.kicker}{" "}
