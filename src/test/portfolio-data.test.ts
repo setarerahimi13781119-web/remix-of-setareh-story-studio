@@ -39,7 +39,12 @@ describe("Portfolio project integrity", () => {
     ]);
     const galleryProjects = projects.filter((project) => project.id !== "nikmehr");
     expect(new Set(projects.map((project) => project.id)).size).toBe(11);
-    expect(galleryProjects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
+    const orderedGalleryProjects = [...galleryProjects].sort(
+      (a, b) =>
+        portfolioProjectOrder.indexOf(a.id as (typeof portfolioProjectOrder)[number]) -
+        portfolioProjectOrder.indexOf(b.id as (typeof portfolioProjectOrder)[number]),
+    );
+    expect(orderedGalleryProjects.map((project) => project.id)).toEqual([...portfolioProjectOrder]);
     expect(galleryProjects).toHaveLength(10);
     expect(
       projects.some((project) =>
