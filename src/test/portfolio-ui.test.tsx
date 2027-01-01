@@ -80,13 +80,13 @@ describe("Responsive navigation", () => {
 });
 
 describe("Cinematic selected work gallery", () => {
-  it("renders the approved one-project-at-a-time gallery with all 11 portfolio projects", () => {
+  it("renders the approved one-project-at-a-time gallery with 10 selected projects", () => {
     render(<CinematicShowcase />);
 
     expect(
       screen.getByRole("region", { name: "Selected creative projects" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("SELECTED WORLDS / 11 PROJECTS")).toBeInTheDocument();
+    expect(screen.getByText("SELECTED WORLDS / 10 PROJECTS")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Parla — Perfume Campaign" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /EXPLORE PROJECT/ })).toHaveAttribute(
       "href",
@@ -113,7 +113,7 @@ describe("Cinematic selected work gallery", () => {
 
     expect(source).toContain("@media(max-width:700px)");
     expect(source).toContain("rotateX(-20deg)");
-    expect(source).toContain("rotateY(-25deg)");
+    expect(source).toContain("rotateY(-29deg)");
     expect(source).toContain("window.setInterval");
     expect(source).toContain("6500");
     expect(source).toContain("prefers-reduced-motion: reduce");
