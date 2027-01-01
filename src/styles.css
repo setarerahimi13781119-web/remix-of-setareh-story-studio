@@ -99,7 +99,7 @@
     scroll-padding-top: 5rem;
   }
   :lang(fa) {
-    font-family: "Vazirmatn", "Plus Jakarta Sans", sans-serif;
+    font-family: "Vazirmatn", sans-serif;
     letter-spacing: normal;
     line-height: 1.9;
   }
@@ -165,7 +165,7 @@
 }
 
 @utility font-persian {
-  font-family: "Vazirmatn", "Plus Jakarta Sans", sans-serif;
+  font-family: "Vazirmatn", sans-serif;
   letter-spacing: normal;
   line-height: 1.9;
 }
