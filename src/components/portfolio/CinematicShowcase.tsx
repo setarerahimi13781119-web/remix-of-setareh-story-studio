@@ -521,7 +521,17 @@ export function CinematicShowcase() {
                             ? "petal"
                             : project.id === "sayeh-character-design"
                               ? "orb"
-                              : "sculpture"
+                              : project.id === "parla-perfume-ad"
+                                ? "ribbon"
+                                : project.id === "setare-fashion-house-film"
+                                  ? "silk"
+                                  : project.id === "khaneh-shalvar"
+                                    ? "vessel"
+                                    : project.id === "khaneh-mod-setareh"
+                                      ? "shell"
+                                      : project.id === "moodbean"
+                                        ? "coffee"
+                                        : "cup"
                     }
                     aria-hidden="true"
                   />
